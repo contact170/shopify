@@ -1,0 +1,564 @@
+{%- comment -%}
+  Daewoo Security - page « Nous contacter » en code natif (remplace l'iframe Lovable).
+  Le HTML est rendu par Shopify (indexable). Le script appelle le service existant
+  (formulairecontact.lovable.app) pour la réponse IA, l'agent technique et l'envoi de l'email,
+  et Supabase pour les pièces jointes. Styles : assets/daewoo-contact.css, script : assets/daewoo-contact.js.
+{%- endcomment -%}
+{{ 'daewoo-contact.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'daewoo-contact.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign s = section.settings
+  assign uid = 'dwc-' | append: section.id
+  assign wa_digits = s.whatsapp_number | remove: '+' | remove: ' ' | remove: '.' | remove: '-'
+  assign address_line = s.address_street | append: ', ' | append: s.address_postal | append: ' ' | append: s.address_city
+  assign today = 'now' | date: '%Y-%m-%d'
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: {{ s.padding_top }}px;
+    --section-padding-bottom: {{ s.padding_bottom }}px;
+  }
+</style>
+
+<div class="section section--padding">
+  <div class="page-width relative">
+    <div class="dwc" id="{{ uid }}" data-dwc>
+      <div class="dwc-card">
+        <div class="dwc-aside">
+          <div>
+            {%- if s.eyebrow != blank -%}
+              <p class="dwc-brand">{% render 'daewoo-contact-icon', name: 'shield' %}{{ s.eyebrow | escape }}</p>
+            {%- endif -%}
+            <h1 class="dwc-title">{{ s.heading | escape }}</h1>
+            {%- if s.lead != blank -%}<p class="dwc-lead">{{ s.lead | escape }}</p>{%- endif -%}
+            {%- if s.intro != blank -%}<div class="dwc-intro">{{ s.intro }}</div>{%- endif -%}
+          </div>
+
+          <ol class="dwc-steps" role="list" aria-label="Étapes de votre demande">
+            <li class="dwc-step is-active" data-dwc-step="1" aria-current="step">
+              <span class="dwc-step__num"><span class="dwc-step__n">1</span>{% render 'daewoo-contact-icon', name: 'check' %}</span>
+              <span><span class="dwc-step__title">{{ s.step1_title | escape }}</span><span class="dwc-step__body">{{ s.step1_text | escape }}</span></span>
+            </li>
+            <li class="dwc-step" data-dwc-step="2">
+              <span class="dwc-step__num"><span class="dwc-step__n">2</span>{% render 'daewoo-contact-icon', name: 'check' %}</span>
+              <span><span class="dwc-step__title">{{ s.step2_title | escape }}</span><span class="dwc-step__body">{{ s.step2_text | escape }}</span></span>
+            </li>
+            <li class="dwc-step" data-dwc-step="3">
+              <span class="dwc-step__num"><span class="dwc-step__n">3</span>{% render 'daewoo-contact-icon', name: 'check' %}</span>
+              <span><span class="dwc-step__title">{{ s.step3_title | escape }}</span><span class="dwc-step__body">{{ s.step3_text | escape }}</span></span>
+            </li>
+          </ol>
+
+          {%- if s.aside_footer_title != blank or s.aside_footer_text != blank -%}
+            <div class="dwc-aside__foot">
+              <strong>{{ s.aside_footer_title | escape }}</strong>
+              {{ s.aside_footer_text | escape }}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="dwc-main" data-dwc-panel>
+          <div class="dwc-main__head">
+            <p class="dwc-kicker" data-dwc-kicker>Étape 1 sur 3</p>
+            <h2 class="dwc-h2" data-dwc-heading tabindex="-1">{{ s.form_heading | escape }}</h2>
+          </div>
+
+          <noscript>
+            <p class="dwc-error">
+              Le formulaire nécessite JavaScript. Écrivez-nous directement à
+              <a href="mailto:{{ s.support_email }}">{{ s.support_email }}</a> (SAV) ou
+              <a href="mailto:{{ s.sales_email }}">{{ s.sales_email }}</a> (questions commerciales).
+            </p>
+          </noscript>
+
+          {%- comment -%} ---------- Étape 1 : la demande ---------- {%- endcomment -%}
+          <form class="dwc-form" data-dwc-form novalidate>
+            <div class="dwc-grid2">
+              <div class="dwc-field">
+                <label class="dwc-label" for="{{ uid }}-name">Nom complet<span class="dwc-req" aria-hidden="true">*</span></label>
+                <input class="dwc-input" id="{{ uid }}-name" name="name" type="text" autocomplete="name" placeholder="Jean Dupont" maxlength="120" required>
+              </div>
+              <div class="dwc-field">
+                <label class="dwc-label" for="{{ uid }}-email">Email<span class="dwc-req" aria-hidden="true">*</span></label>
+                <input class="dwc-input" id="{{ uid }}-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" maxlength="200" required>
+              </div>
+            </div>
+
+            <div class="dwc-field">
+              <label class="dwc-label" for="{{ uid }}-phone">Téléphone (optionnel)</label>
+              <input class="dwc-input" id="{{ uid }}-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" maxlength="40">
+            </div>
+
+            <fieldset>
+              <legend class="dwc-legend">Type de demande</legend>
+              <p class="dwc-hint">Choisir le bon type permet un traitement plus rapide de votre demande.</p>
+              <div class="dwc-choices dwc-choices--3">
+                <label class="dwc-choice">
+                  <input type="radio" name="inquiryType" value="commercial" checked>
+                  <span class="dwc-choice__box"><span class="dwc-choice__title"><span class="dwc-radio-dot"></span>Commerciale</span><span class="dwc-choice__hint">Produits, packs, devis</span></span>
+                </label>
+                <label class="dwc-choice">
+                  <input type="radio" name="inquiryType" value="technique">
+                  <span class="dwc-choice__box"><span class="dwc-choice__title"><span class="dwc-radio-dot"></span>Technique</span><span class="dwc-choice__hint">Installation, app, panne</span></span>
+                </label>
+                <label class="dwc-choice">
+                  <input type="radio" name="inquiryType" value="autre">
+                  <span class="dwc-choice__box"><span class="dwc-choice__title"><span class="dwc-radio-dot"></span>Autre</span><span class="dwc-choice__hint">Toute autre question</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            {%- comment -%} Précisions techniques {%- endcomment -%}
+            <div class="dwc-panel" data-dwc-tech hidden>
+              <p class="dwc-panel__title">{% render 'daewoo-contact-icon', name: 'shield-alert' %}Précisons votre demande technique</p>
+
+              <fieldset>
+                <legend class="dwc-legend">Où avez-vous acheté le produit ?<span class="dwc-req" aria-hidden="true">*</span></legend>
+                <div class="dwc-choices dwc-choices--2">
+                  <label class="dwc-choice dwc-choice--icon">
+                    <input type="radio" name="purchasedFrom" value="us">
+                    <span class="dwc-choice__box"><span class="dwc-choice__title"><span class="dwc-choice__ico">{% render 'daewoo-contact-icon', name: 'shopping-bag' %}</span>Chez Daewoo Security</span><span class="dwc-choice__hint">Site officiel daewoo-security.fr</span></span>
+                  </label>
+                  <label class="dwc-choice dwc-choice--icon">
+                    <input type="radio" name="purchasedFrom" value="reseller">
+                    <span class="dwc-choice__box"><span class="dwc-choice__title"><span class="dwc-choice__ico">{% render 'daewoo-contact-icon', name: 'store' %}</span>Chez un revendeur</span><span class="dwc-choice__hint">Boutique partenaire ou marketplace</span></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="dwc-grid2" data-dwc-us hidden>
+                <div class="dwc-field">
+                  <label class="dwc-label" for="{{ uid }}-order">Numéro de commande<span class="dwc-req" aria-hidden="true">*</span></label>
+                  <input class="dwc-input" id="{{ uid }}-order" name="orderNumber" type="text" placeholder="ex. #DS-12345" maxlength="80">
+                </div>
+                <div class="dwc-field">
+                  <label class="dwc-label" for="{{ uid }}-date">Date d'achat<span class="dwc-req" aria-hidden="true">*</span></label>
+                  <input class="dwc-input" id="{{ uid }}-date" name="purchaseDate" type="date" max="{{ today }}">
+                </div>
+              </div>
+
+              <div class="dwc-warn" data-dwc-warranty hidden>
+                {% render 'daewoo-contact-icon', name: 'alert' %}
+                <div>
+                  <strong>Produit hors garantie</strong>
+                  <p>Votre achat date de plus de 2 ans. Nous vous répondrons bien sûr, mais sans prise en charge matérielle (remplacement, réparation ou échange) : uniquement des conseils et un accompagnement technique.</p>
+                </div>
+              </div>
+
+              <div data-dwc-reseller hidden>
+                <p class="dwc-label" id="{{ uid }}-invoice-label">Facture du revendeur<span class="dwc-req" aria-hidden="true">*</span></p>
+                <p class="dwc-hint" id="{{ uid }}-invoice-hint">Joignez votre facture (PDF, JPG ou PNG, 8 Mo max) : elle sera transmise à notre équipe technique avec votre demande.</p>
+                <input type="file" accept="application/pdf,image/png,image/jpeg" hidden data-dwc-invoice-input>
+                <button type="button" class="dwc-btn dwc-btn--outline dwc-btn--sm" data-dwc-invoice-btn aria-describedby="{{ uid }}-invoice-label {{ uid }}-invoice-hint">
+                  <span data-dwc-idle>{% render 'daewoo-contact-icon', name: 'file-up' %}Joindre la facture</span>
+                  <span data-dwc-busy hidden>{% render 'daewoo-contact-icon', name: 'loader', class: 'dwc-spin' %}Téléversement…</span>
+                </button>
+                <div class="dwc-pickrow" data-dwc-invoice-row hidden>
+                  <span class="dwc-pickrow__name">{% render 'daewoo-contact-icon', name: 'file-text' %}<span data-dwc-invoice-name></span></span>
+                  <button type="button" class="dwc-link" data-dwc-invoice-clear>Changer</button>
+                </div>
+                <p class="dwc-small" style="margin-top:10px">Pour un produit acheté chez un revendeur, la garantie est gérée par votre point de vente. Nous restons disponibles pour vous accompagner techniquement.</p>
+              </div>
+
+              <fieldset>
+                <legend class="dwc-legend">Produit concerné<span class="dwc-req" aria-hidden="true">*</span></legend>
+                <div class="dwc-choices dwc-choices--3">
+                  <label class="dwc-choice dwc-choice--icon">
+                    <input type="radio" name="product" value="centrale">
+                    <span class="dwc-choice__box"><span class="dwc-choice__title"><span class="dwc-choice__ico">{% render 'daewoo-contact-icon', name: 'cpu' %}</span>Centrale</span><span class="dwc-choice__hint">Alarme, clavier, sirène</span></span>
+                  </label>
+                  <label class="dwc-choice dwc-choice--icon">
+                    <input type="radio" name="product" value="cameras">
+                    <span class="dwc-choice__box"><span class="dwc-choice__title"><span class="dwc-choice__ico">{% render 'daewoo-contact-icon', name: 'cctv' %}</span>Caméras</span><span class="dwc-choice__hint">Intérieur, extérieur, app</span></span>
+                  </label>
+                  <label class="dwc-choice dwc-choice--icon">
+                    <input type="radio" name="product" value="accessoires">
+                    <span class="dwc-choice__box"><span class="dwc-choice__title"><span class="dwc-choice__ico">{% render 'daewoo-contact-icon', name: 'package' %}</span>Accessoires</span><span class="dwc-choice__hint">Détecteurs, télécommandes…</span></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div data-dwc-centrale hidden>
+                <fieldset data-dwc-centrale-pick>
+                  <legend class="dwc-legend">Quelle centrale possédez-vous ?<span class="dwc-req" aria-hidden="true">*</span></legend>
+                  <p class="dwc-hint">Sélectionnez le modèle pour que nous ciblions la bonne fiche technique.</p>
+                  <div class="dwc-models">
+                    {%- for block in section.blocks -%}
+                      {%- if block.type == 'centrale' and block.settings.label != blank -%}
+                        <label class="dwc-model" {{ block.shopify_attributes }}>
+                          <input type="radio" name="centraleModel" value="{{ block.settings.label | escape }}">
+                          <span class="dwc-model__box">
+                            <span class="dwc-model__img">
+                              {%- if block.settings.image != blank -%}
+                                {{ block.settings.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', widths: '120, 180, 240', sizes: '120px' }}
+                              {%- else -%}
+                                {% render 'daewoo-contact-icon', name: 'cpu' %}
+                              {%- endif -%}
+                            </span>
+                            <span class="dwc-model__label">{{ block.settings.label | escape }}</span>
+                          </span>
+                        </label>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+                <div data-dwc-centrale-chosen hidden>
+                  <div class="dwc-pickrow">
+                    <span><span class="dwc-pickrow__muted">Centrale concernée : </span><strong data-dwc-centrale-name></strong></span>
+                    <button type="button" class="dwc-link" data-dwc-centrale-clear>Changer</button>
+                  </div>
+                  <a class="dwc-link dwc-manual" href="#" target="_blank" rel="noopener" data-dwc-manual hidden>{% render 'daewoo-contact-icon', name: 'file-text' %}<span data-dwc-manual-text></span></a>
+                </div>
+              </div>
+
+              <div class="dwc-field" data-dwc-camera hidden>
+                <label class="dwc-label" for="{{ uid }}-camera">Modèle exact de la caméra<span class="dwc-req" aria-hidden="true">*</span></label>
+                <p class="dwc-hint" id="{{ uid }}-camera-hint">La référence est inscrite sous la caméra ou sur la boîte. Exemples : W503, W512, EP506, IP506P, IPC504M.</p>
+                <input class="dwc-input" id="{{ uid }}-camera" name="cameraModel" type="text" placeholder="ex. W503" maxlength="80" autocomplete="off" aria-describedby="{{ uid }}-camera-hint {{ uid }}-camera-check">
+                <div id="{{ uid }}-camera-check" aria-live="polite">
+                  <p class="dwc-check dwc-check--ok" data-dwc-camera-ok hidden>{% render 'daewoo-contact-icon', name: 'check-circle' %}<span>Modèle reconnu : <strong data-dwc-camera-match></strong></span></p>
+                  <p class="dwc-check dwc-check--warn" data-dwc-camera-ko hidden>{% render 'daewoo-contact-icon', name: 'alert' %}<span>Référence non reconnue dans notre catalogue. Vérifiez l'orthographe (W503, W512, EP506, IP506P, IPC504M…).</span></p>
+                </div>
+              </div>
+            </div>
+
+            {%- comment -%} Astuce pour les demandes commerciales {%- endcomment -%}
+            {%- if s.tip_title != blank or s.tip_text != blank -%}
+              <div class="dwc-tip" data-dwc-commercial>
+                {% render 'daewoo-contact-icon', name: 'sparkles' %}
+                <div>
+                  <p class="dwc-tip__title">{{ s.tip_title | escape }}</p>
+                  <p class="dwc-tip__text">{{ s.tip_text | escape }}</p>
+                  <div class="dwc-tip__links">
+                    {%- if s.configurator_link != blank -%}<a class="dwc-chip" href="{{ s.configurator_link }}">{{ s.configurator_label | escape }}{% render 'daewoo-contact-icon', name: 'arrow-right' %}</a>{%- endif -%}
+                    {%- if s.packs_link != blank -%}<a class="dwc-chip" href="{{ s.packs_link }}">{{ s.packs_label | escape }}{% render 'daewoo-contact-icon', name: 'arrow-right' %}</a>{%- endif -%}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+
+            <div class="dwc-field">
+              <label class="dwc-label" for="{{ uid }}-message">Votre message<span class="dwc-req" aria-hidden="true">*</span></label>
+              <textarea class="dwc-input" id="{{ uid }}-message" name="message" rows="6" maxlength="4000" required placeholder="Décrivez votre demande aussi précisément que possible…" aria-describedby="{{ uid }}-message-hint"></textarea>
+              <p class="dwc-hint dwc-hint--after" id="{{ uid }}-message-hint" data-dwc-msg-hint hidden>Pour un traitement plus efficace, rédigez des phrases complètes et détaillez le problème : symptômes, manipulations déjà tentées, contexte d'installation, etc.</p>
+            </div>
+
+            <div class="dwc-field">
+              <p class="dwc-label" id="{{ uid }}-photos-label">Photos du problème (optionnel)</p>
+              <p class="dwc-hint" id="{{ uid }}-photos-hint">Une image vaut mille mots : joignez jusqu'à 5 photos (JPG ou PNG, 8 Mo max chacune). Elles seront envoyées avec votre message.</p>
+              <input type="file" accept="image/jpeg,image/png" multiple hidden data-dwc-photos-input>
+              <ul class="dwc-list" role="list" data-dwc-photos-list hidden></ul>
+              <button type="button" class="dwc-btn dwc-btn--outline dwc-btn--sm" style="margin-top:10px" data-dwc-photos-btn aria-describedby="{{ uid }}-photos-label {{ uid }}-photos-hint">
+                <span data-dwc-idle>{% render 'daewoo-contact-icon', name: 'image-plus' %}<span data-dwc-photos-btn-text>Joindre des photos</span></span>
+                <span data-dwc-busy hidden>{% render 'daewoo-contact-icon', name: 'loader', class: 'dwc-spin' %}Téléversement…</span>
+              </button>
+            </div>
+
+            <div class="dwc-wa">
+              <label class="dwc-wa__toggle">
+                <input type="checkbox" name="sendsVideoViaWhatsapp" data-dwc-wa-check>
+                <span>
+                  <span class="dwc-wa__title">{% render 'daewoo-contact-icon', name: 'video' %}J'envoie une vidéo du problème via WhatsApp</span>
+                  <span class="dwc-wa__text" style="display:block">Une vidéo aide notre équipe technique à comprendre le problème (bruits, voyants, manipulations). Cochez cette case : nous serons prévenus dans l'email et vous enverrez la vidéo directement par WhatsApp.</span>
+                </span>
+              </label>
+              <div class="dwc-wa__box" data-dwc-wa-box hidden>
+                <div>
+                  <p style="font-size:14px;font-weight:600">Envoyez votre vidéo via WhatsApp au :</p>
+                  <a class="dwc-wa__num" href="https://wa.me/{{ wa_digits }}" target="_blank" rel="noopener">{% render 'daewoo-contact-icon', name: 'message' %}{{ s.whatsapp_display | escape }}</a>
+                  <p class="dwc-small">Ou scannez le QR code depuis votre smartphone pour ouvrir directement la conversation WhatsApp.</p>
+                </div>
+                <div class="dwc-wa__qr">
+                  {%- if s.whatsapp_qr != blank -%}
+                    {{ s.whatsapp_qr | image_url: width: 256 | image_tag: loading: 'lazy', alt: 'QR code WhatsApp Daewoo Security' }}
+                  {%- else -%}
+                    {% render 'daewoo-contact-qr' %}
+                  {%- endif -%}
+                  <span aria-hidden="true">Scannez-moi</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dwc-hp" aria-hidden="true">
+              <label for="{{ uid }}-website">Ne pas remplir ce champ</label>
+              <input id="{{ uid }}-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="dwc-error" role="alert" data-dwc-error hidden>{% render 'daewoo-contact-icon', name: 'alert' %}<span data-dwc-error-text></span></div>
+
+            <button type="submit" class="dwc-btn dwc-btn--primary dwc-btn--block" data-dwc-submit>
+              <span data-dwc-idle>{% render 'daewoo-contact-icon', name: 'sparkles' %}{{ s.submit_label | escape }}<span class="dwc-btn__arrow">{% render 'daewoo-contact-icon', name: 'arrow-right' %}</span></span>
+              <span data-dwc-busy hidden>{% render 'daewoo-contact-icon', name: 'loader', class: 'dwc-spin' %}Analyse de votre demande…</span>
+            </button>
+            {%- if s.submit_note != blank -%}<p class="dwc-note">{{ s.submit_note | escape }}</p>{%- endif -%}
+          </form>
+
+          {%- comment -%} ---------- Étape 2 : réponse immédiate ---------- {%- endcomment -%}
+          <div class="dwc-answer" data-dwc-answer hidden>
+            <p class="dwc-eyebrow">{% render 'daewoo-contact-icon', name: 'sparkles' %}Réponse de l'assistant Daewoo</p>
+            <div class="dwc-ai" data-dwc-ai></div>
+            <div class="dwc-ai" data-dwc-ai-fallback hidden>Notre assistant n'a pas pu formuler de réponse automatique cette fois-ci. Transmettez votre demande à l'équipe : un expert vous répondra par email.</div>
+
+            <div class="dwc-next">
+              {% render 'daewoo-contact-icon', name: 'mail' %}
+              <div>
+                <p><strong>Et maintenant ?</strong></p>
+                <p data-dwc-next-default>Si la réponse ne vous suffit pas, cliquez sur <strong>Transmettre à l'équipe</strong> : un expert (<strong data-dwc-recipient></strong>) reprendra personnellement votre dossier.</p>
+                <p data-dwc-next-tech hidden>Notre <strong>agent IA technique</strong> ci-dessous peut souvent vous aider <strong>immédiatement</strong>, sans attendre la réponse par email. Si sa réponse ne vous suffit pas, cliquez sur <strong>Transmettre à l'équipe</strong> : un expert (<strong data-dwc-recipient></strong>) reprendra personnellement votre dossier.</p>
+              </div>
+            </div>
+
+            <div class="dwc-offer" data-dwc-offer hidden>
+              <p class="dwc-eyebrow">{% render 'daewoo-contact-icon', name: 'sparkles' %}Aller plus vite avec notre agent IA technique</p>
+              <p>Voulez-vous une <strong>réponse instantanée</strong> de notre agent IA spécialisé ? Il connaît toutes les centrales, caméras et accessoires Daewoo et peut vous guider en direct, étape par étape.</p>
+              <p class="dwc-small">Votre message pourra quand même être transmis à notre équipe humaine pour le suivi.</p>
+              <button type="button" class="dwc-btn dwc-btn--primary" data-dwc-chat-open>{% render 'daewoo-contact-icon', name: 'sparkles' %}Oui, ouvrir l'agent IA maintenant</button>
+            </div>
+
+            <div class="dwc-chat" data-dwc-chat hidden>
+              <p class="dwc-eyebrow">{% render 'daewoo-contact-icon', name: 'sparkles' %}Agent technique Daewoo Security</p>
+              <p class="dwc-small">L'agent connaît déjà votre situation : posez-lui directement vos questions.</p>
+              <div class="dwc-chat__log" role="log" aria-live="polite" aria-label="Conversation avec l'agent technique" tabindex="0" data-dwc-chat-log></div>
+              <form class="dwc-chat__form" data-dwc-chat-form>
+                <label class="dwc-sr" for="{{ uid }}-chat">Votre question à l'agent</label>
+                <input class="dwc-input" id="{{ uid }}-chat" type="text" maxlength="2000" autocomplete="off" placeholder="Posez votre question à l'agent…" data-dwc-chat-input>
+                <button type="submit" class="dwc-btn dwc-btn--primary" aria-label="Envoyer la question" data-dwc-chat-send>{% render 'daewoo-contact-icon', name: 'send' %}</button>
+              </form>
+            </div>
+
+            <div class="dwc-error" role="alert" data-dwc-send-error hidden>{% render 'daewoo-contact-icon', name: 'alert' %}<span data-dwc-send-error-text></span></div>
+
+            <div class="dwc-actions">
+              <button type="button" class="dwc-btn dwc-btn--ghost" data-dwc-edit>Modifier ma demande</button>
+              <button type="button" class="dwc-btn dwc-btn--outline" data-dwc-resolved>{% render 'daewoo-contact-icon', name: 'check-circle' %}J'ai réglé mon problème</button>
+              <button type="button" class="dwc-btn dwc-btn--primary" data-dwc-send>
+                <span data-dwc-idle>{% render 'daewoo-contact-icon', name: 'send' %}Transmettre à l'équipe</span>
+                <span data-dwc-busy hidden>{% render 'daewoo-contact-icon', name: 'loader', class: 'dwc-spin' %}Envoi en cours…</span>
+              </button>
+            </div>
+          </div>
+
+          {%- comment -%} ---------- Étape 3 : demande transmise ---------- {%- endcomment -%}
+          <div class="dwc-done" data-dwc-done hidden>
+            <span class="dwc-done__ico">{% render 'daewoo-contact-icon', name: 'check-circle' %}</span>
+            <div>
+              <h3>Message transmis</h3>
+              <p class="dwc-done__text">Votre demande a bien été envoyée à notre équipe (<strong data-dwc-recipient></strong>). Un conseiller revient vers vous très rapidement par email.</p>
+            </div>
+            <div class="dwc-recap">
+              <p class="dwc-recap__title">Récapitulatif</p>
+              <p data-dwc-recap-meta></p>
+              <p data-dwc-recap-msg></p>
+              <p data-dwc-recap-wa hidden>N'oubliez pas d'envoyer votre vidéo via WhatsApp au <a href="https://wa.me/{{ wa_digits }}" target="_blank" rel="noopener"><strong>{{ s.whatsapp_display | escape }}</strong></a>.</p>
+            </div>
+            <button type="button" class="dwc-btn dwc-btn--outline" data-dwc-reset>Nouvelle demande</button>
+          </div>
+        </div>
+      </div>
+
+      {%- liquid
+        assign trust_count = 0
+        for block in section.blocks
+          if block.type == 'trust'
+            assign trust_count = trust_count | plus: 1
+          endif
+        endfor
+      -%}
+      {%- if trust_count > 0 -%}
+        <ul class="dwc-trust" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'trust' -%}
+              <li class="dwc-trust__item" {{ block.shopify_attributes }}>
+                <p class="dwc-trust__head"><span class="dwc-trust__ico">{% render 'daewoo-contact-icon', name: block.settings.icon %}</span>{{ block.settings.title | escape }}</p>
+                <p class="dwc-trust__text">{{ block.settings.text | escape }}</p>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <address class="dwc-coords">
+        <ul class="dwc-coords__list" role="list">
+          {%- if s.support_email != blank -%}
+            <li class="dwc-coords__item"><span class="dwc-coords__label">SAV et support technique</span><a href="mailto:{{ s.support_email }}">{{ s.support_email }}</a></li>
+          {%- endif -%}
+          {%- if s.sales_email != blank -%}
+            <li class="dwc-coords__item"><span class="dwc-coords__label">Questions commerciales</span><a href="mailto:{{ s.sales_email }}">{{ s.sales_email }}</a></li>
+          {%- endif -%}
+          {%- if s.response_time != blank -%}
+            <li class="dwc-coords__item"><span class="dwc-coords__label">Délai de réponse</span><span>{{ s.response_time | escape }}</span></li>
+          {%- endif -%}
+          {%- if s.address_street != blank -%}
+            <li class="dwc-coords__item"><span class="dwc-coords__label">Adresse</span><span>{{ address_line | escape }}</span></li>
+          {%- endif -%}
+        </ul>
+      </address>
+
+      <template data-dwc-tpl-photo>
+        <li class="dwc-pickrow">
+          <span class="dwc-pickrow__name">{% render 'daewoo-contact-icon', name: 'image-plus' %}<span data-name></span></span>
+          <button type="button" class="dwc-link" data-remove>Retirer</button>
+        </li>
+      </template>
+      <template data-dwc-tpl-wait>
+        <div class="dwc-msg dwc-msg--wait">{% render 'daewoo-contact-icon', name: 'loader', class: 'dwc-spin' %}L'agent réfléchit…</div>
+      </template>
+      <div class="dwc-sr" aria-live="polite" aria-atomic="true" data-dwc-announcer></div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" data-dwc-config>
+  {
+    "apiBase": {{ s.api_url | json }},
+    "uploadUrl": {{ s.upload_url | json }},
+    "uploadKey": {{ s.upload_key | json }},
+    "uploadBucket": "contact-invoices",
+    "supportEmail": {{ s.support_email | json }},
+    "salesEmail": {{ s.sales_email | json }},
+    "cameraModels": {{ s.camera_models | json }},
+    "centrales": [
+      {%- assign first_c = true -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'centrale' and block.settings.label != blank -%}
+          {%- unless first_c -%},{%- endunless -%}{%- assign first_c = false -%}
+          {"id": {{ block.settings.label | json }}, "manualUrl": {{ block.settings.manual_url | default: '' | json }}}
+        {%- endif -%}
+      {%- endfor -%}
+    ],
+    "headings": {
+      "1": {{ s.form_heading | json }},
+      "2": "Votre réponse immédiate",
+      "3": "Demande transmise"
+    }
+  }
+</script>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": {{ page.title | default: s.heading | append: ' | Daewoo Security' | json }},
+    "url": {{ canonical_url | json }},
+    "inLanguage": "fr-FR",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | json }},
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ s.address_street | json }},
+        "postalCode": {{ s.address_postal | json }},
+        "addressLocality": {{ s.address_city | json }},
+        "addressCountry": "FR"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": {{ s.support_email | json }},
+          "availableLanguage": "French",
+          "areaServed": ["FR", "BE"]
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "email": {{ s.sales_email | json }},
+          "availableLanguage": "French",
+          "areaServed": ["FR", "BE"]
+        }
+      ]
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Contact Daewoo (natif)",
+  "tag": "section",
+  "class": "section-daewoo-contact",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "header", "content": "Colonne de gauche" },
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Daewoo Security" },
+    { "type": "text", "id": "heading", "label": "Titre principal (H1)", "default": "Nous contacter" },
+    { "type": "text", "id": "lead", "label": "Accroche", "default": "Une question ? Une réponse claire, sans attendre." },
+    { "type": "richtext", "id": "intro", "label": "Texte d'introduction", "info": "Masqué sur mobile pour garder le formulaire en haut de l'écran.", "default": "<p>Commerciale ou technique, décrivez votre demande : notre assistant vous répond immédiatement, puis un expert Daewoo prend le relais par email si besoin.</p>" },
+    { "type": "text", "id": "step1_title", "label": "Étape 1 : titre", "default": "Votre demande" },
+    { "type": "text", "id": "step1_text", "label": "Étape 1 : texte", "default": "Coordonnées, sujet et message" },
+    { "type": "text", "id": "step2_title", "label": "Étape 2 : titre", "default": "Réponse immédiate" },
+    { "type": "text", "id": "step2_text", "label": "Étape 2 : texte", "default": "Conseil IA et assistance technique" },
+    { "type": "text", "id": "step3_title", "label": "Étape 3 : titre", "default": "Transmission" },
+    { "type": "text", "id": "step3_text", "label": "Étape 3 : texte", "default": "Seulement si vous la confirmez" },
+    { "type": "text", "id": "aside_footer_title", "label": "Pied de colonne : titre", "default": "Service client basé en France" },
+    { "type": "text", "id": "aside_footer_text", "label": "Pied de colonne : texte", "default": "Réponse humaine sous 24 h · Mérignac" },
+
+    { "type": "header", "content": "Formulaire" },
+    { "type": "text", "id": "form_heading", "label": "Titre de l'étape 1", "default": "Comment pouvons-nous vous aider ?" },
+    { "type": "text", "id": "submit_label", "label": "Texte du bouton", "default": "Obtenir une réponse instantanée" },
+    { "type": "text", "id": "submit_note", "label": "Mention sous le bouton", "default": "Réponse immédiate par IA puis transmission à un expert humain." },
+    { "type": "textarea", "id": "camera_models", "label": "Références de caméras reconnues", "info": "Séparées par des virgules ou une par ligne.", "default": "IF501, IP501, IP506P, W501, W502, W503, W505M, W508MW, W508MG, W509MW, W510MW, W511MW, W512MW, IPC504M, NVR504, EP501, EP505, EP506, EF505L, EF501, EF502" },
+
+    { "type": "header", "content": "Encadré « Le saviez-vous ? »", "info": "Affiché pour les demandes commerciales." },
+    { "type": "text", "id": "tip_title", "label": "Titre", "default": "Le saviez-vous ?" },
+    { "type": "textarea", "id": "tip_text", "label": "Texte", "default": "Créez vous-même votre alarme sur mesure avec notre configurateur, ou choisissez l'un des packs que nos techniciens ont configurés pour vous." },
+    { "type": "url", "id": "configurator_link", "label": "Lien 1" },
+    { "type": "text", "id": "configurator_label", "label": "Texte du lien 1", "default": "Configurateur sur mesure" },
+    { "type": "url", "id": "packs_link", "label": "Lien 2" },
+    { "type": "text", "id": "packs_label", "label": "Texte du lien 2", "default": "Voir les packs prêts à l'emploi" },
+
+    { "type": "header", "content": "Vidéo via WhatsApp" },
+    { "type": "text", "id": "whatsapp_display", "label": "Numéro affiché", "default": "06 60 89 74 83" },
+    { "type": "text", "id": "whatsapp_number", "label": "Numéro international", "info": "Format +33…, utilisé pour le lien wa.me.", "default": "+33660897483" },
+    { "type": "image_picker", "id": "whatsapp_qr", "label": "QR code (facultatif)", "info": "Sans image, un QR code vers le 06 60 89 74 83 est affiché. À remplacer si le numéro change." },
+
+    { "type": "header", "content": "Coordonnées" },
+    { "type": "text", "id": "support_email", "label": "Email SAV et support", "default": "support@daewoo-security.fr" },
+    { "type": "text", "id": "sales_email", "label": "Email commercial", "default": "contact@daewoo-security.fr" },
+    { "type": "text", "id": "response_time", "label": "Délai de réponse", "default": "Sous 24 h" },
+    { "type": "text", "id": "address_street", "label": "Adresse : rue", "default": "15 Allée James Watt" },
+    { "type": "text", "id": "address_postal", "label": "Adresse : code postal", "default": "33700" },
+    { "type": "text", "id": "address_city", "label": "Adresse : ville", "default": "Mérignac" },
+
+    { "type": "header", "content": "Connexion technique", "info": "Service de réponse IA et d'envoi d'email (projet Lovable « Formulaire de contact Site internet ») et stockage des pièces jointes. Ne modifier qu'en cas de changement de ces services." },
+    { "type": "text", "id": "api_url", "label": "Adresse du service", "default": "https://formulairecontact.lovable.app" },
+    { "type": "text", "id": "upload_url", "label": "Adresse du stockage des pièces jointes", "default": "https://yztvrmjlqfqsfoqgsybg.supabase.co" },
+    { "type": "text", "id": "upload_key", "label": "Clé publique du stockage" },
+
+    { "type": "header", "content": "Espacements" },
+    { "type": "range", "id": "padding_top", "label": "Marge haute", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge basse", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "centrale",
+      "name": "Centrale",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Nom du modèle", "info": "Repris tel quel dans l'email envoyé à l'équipe.", "default": "Nouvelle centrale" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "url", "id": "manual_url", "label": "Lien du manuel PDF" }
+      ]
+    },
+    {
+      "type": "trust",
+      "name": "Réassurance",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icône", "default": "sparkles", "options": [
+          { "value": "sparkles", "label": "Étincelles (IA)" },
+          { "value": "message", "label": "Bulle" },
+          { "value": "shield", "label": "Bouclier" },
+          { "value": "mail", "label": "Email" },
+          { "value": "check-circle", "label": "Validation" }
+        ] },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Titre" },
+        { "type": "text", "id": "text", "label": "Texte", "default": "Texte de réassurance" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Contact Daewoo (natif)" }
+  ]
+}
+{% endschema %}
