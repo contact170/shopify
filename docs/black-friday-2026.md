@@ -617,3 +617,47 @@ par le dirigeant.
   mise en page compacte conservée ; aucune erreur Liquid.
 - 27/11 : fichier de référencement Lalog des 4 Packs Ultime transmis et
   validé par le dirigeant.
+
+### Rupture du contacteur WDS502Z et des packs Élite (30/11)
+
+- Le contacteur de porte Zigbee WDS502Z est en rupture ; arrivée prévue entre
+  le 10 et le 12 décembre. Tous les packs à base de centrale Élite en
+  contiennent : ils passent en rupture eux aussi (stock « disponible » mis à 0
+  à l'entrepôt 6 rue Léon Morane, bouton « Épuisé » sur la boutique).
+- Stocks « disponible » avant la mise à 0 (pour mémoire, à remplacer par le
+  stock réel à la réception) :
+
+| Article | SKU | Disponible avant | Engagé (commandes en cours) |
+| --- | --- | ---: | ---: |
+| Contacteur de porte WDS502Z | DAWDS502Z | 869 | 0 |
+| Configurateur WDS502Z | DAWDS502ZC | 666 | 26 |
+| Lot de 3 WDS502Z (configurateur) | DAWDS502ZP3 | 157 | 0 |
+| Starter pack Élite | PA501ZSTARTER | 473 | 0 |
+| Configurateur Starter pack Élite | PA501ZSTARTERC | 395 | 8 |
+| Offre exclusive Élite double W512MW | PA5012601-001 | 73 | 0 |
+| Offre exclusive Pack Élite | PA5012601-003 | 70 | 0 |
+| PA570 Zenguard | PA570 | 82 | 1 |
+| PA571 Defense+ | PA571 | 98 | 0 |
+| PA572 Horizon+ | PA572 | 99 | 0 |
+| PA573 Harmonie+ | PA573 | 90 | 0 |
+| PA574 Tranquillité+ | PA574 | 43 | 5 |
+
+- Les commandes déjà passées (colonne « engagé ») ne sont pas touchées.
+- Non concernés : centrale Élite seule (DAPA501Z) et sa version configurateur
+  (DAPA501ZC), les autres accessoires Élite.
+- Message de disponibilité (métachamps `custom.dispo_titre` / `custom.dispo_texte`)
+  renseigné sur les 12 produits ci-dessus. WDS502Z et ses 2 versions
+  configurateur : « Rupture de stock : retour prévu entre le 10 et le 12
+  décembre ». Les 9 packs : « Pack momentanément épuisé : retour prévu entre le
+  10 et le 12 décembre », avec un texte qui renvoie vers les packs Vigilia et
+  Touch. Sur l'offre Élite double, PA573 et PA574, ce message remplace celui
+  de la W512MW. Aucun changement de thème : l'encadré et la ligne du panier
+  existent déjà (rupture W512MW du 25/11).
+- Contrôle en ligne (thème « Offre Ultime 27112026 (Claude) ») : sur les 9
+  fiches, message visible juste au-dessus du bouton « Rupture de stock »
+  (grisé), sur mobile et sur ordinateur ; ajout au panier refusé (422) ;
+  aucune erreur Liquid, pas de débordement mobile.
+- Fiche Notion de Franck : partie « 1 ter » ajoutée, partie 1 bis et tableau
+  de la Finale mis à jour. À resynchroniser dans Chatbase.
+- À faire à la réception (10–12 décembre) : remettre le stock réel des 12
+  articles, puis vider leurs deux métachamps « Disponibilité ».
