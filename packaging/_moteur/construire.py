@@ -1041,6 +1041,7 @@ def main():
         if not name.startswith(('Poppins', 'JetBrainsMono')):
             warn.append({'face': '-', 'type': f'police de secours utilisée ({name}) : un caractère manque dans Poppins', 'element': '-'})
 
+    n_conf = len(re.findall(r'\{\{.*?\}\}', json.dumps(produit, ensure_ascii=False)))
     if not brouillon:
         print('› Planche BAT, 3D et dossier fournisseur…')
         html, Wb, _ = build_html(P, G, 'bat', tmp, [])
@@ -1053,9 +1054,15 @@ def main():
         run(['node', os.path.join(MOTEUR, 'outils.js'), 'pdf', os.path.join(tmp, 'ref.html'), os.path.join(tmp, 'ref'), str(W), str(Hh), '1'])
         gs = ['gs', '-q', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite', '-sColorConversionStrategy=CMYK',
               '-sProcessColorModel=DeviceCMYK', '-dCompatibilityLevel=1.6', '-dAutoRotatePages=/None', '-dNoOutputFonts']
-        run(gs + [f'-sOutputFile={dossier}/{modele}_DAEWOO_dossier_fournisseur.pdf', f'{tmp}/bat.pdf', f'{tmp}/impression.pdf', f'{tmp}/ref.pdf'])
-        run(gs + [f'-sOutputFile={dossier}/{modele}_impression_CMJN.pdf', f'{tmp}/impression.pdf'])
-        shutil.copy(f'{tmp}/impression.pdf', f'{dossier}/{modele}_impression_RVB.pdf')
+        if n_conf:
+            print(f'⛔ Dossier fournisseur et PDF d’impression NON générés : {n_conf} champ(s) encore « à confirmer ».')
+            for f_ in ('_DAEWOO_dossier_fournisseur.pdf', '_impression_CMJN.pdf', '_impression_RVB.pdf'):
+                if os.path.exists(f'{dossier}/{modele}{f_}'):
+                    os.remove(f'{dossier}/{modele}{f_}')
+        else:
+            run(gs + [f'-sOutputFile={dossier}/{modele}_DAEWOO_dossier_fournisseur.pdf', f'{tmp}/bat.pdf', f'{tmp}/impression.pdf', f'{tmp}/ref.pdf'])
+            run(gs + [f'-sOutputFile={dossier}/{modele}_impression_CMJN.pdf', f'{tmp}/impression.pdf'])
+            shutil.copy(f'{tmp}/impression.pdf', f'{dossier}/{modele}_impression_RVB.pdf')
         for v in ('avant', 'arriere'):
             Image.open(f'{tmp}/3d_{v}.png').convert('RGB').save(f'{dossier}/{modele}_maquette_3D_{v}.jpg', quality=92, subsampling=0)
         b = Image.open(f'{tmp}/bat.png').convert('RGB')
@@ -1064,7 +1071,6 @@ def main():
         hero = Image.open(faces_png['hero']).convert('RGB')
         hero.save(f'{dossier}/{modele}_face_principale.png', optimize=True)
 
-    n_conf = len(re.findall(r'\{\{.*?\}\}', json.dumps(produit, ensure_ascii=False)))
     if n_conf:
         print(f'ℹ Brouillon : {n_conf} champ(s) « à confirmer » affichés en orange.')
     json.dump(warn, open(os.path.join(tmp, 'controles.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -21,12 +21,15 @@ produits / SEO » (fusion décidée par le dirigeant le 29/10/2026).
 Le designer packaging se lance d'un clic depuis le cockpit (artifact « Cockpit
 Daewoo Security », bouton « Nouvelle boîte produit » ou carte « Designer
 packaging » dans « Mes agents ») :
-- le bouton tente d'abord de créer une session Claude Code neuve (outil
-  `create_session`, dépôt `contact170/shopify`, environnement « shopify ») ;
-- si la page n'a pas droit à cet outil, il déclenche la tâche sans horaire
-  `trig_01J3LXEJ8xao9LJyfdgPtq9x`, qui réveille la session « Atelier packaging
-  Daewoo » ;
-- dans les deux cas, la session s'ouvre dans un nouvel onglet.
+- le clic ouvre aussitôt la session « Atelier packaging Daewoo »
+  (`session_01LiMrJJcvsmojbtPnegq8MZ`), pendant le clic, pour que le
+  navigateur ne bloque pas l'onglet ;
+- il déclenche ensuite la tâche sans horaire `trig_01J3LXEJ8xao9LJyfdgPtq9x`,
+  qui envoie la consigne de lancement à cette session.
+
+Le compte n'autorise pas la création de session (`create_session`) depuis
+une page. La première version du bouton, qui l'essayait, a été corrigée le
+30/11/2026.
 
 Le bouton utilise la branche `claude/sleepy-newton-c5pdfc` tant que l'agent n'est
 pas fusionné dans `main`. Après la fusion, il faut remplacer `branch` par `main`
@@ -152,6 +155,21 @@ disparaît :
    section « Tâches planifiées » de cette note.
 
 ## Historique
+
+### Boîte IF505 et correctifs du designer packaging (30/11/2026)
+
+- Nouvelle boîte IF505 (caméra intérieure, gabarit fabricant « C690 Stand »,
+  88 × 85 × 65 mm) en brouillon dans `packaging/IF505/`. Concept « deux
+  façons de l'installer » : sur une table ou sur une vitre (support aimanté).
+- Le moteur gagne :
+  - des gabarits pour petites boîtes (`hero_duo`, `usages`,
+    `application_compacte`, `dos_compact`, fiche compacte) ;
+  - des champs `{{à confirmer}}` affichés en orange ;
+  - une sécurité : aucun dossier fournisseur ni PDF d'impression tant qu'il
+    reste un champ à confirmer.
+- Bouton du cockpit corrigé : le lancement du 30/11 à 9 h 46 avait bien
+  réveillé l'atelier, mais l'onglet, ouvert trop tard, avait été bloqué par
+  le navigateur.
 
 ### Création du designer packaging `/boite-produit` (27/11/2026)
 
