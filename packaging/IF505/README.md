@@ -1,6 +1,6 @@
 # Boîte DAEWOO IF505 — caméra intérieure
 
-**En attente du fournisseur (30/11/2026)** : le support magnétique pour vitre n'est pas livré selon le dirigeant, alors que la fiche du fabricant mentionne « magnetic clips ×2 ». Les mentions liées à la vitre s'affichent en orange et le dossier fournisseur est bloqué. Questions envoyées : `message_fournisseur.md` (anglais et chinois).
+**En attente du fournisseur (30/11/2026)** : le support magnétique pour vitre n'est pas livré selon le dirigeant, alors que la fiche du fabricant mentionne « magnetic clips ×2 ». Les mentions liées à la vitre s'affichent en orange et le dossier fournisseur est bloqué. Questions au fournisseur dans `message_fournisseur.md` (anglais et chinois) : patte de collage, contenu exact de la boîte, Wi-Fi bi-bande (doute du dirigeant), distance de détection avec et sans vitre, fonctionnement de la vision nocturne. Le Wi-Fi 5 GHz et la vision nocturne couleur sont aussi en orange en attendant sa réponse.
 
 Version 1 du 30/11/2026. Référence fabricant : C690. Elle n'est imprimée nulle part : la boîte porte IF505.
 

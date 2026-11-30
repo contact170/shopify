@@ -2,21 +2,46 @@
 
 ## English
 
-**Subject: C690 Stand — packaging dieline and questions (Daewoo IF505)**
+**Subject: C690 Stand — packaging dieline and product questions (Daewoo IF505)**
 
 Hello,
 
-Thank you for the C690 Stand dieline and the specification sheet. Before we send you the final packaging artwork, could you please check the following points:
+Thank you for the C690 Stand dieline and the specification sheet. Before we finalise the packaging, could you please answer the following points:
 
 1. **Dieline: missing glue flap.** The dieline "C690Stand_Die_Cut" (88 × 85 × 65 mm) has no glue flap, so the box cannot be assembled as drawn. Please add the glue flap and send us the corrected dieline (AI or vector PDF). We will place our artwork on the corrected file.
-2. **Board material and finish.** The dieline does not specify the material. Please confirm the board and finish (for example: 300 g white card + matte lamination, CMYK printing).
-3. **Package contents.** We understand the box contains the table stand but no magnetic window mount. Please confirm the final accessory list for the C690 Stand version. Your specification sheet lists "camera main unit, magnetic clips ×2, power adapter, instruction manual, cable clips": what exactly are the "magnetic clips ×2"? Can the camera be attached to a window with the included accessories?
-4. **Power adapter.** Please confirm the adapter has an EU plug (CE marked), and tell us the length of the USB-C power cable.
-5. **App.** The specification sheet mentions the Tuya app. This camera must work with our own app, "Daewoo Home Connect". Please confirm the devices will be bound to this app before shipping.
-6. **Product images.** Please send high-resolution photos of the camera on its table stand (front view, white or transparent background, at least 2000 px high), and the layered source files if available.
-7. **Specification sheet.** Your Excel file contains two products (C680 and C690). Please confirm that the sheet "TC692 TC693" is the correct one for the C690 Stand.
 
-As soon as we receive the corrected dieline, we will send you the final print-ready artwork.
+2. **Exact box contents.** Please send the complete list of everything inside the box, with quantities, and ideally a photo of the contents laid out. In particular:
+   - camera main unit;
+   - table stand: included?
+   - power adapter: EU plug, CE marked?
+   - USB-C power cable: length?
+   - instruction manual (language?);
+   - cable clips: how many?
+   - "magnetic clips ×2" listed in your specification sheet: what are they exactly? Is any magnetic window mount included? Can the camera be attached to a window with the included accessories?
+   - screws, adhesive pads or anything else?
+
+3. **Wi-Fi: dual band 2.4 GHz and 5 GHz?** Your sheet says "2.4 GHz / 5 GHz" but also "IEEE 802.11 b/g/n 1T1R". Please confirm that the camera really supports 5 GHz Wi-Fi (dual band), tell us which Wi-Fi chipset it uses, and confirm that it can be paired on a 5 GHz network with the app.
+
+4. **Detection distance.** Please give the effective detection distance for motion detection and human detection:
+   - without glass;
+   - behind a window glass (the camera inside, looking outside);
+   - for each case, in daytime and at night.
+
+5. **Night vision.** Your sheet says "full-colour night vision" with no fill light (no infrared LED, no white LED). Please explain how it works:
+   - can the camera see anything in complete darkness?
+   - what minimum ambient light is needed (the sheet says 0.01 lux)?
+   - does it switch to black and white at some point?
+   - behind a window at night, are there reflections on the glass?
+
+6. **Board material and finish.** The dieline does not specify the material. Please confirm the board and finish (for example: 300 g white card + matte lamination, CMYK printing).
+
+7. **App.** Your sheet mentions the Tuya app. This camera must work with our own app, "Daewoo Home Connect". Please confirm the devices will be bound to this app before shipping.
+
+8. **Product images.** Please send high-resolution photos of the camera on its table stand (front view, white or transparent background, at least 2000 px high), and the layered source files if available.
+
+9. **Specification sheet.** Your Excel file contains two products (C680 and C690). Please confirm that the sheet "TC692 TC693" is the correct one for the C690 Stand.
+
+As soon as we receive your answers and the corrected dieline, we will send you the final print-ready artwork.
 
 Thank you,
 Best regards,
@@ -28,21 +53,46 @@ Daewoo Security (Liz Invest SAS)
 
 ## 中文
 
-**主题：C690 Stand 包装刀模及相关问题（Daewoo IF505）**
+**主题：C690 Stand 包装刀模及产品问题（Daewoo IF505）**
 
 您好，
 
-感谢您提供 C690 Stand 的刀模和规格书。在我们发送最终包装设计稿之前，请帮忙确认以下几点：
+感谢您提供 C690 Stand 的刀模和规格书。在我们定稿包装之前，请帮忙回复以下问题：
 
 1. **刀模缺少糊口位。** 刀模文件"C690Stand_Die_Cut"（88 × 85 × 65 mm）没有糊口位，按现在的图纸无法成型。请补上糊口位，并发回修正后的刀模（AI 或矢量 PDF）。我们会在修正后的刀模上排版。
-2. **纸盒材质和工艺。** 刀模上没有注明材质。请确认纸张和表面工艺（例如：300克白卡 + 哑膜，四色印刷）。
-3. **包装清单。** 我们的理解是：盒内有桌面支架，但没有磁吸窗户支架。请确认 C690 Stand 版本的最终配件清单。规格书上写的是"摄像机主机、磁吸扣 ×2、电源适配器、说明书、理线夹"，请说明"磁吸扣 ×2"具体是什么配件？用盒内的配件可以把摄像机固定在窗户玻璃上吗？
-4. **电源适配器。** 请确认电源适配器为欧规插头（带 CE 认证），并告知 USB-C 电源线的长度。
-5. **App。** 规格书上写的是涂鸦（Tuya）App。本产品需要使用我们自己的 App"Daewoo Home Connect"，请确认出货前设备会绑定到这个 App。
-6. **产品图片。** 请提供摄像机装在桌面支架上的高清产品图（正面，白底或透明底，高度至少 2000 像素），如有分层源文件也请一并发送。
-7. **规格书。** 您发来的 Excel 文件里有两个产品（C680 和 C690）。请确认"TC692 TC693"这一页是 C690 Stand 的正确规格。
 
-收到修正后的刀模后，我们会尽快发回最终的印刷文件。
+2. **盒内物品的准确清单。** 请提供盒内所有物品的完整清单（含数量），最好附上一张实物摆拍照片。特别请确认：
+   - 摄像机主机；
+   - 桌面支架：是否包含？
+   - 电源适配器：是否为欧规插头、带 CE 认证？
+   - USB-C 电源线：长度是多少？
+   - 说明书（什么语言？）；
+   - 理线夹：几个？
+   - 规格书里写的"磁吸扣 ×2"具体是什么配件？是否包含磁吸窗户支架？用盒内的配件可以把摄像机固定在窗户玻璃上吗？
+   - 是否还有螺丝、背胶或其他配件？
+
+3. **Wi-Fi：是否支持 2.4 GHz 和 5 GHz 双频？** 规格书写的是"2.4 GHz / 5 GHz"，但无线标准写的是"IEEE 802.11 b/g/n 1T1R"。请确认摄像机是否真正支持 5 GHz Wi-Fi（双频），使用的是哪款 Wi-Fi 芯片，以及用 App 配网时能否连接 5 GHz 网络。
+
+4. **侦测距离。** 请告知移动侦测和人形侦测的有效距离：
+   - 没有玻璃时；
+   - 隔着窗户玻璃时（摄像机在室内，朝外拍摄）；
+   - 以上两种情况，请分别说明白天和夜间的距离。
+
+5. **夜视。** 规格书写的是"全彩夜视"，但没有补光灯（无红外灯、无白光灯）。请说明夜视的工作原理：
+   - 在完全黑暗的环境下能否看到画面？
+   - 需要的最低环境光照是多少（规格书写的是 0.01 Lux）？
+   - 会不会在某个时候切换成黑白画面？
+   - 夜间隔着窗户玻璃拍摄时，玻璃上会不会有反光？
+
+6. **纸盒材质和工艺。** 刀模上没有注明材质。请确认纸张和表面工艺（例如：300克白卡 + 哑膜，四色印刷）。
+
+7. **App。** 规格书上写的是涂鸦（Tuya）App。本产品需要使用我们自己的 App"Daewoo Home Connect"，请确认出货前设备会绑定到这个 App。
+
+8. **产品图片。** 请提供摄像机装在桌面支架上的高清产品图（正面，白底或透明底，高度至少 2000 像素），如有分层源文件也请一并发送。
+
+9. **规格书。** 您发来的 Excel 文件里有两个产品（C680 和 C690）。请确认"TC692 TC693"这一页是 C690 Stand 的正确规格。
+
+收到您的回复和修正后的刀模后，我们会尽快发回最终的印刷文件。
 
 谢谢！
 此致
