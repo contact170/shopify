@@ -708,3 +708,37 @@ par le dirigeant.
 - Fiche Notion de Franck : partie 1 ter réécrite. À resynchroniser.
 - À faire à la réception : remettre le stock réel, vider les métachamps
   « Disponibilité » et désactiver `custom.dispo_popup` des 12 produits.
+- 30/11 vers 9h30 : « Précommande Élite 30112026 (Claude) » publiée par le
+  dirigeant. Contrôle en ligne : fenêtre de confirmation et message sur PA570,
+  PA574, offre Élite double, Starter et WDS502Z (« Annuler » : panier vide) ;
+  Sécurité Intégrale garde son message W512MW sans fenêtre ; Essentiel sans
+  message ni fenêtre ; accueil et page BF en place ; aucune erreur.
+
+### Prolongation des offres Black Friday jusqu'au mardi 1er décembre 9h (30/11)
+
+- Décision du dirigeant : toutes les offres Black Friday restent jusqu'au
+  mardi 1er décembre 2026 à 9h (au lieu du lundi 30 novembre 23h59).
+- Remises : les 11 remises « BF finale … (configurateur) » prolongées
+  jusqu'au 2026-12-01T08:00:00Z (9h Paris). Montants, minimums et cumuls
+  inchangés (contrôlés avant et après).
+- Thème : copie « Prolongation BF 1er déc 9h 30112026 (Claude) »
+  (`gid://shopify/OnlineStoreTheme/210354078036`), faite depuis le thème en
+  ligne « Précommande Élite 30112026 (Claude) ». Toutes les dates de fin
+  `2026-11-30T23:59:59+01:00` passées à `2026-12-01T09:00:00+01:00` (bandeau
+  d'en-tête, accueil, page BF, encart Finale, bon d'achat des fiches et du
+  panier, renvoi fiche, article, Starter Vigilia, llms.txt) et textes
+  « 30 novembre » remplacés par « 1er décembre 9h ». À PUBLIER AVANT CE SOIR
+  23h59 : sinon les blocs Black Friday disparaissent à minuit.
+- Contrôle de la copie en aperçu : comptes à rebours à ~23 h, bandeau « Se
+  termine demain à 9h00 », plus aucun « 30 novembre », fenêtre Élite
+  conservée, aucune erreur Liquid ni JavaScript.
+- Configurateur Lovable : dates et libellés passés à « mardi 1er décembre
+  9h » (Finale, encart des 6 packs, devis), tests mis à jour (commit
+  `007fc2b`), PAS ENCORE PUBLIÉ. Les devis déjà enregistrés gardent leur fin
+  au 30/11 23h59 (non modifiés en base).
+- Fiche Notion de Franck : échéances passées au mardi 1er décembre 9h.
+- Mardi 1er décembre après 9h : fin de l'Offre Ultime (dépublier ou changer
+  le prix, retirer de la collection et du carrousel) ; remettre les prix du
+  DB502W (129,90), de la W503 (119,90) et du NutriVision (159,90) et vider
+  leurs prix barrés ; les remises de la Finale et les blocs BF s'arrêtent
+  seuls à 9h.
