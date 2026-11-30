@@ -661,3 +661,50 @@ par le dirigeant.
   de la Finale mis à jour. À resynchroniser dans Chatbase.
 - À faire à la réception (10–12 décembre) : remettre le stock réel des 12
   articles, puis vider leurs deux métachamps « Disponibilité ».
+
+### Packs Élite remis en vente, expédition entre le 15 et le 20 décembre (30/11)
+
+- Décision du dirigeant : laisser les packs Élite et le WDS502Z en vente, avec
+  « Expédition entre le 15 et le 20 décembre, livraison avant Noël » sur la
+  fiche, dans une fenêtre à confirmer avant l'ajout au panier, et dans le
+  panier. Réassort attendu : 600 WDS502Z (arrivée entre le 10 et le 12/12).
+- Répartition des 600 contacteurs : 87 déjà dus aux commandes en attente
+  (26 DAWDS502ZC, 8 Starters du configurateur ×2, 5 PA574 ×8, 1 PA570 ×5),
+  456 ouverts à la vente, 57 de réserve. Contenu en WDS502Z : Starter 2,
+  offres exclusives Élite 4, PA570 5, PA571 6, PA572 et PA573 7, PA574 8.
+
+| Article | SKU | Stock ouvert | WDS502Z |
+| --- | --- | ---: | ---: |
+| Contacteur WDS502Z | DAWDS502Z | 30 | 30 |
+| Configurateur WDS502Z | DAWDS502ZC | 130 | 130 |
+| Lot de 3 WDS502Z | DAWDS502ZP3 | 5 | 15 |
+| Starter pack Élite | PA501ZSTARTER | 15 | 30 |
+| Configurateur Starter Élite | PA501ZSTARTERC | 40 | 80 |
+| Offre Élite double W512MW | PA5012601-001 | 3 | 12 |
+| Offre Pack Élite | PA5012601-003 | 5 | 20 |
+| PA570 Zenguard | PA570 | 3 | 15 |
+| PA571 Defense+ | PA571 | 3 | 18 |
+| PA572 Horizon+ | PA572 | 3 | 21 |
+| PA573 Harmonie+ | PA573 | 3 | 21 |
+| PA574 Tranquillité+ | PA574 | 8 | 64 |
+| Total | | | 456 |
+
+- Métachamps : nouveau texte de `custom.dispo_titre` / `custom.dispo_texte`
+  sur les 12 produits ; nouvelle définition « Disponibilité – confirmation
+  avant ajout au panier » (`custom.dispo_popup`, booléen) activée sur les 12.
+- Thème : copie « Précommande Élite 30112026 (Claude) »
+  (`gid://shopify/OnlineStoreTheme/210350899540`), faite depuis le thème en
+  ligne « Offre Ultime 27112026 (Claude) ». Nouveau snippet `dw-dispo-popup`
+  rendu avant `</body>` sur les fiches (ligne ajoutée sous `dw-dispo-message`
+  dans `layout/theme.liquid`). Copie : `theme/precommande-elite-2026/`.
+- Aperçu vérifié (mobile et ordinateur) : fenêtre au clic sur le bouton
+  principal et sur la barre collante ; « Annuler », Échap et clic sur le fond
+  ne mettent rien au panier ; « J'ai compris » ajoute le pack (PA570, Starter,
+  WDS502Z), et le pack + la carte SIM si elle est sélectionnée ; pas de
+  fenêtre sur un pack non concerné (Essentiel) ; aucune erreur JavaScript.
+- En ligne (sans attendre la publication) : packs commandables, message
+  « Expédition entre le 15 et le 20 décembre, livraison avant Noël » au-dessus
+  du bouton et dans le panier.
+- Fiche Notion de Franck : partie 1 ter réécrite. À resynchroniser.
+- À faire à la réception : remettre le stock réel, vider les métachamps
+  « Disponibilité » et désactiver `custom.dispo_popup` des 12 produits.

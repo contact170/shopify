@@ -1,0 +1,126 @@
+{%- comment -%}
+  Fenêtre de confirmation avant l'ajout au panier (30/11/2026, précommande Élite).
+  Affichée sur la fiche d'un produit dont le métachamp « Disponibilité –
+  confirmation avant ajout au panier » (custom.dispo_popup) est activé et dont le
+  « Disponibilité – titre » (custom.dispo_titre) est renseigné. Elle reprend le
+  titre et le message de disponibilité. Le clic sur un bouton d'achat du produit
+  est mis en attente ; « J'ai compris » le relance tel quel (pack seul ou pack +
+  accessoires), « Annuler » ne met rien au panier. Une seule confirmation par page.
+  Pour la retirer d'un produit : désactiver son métachamp custom.dispo_popup.
+  Rendu en fin de page par layout/theme.liquid (fiches produits seulement).
+{%- endcomment -%}
+{%- if product and product.metafields.custom.dispo_popup.value == true -%}
+  {%- assign dwp_titre = product.metafields.custom.dispo_titre.value | strip -%}
+  {%- if dwp_titre != blank -%}
+    {%- assign dwp_texte = product.metafields.custom.dispo_texte.value | strip -%}
+    <div id="dw-popup" class="dw-popup" hidden>
+      <div class="dw-popup__fond" data-dwp-fermer></div>
+      <div class="dw-popup__boite" role="dialog" aria-modal="true" aria-labelledby="dw-popup-titre"{% if dwp_texte != blank %} aria-describedby="dw-popup-texte"{% endif %}>
+        <span class="dw-popup__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <p class="dw-popup__sur">À savoir avant de commander</p>
+        <p id="dw-popup-titre" class="dw-popup__titre">{{ dwp_titre | escape }}</p>
+        {%- if dwp_texte != blank -%}<p id="dw-popup-texte" class="dw-popup__texte">{{ dwp_texte | escape | newline_to_br }}</p>{%- endif -%}
+        <div class="dw-popup__actions">
+          <button type="button" class="dw-popup__ok" data-dwp-ok>J'ai compris, j'ajoute au panier</button>
+          <button type="button" class="dw-popup__non" data-dwp-fermer>Annuler</button>
+        </div>
+      </div>
+    </div>
+    <style>
+      .dw-popup{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;font-family:inherit;}
+      .dw-popup[hidden]{display:none;}
+      .dw-popup .dw-popup__fond{display:block;position:absolute;inset:0;background:rgba(10,15,46,.55);}
+      .dw-popup__boite{position:relative;width:100%;max-width:440px;box-sizing:border-box;padding:26px 22px 20px;border-radius:20px;background:#fff;color:#1d2340;text-align:center;box-shadow:0 24px 60px rgba(10,15,46,.35);animation:dwPopIn .18s ease-out;}
+      @keyframes dwPopIn{from{opacity:0;transform:translateY(10px) scale(.98);}to{opacity:1;transform:none;}}
+      @media (prefers-reduced-motion:reduce){.dw-popup__boite{animation:none;}}
+      .dw-popup__ico{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#ffd84d;color:#3d2e00;}
+      .dw-popup__ico svg{width:24px;height:24px;}
+      .dw-popup__sur{margin:12px 0 0;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a6a00;}
+      .dw-popup__titre{margin:6px 0 0;font-size:20px;font-weight:800;line-height:1.3;color:#0a0f2e;}
+      .dw-popup__texte{margin:10px 0 0;font-size:15px;line-height:1.5;color:#3b4160;}
+      .dw-popup__actions{display:flex;flex-direction:column;gap:8px;margin-top:20px;}
+      .dw-popup__ok,.dw-popup__non{width:100%;min-height:50px;padding:12px 16px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;}
+      .dw-popup__ok{border:0;background:#0a0f2e;color:#fff;}
+      .dw-popup__ok:hover{background:#1d2a6b;}
+      .dw-popup__non{border:1px solid #d5d8e5;background:#fff;color:#3b4160;font-weight:600;}
+      .dw-popup__ok:focus-visible,.dw-popup__non:focus-visible{outline:3px solid #ffd84d;outline-offset:2px;}
+      html.dw-popup-ouvert{overflow:hidden;}
+    </style>
+    <script>
+      (function () {
+        var pop = document.getElementById('dw-popup');
+        if (!pop) return;
+        var ids = {{ product.variants | map: 'id' | json }}.map(String);
+        var accord = false;
+        var attente = null;
+        var avant = null;
+        function formDe(el) {
+          if (el.form) return el.form;
+          var f = el.getAttribute('form');
+          if (f) return document.getElementById(f);
+          return el.closest('form');
+        }
+        function estCeProduit(f) {
+          if (!f) return false;
+          if (String(f.getAttribute('action')).indexOf('/cart/add') < 0) return false;
+          var champ = f.querySelector('[name="id"]');
+          return !!champ && ids.indexOf(String(champ.value)) > -1;
+        }
+        function ouvrir(suite) {
+          attente = suite;
+          avant = document.activeElement;
+          pop.hidden = false;
+          document.documentElement.classList.add('dw-popup-ouvert');
+          pop.querySelector('[data-dwp-ok]').focus();
+        }
+        function fermer() {
+          pop.hidden = true;
+          document.documentElement.classList.remove('dw-popup-ouvert');
+          attente = null;
+          if (avant && avant.focus) avant.focus();
+        }
+        document.addEventListener('click', function (e) {
+          if (accord) return;
+          if (!e.target.closest) return;
+          var el = e.target.closest('button, input[type="submit"]');
+          if (!el) return;
+          if (el.disabled) return;
+          if (el.type !== 'submit') return;
+          if (el.closest('#dw-popup, cart-drawer, #CartDrawer, .cart-drawer, header, footer')) return;
+          if (!estCeProduit(formDe(el))) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          ouvrir(function () { el.click(); });
+        }, true);
+        document.addEventListener('submit', function (e) {
+          if (accord) return;
+          var f = e.target;
+          if (!estCeProduit(f)) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          ouvrir(function () { if (f.requestSubmit) f.requestSubmit(); else f.submit(); });
+        }, true);
+        pop.addEventListener('click', function (e) {
+          if (e.target.closest('[data-dwp-ok]')) {
+            accord = true;
+            var suite = attente;
+            fermer();
+            if (suite) suite();
+          } else if (e.target.closest('[data-dwp-fermer]')) {
+            fermer();
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (pop.hidden) return;
+          if (e.key === 'Escape') { fermer(); return; }
+          if (e.key === 'Tab') {
+            var b = pop.querySelectorAll('button');
+            var premier = b[0], dernier = b[b.length - 1];
+            if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+            else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+          }
+        });
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}
