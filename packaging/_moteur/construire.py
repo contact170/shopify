@@ -581,6 +581,11 @@ def face_hero_duo(c, w, h, zones):
         txt += (f'<div class="chk" data-nom="pastille" style="display:inline-block;margin-top:{2.6*s:.2f}mm;background:{C["rouge"]};border-radius:{2.2*s:.2f}mm;padding:{0.7*s:.2f}mm {2.2*s:.2f}mm {0.6*s:.2f}mm">'
                 + T(pill['texte'], 1.9 * s, 600, '#fff', 0.12, 1.2, chk=False) + '</div>'
                 + T(pill.get('detail', ''), 1.65 * s, 300, C['gris1'], 0, 1.3, f'margin-top:{1.3*s:.2f}mm', nom='détail pastille'))
+    pts = P.get('points', [])[:3]
+    if pts:
+        txt += f'<div style="margin-top:{2.6*s:.2f}mm;display:flex;flex-direction:column;gap:{0.9*s:.2f}mm">' + ''.join(
+            f'<div style="display:flex;align-items:center;gap:{1.3*s:.2f}mm"><div style="width:{0.9*s:.2f}mm;height:{0.9*s:.2f}mm;background:{C["rouge"]};flex:none"></div>'
+            + T(pt_, 1.75 * s, 500, '#fff', 0, 1.25, nom='point fort') + '</div>' for pt_ in pts) + '</div>'
     H.append(at(pad, 15.5 * s, txt, col_w))
     cl, ct = 0.48 * w, 6 * s
     cw, ch = w - 4.5 * s - cl, h * 0.735 - ct
@@ -851,6 +856,8 @@ def annotations(P, G, faces):
     tb.append(('Lid artwork reads from the FRONT panel · 盖面文字朝正面方向', 400, 2.6, '#111'))
     if has_inner:
         tb.append(('Inner flap printed upside down · 内折页倒印', 400, 2.6, '#111'))
+    for r_ in fab.get('remarques', []):
+        tb.append((r_, 600, 2.6, '#D4380D'))
     tb += [('Factory label: white box next to barcode (back) · 贴纸位置：背面条码旁白框', 400, 2.6, '#111'),
            (f'Barcode EAN-13: {P["ean"]} ({round(P["_ean_mag"]*100)} %) · 条码', 400, 2.6, '#111'),
            ('All text converted to outlines · 文字已转曲', 400, 2.6, '#111')]

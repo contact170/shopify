@@ -1,40 +1,45 @@
-# Boîte DAEWOO IF505 — caméra intérieure (BROUILLON de design)
+# Boîte DAEWOO IF505 — caméra intérieure
 
-> **Brouillon du 30/11/2026, à ne pas envoyer au fournisseur.** SKU IF505, EAN 3760285866520 et application Daewoo Home Connect sont confirmés ; les caractéristiques restent à confirmer. Les champs inconnus s'affichent en orange sur la boîte.
+Version 1 du 30/11/2026. Référence fabricant : C690. Elle n'est imprimée nulle part : la boîte porte IF505.
 
-Format du fabricant : gabarit `C690Stand_Die_Cut`, boîte **88 × 85 × 65 mm** (mesurée 87,6 × 84,6 × 64,6 mm).
+- Gabarit fabricant : `C690Stand_Die_Cut`, boîte **88 × 85 × 65 mm**.
+- Caractéristiques : fiche fabricant C690, onglet « TC692 TC693 » du fichier Excel. Le premier onglet décrit un autre modèle, le C680.
+- SKU IF505, EAN 3760285866520, application Daewoo Home Connect.
 
 ## Concept : deux façons de l'installer
 
-- **Couvercle (face principale)** : la caméra sur son pied, « Sur une table ou sur une vitre », pastille « 2 EN 1 · 2 supports inclus ». En bas, deux pictos : support de table et support vitre aimanté.
-- **Face avant** : « Deux façons de l'installer ». Deux photos d'ambiance, sur un meuble et derrière une fenêtre, chacune avec sa légende.
-- **Côté droit** : application, QR code et engagements de la marque.
-- **Dos** : mentions légales, importateur, EAN et logos réglementaires (version compacte).
-- **Côté gauche** : fiche technique FR/EN, à compléter.
+- **Couvercle (face principale)** :
+  - la caméra sur son pied ;
+  - « Sur une table ou sur une vitre » et la pastille « 2 EN 1 · 2 supports inclus » ;
+  - trois points forts : 3 MP, vision nocturne couleur, Wi-Fi 2,4 / 5 GHz ;
+  - deux pictos : support de table et support vitre aimanté.
+- **Face avant** : « Deux façons de l'installer », avec deux photos d'ambiance (sur un meuble, derrière une fenêtre) et leurs légendes.
+- **Côté droit** : application Daewoo Home Connect, QR code et trois engagements (sans abonnement, microSD jusqu'à 256 Go, garantie 2 ans).
+- **Dos** : mentions légales complètes, importateur, EAN et logos réglementaires.
+- **Côté gauche** : fiche technique FR/EN sur 14 lignes.
 
 ## Fichiers
 
 | Fichier | Contenu |
 |---|---|
-| `IF505_maquette_3D_avant.jpg` / `_arriere.jpg` | Rendus 3D de la boîte fermée |
-| `IF505_faces_dessus_et_avant.png` | Le couvercle et la face « deux usages », côte à côte |
-| `IF505_face_principale.png` | Couvercle seul |
-| `IF505_a_plat_avec_gabarit.png` | Aperçu à plat sur le gabarit |
-| `images/` | Caméra sur pied détourée depuis la photo du fabricant, photos d'usage |
+| **`IF505_DAEWOO_dossier_fournisseur.pdf`** | À envoyer **une fois la patte de collage ajoutée au gabarit** (voir plus bas). 3 pages : BAT annoté anglais/chinois, impression CMJN, vues 3D |
+| `IF505_impression_CMJN.pdf` / `_RVB.pdf` | Fichier d'impression seul |
+| `IF505_maquette_3D_avant.jpg` / `_arriere.jpg` | Rendus 3D |
+| `IF505_faces_dessus_et_avant.png`, `IF505_face_principale.png`, `IF505_a_plat_avec_gabarit.png` | Aperçus |
 
-## À fournir pour finaliser
+## Points à vérifier
 
-1. ~~SKU, EAN-13, application~~ : reçus le 30/11/2026 (IF505, 3760285866520, Daewoo Home Connect).
-2. Fiche technique : résolution, vision nocturne, audio, stockage, réseau, dimensions et poids.
-3. Contenu exact de la boîte : adaptateur secteur, longueur du câble, support de table, support vitre (plaque, aimant…).
-4. **Gabarit : il n'y a pas de patte de collage.** À faire corriger par le fabricant, sinon la boîte ne peut pas être montée.
-5. La matière du carton (le gabarit ne l'indique pas).
-6. Si possible, un visuel produit en plus haute définition : 2000 px de haut contre 655 px aujourd'hui, ce qui reste suffisant mais tout juste.
-
-Petit format : les caractéristiques en espagnol et en allemand ne tiennent pas. Le dos garde le français et l'anglais, les mentions légales complètes et l'EAN à 85 %.
+1. **Gabarit sans patte de collage.** Le BAT demande au fabricant, en anglais et en chinois, d'en ajouter une et de renvoyer le gabarit corrigé. Une fois ce gabarit reçu, relancer le build.
+2. **Contenu de la boîte.** La fiche du fabricant liste « magnetic clips ×2, power adapter, manual, cable clips » sans parler du support de table. La boîte annonce « 2 supports inclus » (table et vitre) : à confirmer avec le fournisseur.
+3. **Vision nocturne couleur** (ouverture F1.0, 0,01 lux) : la caméra n'a pas d'infrarouge. La boîte écrit donc « en faible luminosité », pas « dans le noir complet ».
+4. **microSD.** La fiche indique 256 Go maximum, c'est ce qui est imprimé. Pour l'EF503, vous aviez choisi d'afficher 128 Go.
+5. **Indice d'étanchéité.** La fiche dit « IP54, not waterproof » : rien n'est indiqué sur la boîte, c'est une caméra d'intérieur.
+6. **Photo de la fenêtre.** Elle montre une plaque bleu foncé devant la caméra : vérifier qu'elle correspond bien au support vitre livré.
+7. **Qualité du visuel produit.** Il fait 655 px de haut. C'est suffisant, mais une photo de 2000 px serait plus sûre.
+8. **Format compact.** Les caractéristiques sont en français et en anglais seulement.
 
 ## Régénérer
 
 ```bash
-python3 packaging/_moteur/construire.py packaging/IF505 --brouillon
+python3 packaging/_moteur/construire.py packaging/IF505
 ```
