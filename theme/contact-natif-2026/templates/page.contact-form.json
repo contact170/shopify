@@ -1,0 +1,256 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "heading_size": "title-xl",
+        "heading_alignment": "text-left",
+        "heading_tag": "h1",
+        "text_size": "text-lg md:text-2xl",
+        "padding_top": 72,
+        "padding_bottom": 120,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
+    "contact-form": {
+      "type": "contact-form",
+      "blocks": {
+        "contact-1": {
+          "type": "contact",
+          "disabled": true,
+          "settings": {
+            "heading": "Address",
+            "text": "<p>620 King St W, Toronto, ON M5V 1M7, Canada</p>"
+          }
+        },
+        "contact-2": {
+          "type": "contact",
+          "settings": {
+            "heading": "Email",
+            "text": "<p>contact@daewoo-security.fr</p>"
+          }
+        },
+        "contact-3": {
+          "type": "contact",
+          "disabled": true,
+          "settings": {
+            "heading": "Phone",
+            "text": "<p><a href=\"#\" title=\"tel:+33 (0) 31-305-210\">+33 (0) 31-305-210<br/></a>mo – fri: 09:00 – 17:00</p>"
+          }
+        },
+        "media": {
+          "type": "media",
+          "settings": {
+            "heading": "Follow us"
+          }
+        },
+        "custom_field-1": {
+          "type": "custom_field",
+          "settings": {
+            "type": "text",
+            "title": "N° de téléphone",
+            "required": false,
+            "full_width": false,
+            "checked_value": "Yes",
+            "unchecked_value": "No",
+            "radio_options": "",
+            "select_options": ""
+          }
+        },
+        "custom_field-2": {
+          "type": "custom_field",
+          "settings": {
+            "type": "select",
+            "title": "Sujet",
+            "required": false,
+            "full_width": false,
+            "checked_value": "Yes",
+            "unchecked_value": "No",
+            "radio_options": "",
+            "select_options": "Produit, Commande, SAV, Autre"
+          }
+        }
+      },
+      "block_order": [
+        "contact-1",
+        "contact-2",
+        "contact-3",
+        "media",
+        "custom_field-1",
+        "custom_field-2"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "highlighted_reveal": false,
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 0,
+        "padding_bottom": 120,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
+    "custom_liquid_aNXfzH": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.name",
+      "settings": {
+        "liquid": "<style>\n\n  .daewoo-contact-section { padding: 40px 20px; background: ; }\n\n  .daewoo-contact-container { max-width: 1000px; margin: 0 auto; }\n\n  .daewoo-contact-iframe {\n\n    width: 100%; border: none; border-radius: 20px;\n\n    box-shadow: 0 8px 32px rgba(0,31,95,0.08); min-height: 1200px;\n\n  }\n\n  @media (max-width: 768px) {\n  .daewoo-contact-section { padding: 20px 8px; }\n}\n\n    .daewoo-contact-iframe { border-radius: 12px; min-height: 1400px; }\n\n  }\n\n</style>\n\n \n\n<section class=\"daewoo-contact-section\">\n\n  <div class=\"daewoo-contact-container\">\n\n    <iframe src=https://formulairecontact.lovable.app\n\n      class=\"daewoo-contact-iframe\"\n\n      loading=\"lazy\"\n\n      title=\"Formulaire de contact Daewoo Security\">\n\n    </iframe>\n\n  </div>\n\n</section>\n<!-- ============================================================\n  Daewoo Security — Bloc contact pour /pages/nous-contacter\n============================================================= -->\n\n<div class=\"dws-contact-block\">\n  <h1 class=\"dws-contact-h1\">Nous contacter</h1>\n  <p class=\"dws-contact-intro\">\n    Une question commerciale ou technique&nbsp;? Utilisez le formulaire ci-dessus&nbsp;:\n    notre assistant vous répond instantanément, puis un expert Daewoo prend le relais par email.\n  </p>\n\n  <div class=\"dws-contact-info\">\n    <div class=\"dws-contact-item\">\n      <span class=\"dws-contact-label\">SAV &amp; support technique</span>\n      <a href=\"mailto:support@daewoo-security.fr\">support@daewoo-security.fr</a>\n    </div>\n    <div class=\"dws-contact-item\">\n      <span class=\"dws-contact-label\">Questions commerciales</span>\n      <a href=\"mailto:contact@daewoo-security.fr\">contact@daewoo-security.fr</a>\n    </div>\n    <div class=\"dws-contact-item\">\n      <span class=\"dws-contact-label\">Délai de réponse</span>\n      <span>Sous 24&nbsp;h</span>\n    </div>\n    <div class=\"dws-contact-item\">\n      <span class=\"dws-contact-label\">Adresse</span>\n      <span>15 Allée James Watt, 33700 Mérignac</span>\n    </div>\n  </div>\n</div>\n\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"ContactPage\",\n  \"name\": \"Nous contacter — Daewoo Security\",\n  \"mainEntity\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Daewoo Security\",\n    \"url\": \"https://daewoo-security.fr\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"streetAddress\": \"15 Allée James Watt\",\n      \"postalCode\": \"33700\",\n      \"addressLocality\": \"Mérignac\",\n      \"addressCountry\": \"FR\"\n    },\n    \"contactPoint\": [\n      {\n        \"@type\": \"ContactPoint\",\n        \"contactType\": \"customer support\",\n        \"email\": \"support@daewoo-security.fr\",\n        \"availableLanguage\": \"French\",\n        \"areaServed\": [\"FR\", \"BE\"]\n      },\n      {\n        \"@type\": \"ContactPoint\",\n        \"contactType\": \"sales\",\n        \"email\": \"contact@daewoo-security.fr\",\n        \"availableLanguage\": \"French\",\n        \"areaServed\": [\"FR\", \"BE\"]\n      }\n    ]\n  }\n}\n</script>\n\n<style>\n  .dws-contact-block {\n    max-width: 720px;\n    margin: 48px auto 0;\n    padding: 0 20px 64px;\n    font-family: \"Manrope\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n    text-align: center;\n  }\n  .dws-contact-h1 {\n    font-size: 26px;\n    font-weight: 800;\n    letter-spacing: -0.02em;\n    color: #0b1f3a;\n    margin: 0 0 10px;\n  }\n  .dws-contact-intro {\n    font-size: 14px;\n    line-height: 1.6;\n    color: #5b6472;\n    max-width: 520px;\n    margin: 0 auto 28px;\n  }\n  .dws-contact-info {\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    gap: 10px 36px;\n    border-top: 1px solid #e8eaf0;\n    padding-top: 24px;\n  }\n  .dws-contact-item {\n    display: flex;\n    flex-direction: column;\n    gap: 2px;\n    font-size: 13px;\n    color: #0b1f3a;\n  }\n  .dws-contact-label {\n    font-size: 10px;\n    font-weight: 700;\n    text-transform: uppercase;\n    letter-spacing: 0.12em;\n    color: #8b93a3;\n  }\n  .dws-contact-item a {\n    color: #0b1f3a;\n    font-weight: 600;\n    text-decoration: none;\n  }\n  .dws-contact-item a:hover {\n    text-decoration: underline;\n  }\n  @media (max-width: 480px) {\n    .dws-contact-info { flex-direction: column; align-items: center; gap: 18px; }\n  }\n</style>\n<script src=\"https://formulairecontact.lovable.app/daewoo-contact-embed.js\" defer></script>",
+        "color_text": "",
+        "color_background": "rgba(0,0,0,0)",
+        "gradient_background": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      },
+      "disabled": true
+    },
+    "1757059474b723df48": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "daewoo_contact": {
+      "type": "daewoo-contact",
+      "blocks": {
+        "centrale_sa501": {
+          "type": "centrale",
+          "settings": {
+            "label": "SA501 Key",
+            "image": "shopify://shop_images/centrale-alarme-daewoo-sa501-image-principale.webp",
+            "manual_url": "https://cdn.shopify.com/s/files/1/0326/3132/4811/files/manuel-centrale-alarme-sa501-daewoo-security.pdf?v=1700667827"
+          }
+        },
+        "centrale_vigilia": {
+          "type": "centrale",
+          "settings": {
+            "label": "Vigilia",
+            "image": "shopify://shop_images/Centrale-Vigilia-alarme-daewoo-security.webp",
+            "manual_url": "https://cdn.shopify.com/s/files/1/0619/2562/1837/files/ManuelcompletVigilia14022025.pdf?v=1739536468"
+          }
+        },
+        "centrale_am301": {
+          "type": "centrale",
+          "settings": {
+            "label": "Touch AM301",
+            "image": "shopify://shop_images/01_AM301_centrale_photo_principale.webp",
+            "manual_url": "https://cdn.shopify.com/s/files/1/0326/3132/4811/files/MANUELCOMPLET2.0AM301773fc359-0975-4e2c-984f-a7ceb9e0162c.pdf?v=1731934300"
+          }
+        },
+        "centrale_am302": {
+          "type": "centrale",
+          "settings": {
+            "label": "Touch XL AM302",
+            "image": "shopify://shop_images/01_AM302_centrale_photo_principale.webp",
+            "manual_url": "https://cdn.shopify.com/s/files/1/0326/3132/4811/files/MANUELCOMPLETAM302siteinternetcompressedd1e38ebe-805c-48a3-8736-f2deba0abd17.pdf?v=1703075972"
+          }
+        },
+        "centrale_pa501z": {
+          "type": "centrale",
+          "settings": {
+            "label": "Élite PA501Z",
+            "image": "shopify://shop_images/centrale-alarme-daewoo-pa501z-elite-image-principale.webp",
+            "manual_url": "https://cdn.shopify.com/s/files/1/0326/3132/4811/files/ManuelCompletPA501Z121223compressed.pdf?v=1702980364"
+          }
+        },
+        "trust_ia": {
+          "type": "trust",
+          "settings": {
+            "icon": "sparkles",
+            "title": "Réponse IA en 5 secondes",
+            "text": "Sur la base de notre catalogue et de notre FAQ."
+          }
+        },
+        "trust_expert": {
+          "type": "trust",
+          "settings": {
+            "icon": "message",
+            "title": "Expert humain",
+            "text": "Un technicien ou un conseiller revient vers vous."
+          }
+        },
+        "trust_fr": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield",
+            "title": "Support en France",
+            "text": "Locaux à Mérignac, disponible 5j/7. Agent IA disponible 7j/7."
+          }
+        }
+      },
+      "block_order": [
+        "centrale_sa501",
+        "centrale_vigilia",
+        "centrale_am301",
+        "centrale_am302",
+        "centrale_pa501z",
+        "trust_ia",
+        "trust_expert",
+        "trust_fr"
+      ],
+      "settings": {
+        "configurator_link": "shopify://pages/configurateur_2",
+        "packs_link": "shopify://pages/pack-alarmes",
+        "upload_key": "<clé publique Supabase (anon), voir le réglage dans le thème>",
+        "padding_top": 24,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "daewoo_contact",
+    "main",
+    "contact-form",
+    "custom_liquid_aNXfzH",
+    "1757059474b723df48"
+  ]
+}

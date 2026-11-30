@@ -742,3 +742,22 @@ par le dirigeant.
   DB502W (129,90), de la W503 (119,90) et du NutriVision (159,90) et vider
   leurs prix barrés ; les remises de la Finale et les blocs BF s'arrêtent
   seuls à 9h.
+
+### Bandeau d'annonce en heure de Paris et formulaire de contact natif (30/11)
+
+- Le dirigeant voyait « Se termine à 0h59 » sur le bandeau d'en-tête : l'heure
+  de fin était calculée dans le fuseau de l'appareil du visiteur (appareil en
+  avance d'une heure sur Paris). Dans la copie « Prolongation BF 1er déc 9h »,
+  `sections/psi-bandeau.liquid` calcule désormais le jour et l'heure en heure
+  de Paris (Intl.DateTimeFormat, Europe/Paris). Contrôle : « Se termine
+  demain à 9h00 » avec des appareils réglés sur Paris, Athènes et New York.
+- Formulaire de contact : la version publiée avait encore l'ancien formulaire
+  (iframe Lovable). Le nouveau formulaire natif n'existait que dans la copie
+  « Contact natif 28112026 (Claude) », jamais publiée. Ses 6 fichiers ont été
+  ajoutés à la copie « Prolongation BF 1er déc 9h » (sommes MD5 identiques ;
+  le gabarit ne diffère de l'actuel que par la nouvelle section et
+  l'ancienne iframe désactivée). Les autres écarts de la copie « Contact
+  natif » (accueil, fiche Pack Ultime) sont des versions plus anciennes : non
+  repris. Contrôle en aperçu : page identique à la copie « Contact natif »
+  (3 étapes, 9 champs, plus d'iframe), aucune erreur. Formulaire non envoyé
+  pendant le test. Copie : `theme/contact-natif-2026/`.
