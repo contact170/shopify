@@ -1,5 +1,7 @@
 # Boîte DAEWOO IF505 — caméra intérieure
 
+**En attente du fournisseur (30/11/2026)** : le support magnétique pour vitre n'est pas livré selon le dirigeant, alors que la fiche du fabricant mentionne « magnetic clips ×2 ». Les mentions liées à la vitre s'affichent en orange et le dossier fournisseur est bloqué. Questions envoyées : `message_fournisseur.md` (anglais et chinois).
+
 Version 1 du 30/11/2026. Référence fabricant : C690. Elle n'est imprimée nulle part : la boîte porte IF505.
 
 - Gabarit fabricant : `C690Stand_Die_Cut`, boîte **88 × 85 × 65 mm**.
@@ -30,9 +32,9 @@ Version 1 du 30/11/2026. Référence fabricant : C690. Elle n'est imprimée null
 ## Points à vérifier
 
 1. **Gabarit sans patte de collage.** Le BAT demande au fabricant, en anglais et en chinois, d'en ajouter une et de renvoyer le gabarit corrigé. Une fois ce gabarit reçu, relancer le build.
-2. **Contenu de la boîte.** La fiche du fabricant liste « magnetic clips ×2, power adapter, manual, cable clips » sans parler du support de table. La boîte annonce « 2 supports inclus » (table et vitre) : à confirmer avec le fournisseur.
-3. **Vision nocturne couleur** (ouverture F1.0, 0,01 lux) : la caméra n'a pas d'infrarouge. La boîte écrit donc « en faible luminosité », pas « dans le noir complet ».
-4. **microSD.** La fiche indique 256 Go maximum, c'est ce qui est imprimé. Pour l'EF503, vous aviez choisi d'afficher 128 Go.
+2. **Contenu de la boîte.** Le support de table est livré, et le dirigeant indique que le support magnétique ne l'est pas. La fiche du fabricant cite pourtant « magnetic clips ×2 » : la question lui est posée. Selon sa réponse, on garde l'usage vitre ou on le retire.
+3. Usage intérieur uniquement, sans fixation murale (confirmé). **Vision nocturne couleur** (ouverture F1.0, 0,01 lux) : la caméra n'a pas d'infrarouge. La boîte écrit donc « en faible luminosité », pas « dans le noir complet ».
+4. **microSD.** La boîte affiche 128 Go, comme demandé par le dirigeant le 30/11/2026 ; la fiche du fabricant indique 256 Go maximum.
 5. **Indice d'étanchéité.** La fiche dit « IP54, not waterproof » : rien n'est indiqué sur la boîte, c'est une caméra d'intérieur.
 6. **Photo de la fenêtre.** Elle montre une plaque bleu foncé devant la caméra : vérifier qu'elle correspond bien au support vitre livré.
 7. **Qualité du visuel produit.** Il fait 655 px de haut. C'est suffisant, mais une photo de 2000 px serait plus sûre.
