@@ -22,7 +22,9 @@ from ean import modules as ean_modules, checksum as ean_checksum  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 REF = {'hero': (227.9, 148.93), 'argument': (227.9, 92.96), 'application': (148.94, 92.96), 'dos': (227.89, 92.96),
-       'fiche': (148.94, 92.96), 'rabat': (227.89, 141.75), 'identite': (148.94, 92.96)}
+       'fiche': (148.94, 92.96), 'rabat': (227.89, 141.75), 'identite': (148.94, 92.96),
+       'hero_duo': (87.6, 84.6), 'usages': (87.6, 64.6), 'application_compacte': (84.6, 64.6),
+       'dos_compact': (87.6, 64.6)}
 
 
 # ======================================================================== utilitaires
@@ -37,6 +39,7 @@ def typo(s):
     """Typographie française : apostrophes, espaces insécables avant ponctuation double et unités."""
     if not isinstance(s, str) or '://' in s:
         return s
+    s = re.sub(r'\{\{(.*?)\}\}', r'<span class="a-confirmer" style="color:#FFB655;font-style:italic">\1</span>', s)
     s = re.sub(r"(\w)'(\w)", r'\1’\2', s)
     s = re.sub(r' ([:;?!])', r'&nbsp;\1', s)
     s = re.sub(r'(\d) (mm|cm|m|km|Go|GB|To|TB|V|W|mAh|Ah|°C|°|MP|dB|h|min|s|%|Mbps|GHz|MHz|kg|g|ans|jours)(?=[\s.,;:)<]|$)',
@@ -83,6 +86,13 @@ def icon(name, size, color='#fff', stroke_mm=0.3):
         inner = lucide('scan') + f'<g transform="translate(6.6 6.2) scale(0.45)" stroke-width="{sw/0.45:.3f}">' + lucide('person-standing') + '</g>'
     elif name == 'microsd':
         inner = '<path d="M8 2.5h7.2l3.3 3.3v4.4l-1.1 1.3v10H8z"/><path d="M10.6 5.6v2.6M13.1 5.6v2.6M15.6 6.8v1.4"/>'
+    elif name == 'support-table':
+        inner = ('<rect x="7" y="2.5" width="10" height="9" rx="2.2"/><circle cx="12" cy="7" r="1.7"/>'
+                 '<path d="M12 11.5v4.3"/><path d="M8.2 18.3c0-1.4 1.7-2.5 3.8-2.5s3.8 1.1 3.8 2.5"/><path d="M2.5 21h19"/>')
+    elif name == 'support-vitre':
+        inner = ('<rect x="2.5" y="2.5" width="19" height="19" rx="1.2"/><path d="M12 2.5v19"/>'
+                 '<rect x="4.6" y="6" width="5.4" height="5.4" rx="1.2"/><circle cx="7.3" cy="8.7" r="1"/>'
+                 '<g transform="translate(13.4 12.6) scale(0.31)" stroke-width="{:.3f}">'.format(sw / 0.31) + lucide('magnet') + '</g>')
     elif name == 'switch':
         inner = ('<rect x="2.5" y="7.5" width="19" height="9" rx="1.6"/>'
                  '<path d="M5.8 13.6v-2.4h2.4v2.4M10.8 13.6v-2.4h2.4v2.4M15.8 13.6v-2.4h2.4v2.4"/>')
@@ -487,14 +497,20 @@ def face_fiche(c, w, h, zones):
     P, C = c.P, c.C
     H = []
     specs = P.get('fiche_technique', [])
-    ncols = 2 if w >= 120 else 1
+    ncols = 2 if (w >= 120 or h < 80) else 1
     rows = math.ceil(len(specs) / ncols) or 1
-    etroit = w < 110
-    top = 30.0 if etroit else 21.0
-    rh = min(8.05, (h - top - 7.5) / rows)
-    if rh < 6.3:
-        c.warn.append({'face': 'fiche', 'type': f'trop de lignes ({len(specs)}) : interligne {rh:.1f} mm (< 6,3 mm)', 'element': 'fiche technique'})
-    if etroit:
+    etroit = w < 110 and h >= 80
+    compact = h < 80
+    top = 30.0 if etroit else (11.6 if compact else 21.0)
+    rh = min(8.05, (h - top - (5 if compact else 7.5)) / rows)
+    mini = 4.6 if compact else 6.3
+    if rh < mini:
+        c.warn.append({'face': 'fiche', 'type': f'trop de lignes ({len(specs)}) : interligne {rh:.1f} mm (< {mini} mm)', 'element': 'fiche technique'})
+    if compact:
+        H.append(at(5.5, 5.4, T(P.get('titre_fiche', 'FICHE TECHNIQUE · SPECIFICATIONS'), 1.5, 600, C['rouge'], 0.18)))
+        H.append(at(w - 5.5 - 14, 4.9, logo(14, '#fff')))
+        H.append(at(5.5, 9.6, '', w - 11, 0.2, f'background:{C["trait"]}'))
+    elif etroit:
         H.append(at(10, 10, logo(min(22.3, w - 20), '#fff')))
         H.append(at(10, 18.5, T('FICHE TECHNIQUE<br>SPECIFICATIONS', 2.05, 600, C['rouge'], 0.2, 1.3), w - 20))
         H.append(at(10, 27.6, '', w - 20, 0.25, f'background:{C["trait"]}'))
@@ -502,14 +518,16 @@ def face_fiche(c, w, h, zones):
         H.append(at(10, 13, T('FICHE TECHNIQUE · SPECIFICATIONS', 2.05, 600, C['rouge'], 0.2)))
         H.append(at(w - 10 - 22.3, 11.6, logo(22.3, '#fff')))
         H.append(at(10, 18.8, '', w - 20, 0.25, f'background:{C["trait"]}'))
-    cw = (w - 20 - (ncols - 1) * 3.9) / ncols
+    mx = 5.5 if compact else 10
+    cw = (w - 2 * mx - (ncols - 1) * 3.4) / ncols
+    fl, fv = (1.3, 1.85) if compact else (1.6, 2.35)
     for k, (lab, val) in enumerate(specs):
         col, r = k // rows, k % rows
-        x = 10 + col * (cw + 3.9)
+        x = mx + col * (cw + 3.4)
         y = top + r * rh
-        H.append(at(x, y, T(lab.upper(), 1.6, 500, C['gris3'], 0.08, 1.2) + T(val, 2.35, 400, '#fff', 0, 1.3), cw, cls=''))
+        H.append(at(x, y, T(lab.upper(), fl, 500, C['gris3'], 0.08, 1.2) + T(val, fv, 400, '#fff', 0, 1.25), cw, cls=''))
         if r < rows - 1 and k < len(specs) - 1:
-            H.append(at(x, y + rh - 0.9, '', cw, 0.15, 'background:#202226'))
+            H.append(at(x, y + rh - (0.6 if compact else 0.9), '', cw, 0.15, 'background:#202226'))
     return ''.join(H), []
 
 
@@ -546,8 +564,144 @@ def face_identite(c, w, h, zones):
     return at(0, 0, inner), [(0.5 * w, 0.5 * h, 0.5 * w, 0.5 * h, SOFT, 0.7)]
 
 
+def face_hero_duo(c, w, h, zones):
+    """Face principale des petites boîtes presque carrées : produit + deux usages."""
+    P, C = c.P, c.C
+    s = max(0.8, min(1.6, min(w / REF['hero_duo'][0], h / REF['hero_duo'][1])))
+    H = []
+    pad = 6 * s
+    H.append(at(pad, 6.5 * s, logo(25 * s, C['rouge'])))
+    col_w = 0.47 * w - pad
+    txt = (T(P['categorie'].upper(), 1.55 * s, 500, C['gris2'], 0.2, 1.25, nom='catégorie')
+           + T(P['modele'], 11.5 * s, 600, '#fff', -0.015, 1.0, f'margin-top:{0.9*s:.2f}mm;margin-left:{-0.5*s:.2f}mm', nom='modèle')
+           + T(P['sous_titre'], 2.7 * s, 300, '#E4E5E8', 0, 1.25, f'margin-top:{1.6*s:.2f}mm', nom='sous-titre')
+           + f'<div style="width:{10*s:.2f}mm;height:{0.45*s:.2f}mm;background:{C["rouge"]};margin-top:{2.6*s:.2f}mm"></div>')
+    pill = P.get('pastille')
+    if pill:
+        txt += (f'<div class="chk" data-nom="pastille" style="display:inline-block;margin-top:{2.6*s:.2f}mm;background:{C["rouge"]};border-radius:{2.2*s:.2f}mm;padding:{0.7*s:.2f}mm {2.2*s:.2f}mm {0.6*s:.2f}mm">'
+                + T(pill['texte'], 1.9 * s, 600, '#fff', 0.12, 1.2, chk=False) + '</div>'
+                + T(pill.get('detail', ''), 1.65 * s, 300, C['gris1'], 0, 1.3, f'margin-top:{1.3*s:.2f}mm', nom='détail pastille'))
+    H.append(at(pad, 15.5 * s, txt, col_w))
+    cl, ct = 0.48 * w, 6 * s
+    cw, ch = w - 4.5 * s - cl, h * 0.735 - ct
+    pos = P.get('reglages', {}).get('hero_image_position', 'center bottom')
+    H.append(at(cl, ct, f'<img class="chk img" data-nom="visuel produit" src="{uri(c.img)}" style="width:100%;height:100%;object-fit:contain;object-position:{pos};display:block">', cw, ch))
+    us = P.get('usages', [])[:2]
+    if us:
+        y = h - 18.6 * s
+        H.append(at(pad, y, '', w - 2 * pad, 0.2 * s, f'background:{C["trait"]}'))
+        cw2 = (w - 2 * pad - 4 * s) / len(us)
+        for k, u in enumerate(us):
+            H.append(at(pad + k * (cw2 + 4 * s), y + 3.2 * s, f'<div style="display:flex;gap:{1.8*s:.2f}mm;align-items:center">{icon(u["icone"], 7*s, "#fff", 0.32)}<div>'
+                        + T(u['titre'], 2.2 * s, 600, '#fff', 0, 1.2) + T(u['detail'], 1.7 * s, 300, C['gris2'], 0, 1.3) + '</div></div>', cw2))
+    icx, icy = cl + cw / 2, ct + ch / 2
+    halos = [(icx, icy + 2 * s, 0.5 * w, 0.48 * h, [(0, '#3A3D45', 1), (0.45, '#1D1E23', 0.85), (1, '#0B0B0D', 0)], 1),
+             (icx, ct + ch + 1 * s, 0.24 * w, 3.2 * s, FLOOR, 1),
+             (0.18 * w, 0.12 * h, 0.4 * w, 0.3 * h, SOFT, 0.5)]
+    return ''.join(H), halos
+
+
+def photo_recadree(c, u, k):
+    src = os.path.join(c.P['_dossier'], u['photo'])
+    im = Image.open(src).convert('RGB')
+    if u.get('recadrage'):
+        im = im.crop(tuple(u['recadrage']))
+    out = os.path.join(c.cache, f'usage_{k}.jpg')
+    im.save(out, quality=94, subsampling=0)
+    if im.width < 900:
+        print(f'  ⚠ photo d’usage {u["photo"]} : {im.width} px de large après recadrage (viser 900 px ou plus)')
+    return out
+
+
+def face_usages(c, w, h, zones):
+    """Face « deux façons de l'installer » : deux photos d'usage légendées."""
+    P, C = c.P, c.C
+    s = max(0.8, min(1.6, min(w / REF['usages'][0], h / REF['usages'][1])))
+    U = P.get('face_usages', {})
+    us = P.get('usages', [])[:2]
+    H = []
+    pad = 5.5 * s
+    H.append(at(pad, 4.8 * s, T(U.get('surtitre', 'DEUX FAÇONS DE L’INSTALLER'), 1.6 * s, 600, C['rouge'], 0.2, 1.25)))
+    gap = 4 * s
+    cw = (w - 2 * pad - gap) / max(1, len(us))
+    ph = min(cw / 1.134, h - 33 * s)
+    y0 = 9.6 * s
+    for k, u in enumerate(us):
+        x = pad + k * (cw + gap)
+        img = photo_recadree(c, u, k)
+        H.append(at(x, y0, f'<div class="chk img" data-nom="photo {u["titre"]}" style="width:{cw:.3f}mm;height:{ph:.3f}mm;border-radius:{1.6*s:.2f}mm;overflow:hidden;box-shadow:0 0 0 {0.2*s:.2f}mm #3A3C42">'
+                    f'<img src="{uri(img)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>'))
+        H.append(at(x, y0 + ph + 2.2 * s, f'<div style="display:flex;gap:{1.5*s:.2f}mm;align-items:flex-start">{icon(u["icone"], 4.6*s, C["rouge"], 0.32)}<div>'
+                    + T(u['titre'], 2.3 * s, 600, '#fff', 0, 1.2) + T(u.get('detail_long', u['detail']), 1.65 * s, 300, C['gris2'], 0, 1.3) + '</div></div>', cw))
+    bas = h - 8.3 * s
+    H.append(at(pad, bas - 1.6 * s, '', w - 2 * pad, 0.2 * s, f'background:{C["trait"]}'))
+    H.append(at(pad, bas, T(U.get('pied', P['modele']), 1.75 * s, 500, '#fff', 0, 1.25)
+                + T(U.get('pied_detail', ''), 1.5 * s, 300, C['gris2'], 0, 1.25)))
+    if P.get('badge'):
+        H.append(at(w - pad - 25 * s, bas + 0.2 * s, f'<div class="chk" data-nom="badge" style="width:{25*s:.2f}mm;text-align:center;border:{0.22*s:.2f}mm solid {C["rouge"]};border-radius:{2*s:.2f}mm;padding:{0.6*s:.2f}mm 0 {0.5*s:.2f}mm;box-sizing:border-box">'
+                    + T(P['badge']['texte'], 1.45 * s, 600, '#fff', 0.12, 1.2, chk=False) + '</div>'))
+    return ''.join(H), [(0.5 * w, 0.45 * h, 0.55 * w, 0.5 * h, SOFT, 0.8)]
+
+
+def face_application_compacte(c, w, h, zones):
+    P, C = c.P, c.C
+    s = max(0.8, min(1.6, min(w / REF['application_compacte'][0], h / REF['application_compacte'][1])))
+    ap = P['application']
+    H = []
+    pad = 5.5 * s
+    qs = 22 * s
+    tw = w - 2 * pad - qs - 3 * s
+    txt = (T(ap['surtitre'], 1.5 * s, 600, C['rouge'], 0.2, 1.25)
+           + T(ap['nom'], 3.6 * s, 600, '#fff', -0.01, 1.1, f'margin-top:{0.8*s:.2f}mm', nom="nom de l'application")
+           + T(ap['texte_fr'], 1.75 * s, 300, C['gris1'], 0, 1.4, f'margin-top:{1.4*s:.2f}mm')
+           + f'<div class="chk" data-nom="badges stores" style="display:flex;gap:{1.6*s:.2f}mm;margin-top:{2.4*s:.2f}mm;width:max-content">'
+           f'<img src="{uri(os.path.join(A, "badge_gplay.png"))}" style="height:{5.4*s:.3f}mm;display:block">'
+           f'<div style="border:{0.16*s:.2f}mm solid #A6A6A6;border-radius:{0.9*s:.2f}mm;overflow:hidden;line-height:0">'
+           f'<img src="{uri(os.path.join(A, "badge_appstore.png"))}" style="height:{5.1*s:.3f}mm;display:block"></div></div>')
+    H.append(at(pad, 5.5 * s, txt, tw))
+    H.append(at(w - pad - qs, 5.5 * s, qr_svg(ap['qr_url'], qs)))
+    H.append(center(w - pad - qs / 2, 5.5 * s + qs + 1.1 * s, T('Scannez pour télécharger', 1.4 * s, 400, C['gris2'], 0, 1.3)))
+    eng = ap.get('engagements', [])[:3]
+    if eng:
+        cw = (w - 2 * pad) / len(eng)
+        H.append(at(pad, h - 16.5 * s, '', w - 2 * pad, 0.2 * s, f'background:{C["trait"]}'))
+        for k, e in enumerate(eng):
+            H.append(at(pad + k * cw, h - 12.6 * s, f'<div style="display:flex;gap:{1.3*s:.2f}mm">{icon(e["icone"], 4.4*s)}<div>'
+                        + T(e['titre'], 1.75 * s, 600, '#fff', 0, 1.2) + T(e['detail'], 1.45 * s, 300, C['gris2'], 0, 1.3) + '</div></div>', cw - 1.5 * s))
+    return ''.join(H), [(0.8 * w, 0.3 * h, 0.45 * w, 0.45 * h, SOFT, 0.8)]
+
+
+def face_dos_compact(c, w, h, zones):
+    """Dos des petites boîtes : mentions légales complètes, EAN et logos ; caractéristiques sur la face « fiche »."""
+    P, C = c.P, c.C
+    m = P['_marque']
+    H = []
+    pad = 5
+    H.append(at(pad, 4.6, T(P['titre_dos'], 2.4, 600, C['rouge'], 0, 1.2) + T(P['sous_titre_dos'], 1.6, 300, '#fff', 0, 1.3, 'margin-top:0.3mm'), w - 2 * pad))
+    fs, lh = 1.42, 1.32
+    cols = [('<b style="font-weight:600;color:#fff">IMPORTER IN EUROPE :</b><br>' + '<br>'.join(m['importateur'])),
+            ('<b style="font-weight:600;color:#fff">SYSTEM REQUIREMENTS :</b><br>' + '<br>'.join(m['configuration'])),
+            (f'<b style="font-weight:600;color:#fff">{m["garantie"][0]}</b><br>{m["garantie"][1]}<br><br>© {P["_annee"]} {m["copyright"]}<br>{m["origine"]}<br>{m["site"]}')]
+    widths = [0.31, 0.31, 0.3]
+    x = pad
+    for txt_, f in zip(cols, widths):
+        cw = (w - 2 * pad - 4) * f / sum(widths)
+        H.append(at(x, 11.2, T(txt_, fs, 400, C['gris1'], 0, lh), cw))
+        x += cw + 2
+    esvg, ew, eh = ean_svg(P['ean'], P['_ean_mag'])
+    box_w = ew + 1.8
+    rx = w - pad - box_w
+    H.append(at(pad, 27.6, T(m['mentions_legales'], 1.33, 400, C['gris1'], 0, 1.3, 'text-align:left', nom='mentions légales'), rx - pad - 2.5))
+    certs = ''.join(trace_svg(n, hg, '#fff')[0] for n, hg in [('ce', 4.4), ('pointvert', 5.0), ('weee', 5.4), ('rohs', 4.0)]
+                    if n in m['logos_reglementaires'])
+    H.append(at(rx, 28.2, f'<div class="chk" data-nom="logos réglementaires" style="display:flex;gap:2.2mm;align-items:flex-end;height:5.4mm">{certs}</div>'))
+    H.append(at(rx, h - pad - (eh + 2.3), f'<div class="chk" data-nom="EAN" style="background:#fff;border-radius:0.7mm;padding:1.4mm 0.9mm 0.9mm;width:{ew:.3f}mm">{esvg}</div>'))
+    return ''.join(H), []
+
+
 TEMPLATES = {'hero': face_hero, 'argument': face_argument, 'application': face_application, 'dos': face_dos,
-             'fiche': face_fiche, 'rabat': face_rabat, 'identite': face_identite}
+             'fiche': face_fiche, 'rabat': face_rabat, 'identite': face_identite, 'hero_duo': face_hero_duo,
+             'usages': face_usages, 'application_compacte': face_application_compacte, 'dos_compact': face_dos_compact}
 
 
 # ======================================================================== assemblage
@@ -597,7 +751,9 @@ def build_html(P, G, mode, tmp, warn):
     for role, f in faces.items():
         x, y, w, h = f['rect']
         rot = f.get('rotation', 0)
-        tpl = f.get('gabarit', role if role in TEMPLATES else 'identite')
+        tpl = f.get('gabarit') or (role if role in TEMPLATES else 'identite')
+        if not f.get('gabarit') and h < 80 and tpl in ('application', 'dos'):
+            tpl = {'application': 'application_compacte', 'dos': 'dos_compact'}[tpl]
         zones = [z for z in G.get('zones_reservees', []) if z['face'] == role and z.get('h', 0) > 0]
         html, halos = TEMPLATES[tpl](ctx, w, h, zones)
         bl, bt, br, bb = bleed_for(role, faces, G.get('sans_encre', []))
@@ -768,7 +924,7 @@ def prepare_image(P, tmp):
 # ======================================================================== 3D et page de référence
 def mockup_html(G, faces_png, view, out):
     by = {f['physique']: (r, f) for r, f in G['faces'].items()}
-    k = 3.7
+    k = 3.7 * (287.8 / math.sqrt(sum(d * d for d in G['dimensions_mm']))) ** 0.7   # EF503 = 3,7 px/mm
     L = G['dimensions_mm'][0] * k
     W = G['dimensions_mm'][1] * k
     Hh = G['dimensions_mm'][2] * k
@@ -786,6 +942,7 @@ def mockup_html(G, faces_png, view, out):
           face('dessus', L, W, f'rotateX(90deg) translateZ({Hh/2}px)', 'linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 55%)')]
     big = max(L, W, Hh)
     zoom = min(1.0, 900 / big)
+    k_shadow = big / 843
     open(out, 'w').write(f'''<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{{margin:0;height:100%}}
 body{{width:1600px;height:1100px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 42%,#f4f5f6 0%,#e2e4e7 55%,#cfd2d6 100%)}}
@@ -907,6 +1064,9 @@ def main():
         hero = Image.open(faces_png['hero']).convert('RGB')
         hero.save(f'{dossier}/{modele}_face_principale.png', optimize=True)
 
+    n_conf = len(re.findall(r'\{\{.*?\}\}', json.dumps(produit, ensure_ascii=False)))
+    if n_conf:
+        print(f'ℹ Brouillon : {n_conf} champ(s) « à confirmer » affichés en orange.')
     json.dump(warn, open(os.path.join(tmp, 'controles.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'\nFaces à contrôler (à l’endroit) : {tmp}/faces/*.png')
     if warn:
