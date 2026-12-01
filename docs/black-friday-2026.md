@@ -793,5 +793,17 @@ par le dirigeant.
   du Black Friday 2026 », Black Friday marqué terminé, Offre de Noël, prix
   habituels, bon d'achat dû pour les achats jusqu'au 01/12 9h. À
   resynchroniser dans Chatbase.
-- Restent : envoi des bons le 15/12 ; offre « 2e W503 à −50 % » non
-  réactivée (à décider) ; réassort W512MW (5–10/12) et WDS502Z (10–12/12).
+- Restent : envoi des bons le 15/12 ; réassort W512MW (5–10/12) et WDS502Z
+  (10–12/12).
+- 01/12, à la demande du dirigeant :
+  - offre « 2e W503 à −50 % » remise : remise automatique « W503 – La 2ème à
+    -50% » (2340706910548) réactivée, sans date de fin ; contrôle : 2 × W503 =
+    179,85 € (119,90 + 59,95). Case « Afficher l'offre -50 % sur la 2e caméra »
+    (`duo_offer`) cochée dans `templates/product.w503.json` de la copie « Noël
+    et fin BF » ; bloc « Économisez avec le Pack Duo » vérifié en aperçu
+    (179,85 € au lieu de 239,80 €). Fiche Franck mise à jour (partie 4 bis et
+    résumé) ;
+  - messages de disponibilité conservés tels quels jusqu'à réception : packs
+    Élite et WDS502Z (expédition 15–20/12, fenêtre de confirmation), packs et
+    caméra W512MW (5–10/12). Présents dans la copie « Noël et fin BF »
+    (vérifié sur PA570, Sécurité Intégrale et la caméra W512MW).

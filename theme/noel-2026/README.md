@@ -30,3 +30,5 @@ depuis le thème en ligne « Page Cloud responsabilité 30112026 (Claude) ».
   399,90 €, lien vers la fiche), message Finale retiré.
 - `sections/psi-bandeau.liquid` : jour et heure de fin en heure de Paris.
 - Formulaire de contact natif repris (6 fichiers de `theme/contact-natif-2026`).
+- `templates/product.w503.json` : case `duo_offer` cochée (offre « 2e caméra
+  à −50 % » réaffichée, remise automatique réactivée le 01/12).
