@@ -838,3 +838,27 @@ par le dirigeant.
   présélectionne pas la variante du lien, mais son bouton « Ajouter le pack »
   ajoute bien le lot de 3.
 - Fiche Notion de Franck : 2 offres ajoutées (résumé et partie 4 bis).
+
+### Vidéos Moast sur l'Offre de Noël (01/12)
+
+- Vérification du thème en ligne « Offres équipements 01122026 (Claude) » :
+  accueil, Offres du moment (9 cartes), Offre de Noël, Sécurité Intégrale,
+  W503, W512MW, prise SP502F, PA570, contact, panier : conforme. Panier
+  (draftOrderCalculate) : W512MW × 2 = 239,85 €, 3 prises = 49,90 €,
+  W503 × 2 = 179,85 €, Offre de Noël Vigilia = 399,90 €. Point relevé : les
+  remises automatiques W503 et W512MW ne se cumulent pas (combinesWith
+  productDiscounts = false) : avec les 2 offres dans le même panier, seule la
+  plus forte s'applique (réglage existant, non modifié).
+- Le produit Offre de Noël n'a aucune vidéo associée dans Moast (pas de
+  `moast.schema`) ; le bloc Moast était déjà dans son modèle, désactivé
+  (`videos_packs` vide). Les associations se font dans l'application Moast.
+- Vidéos existantes adaptées : vidéo produit de la caméra W503, Mode Maison,
+  Carte SIM. Écartées : Pack Vision Duo (prix du Vision Duo), Installation
+  « 2 prises » (l'Offre de Noël en demande davantage), caméra W512MW (absente
+  du pack).
+- Nouvelle vidéo « Offre de Noël » (`theme/noel-2026/video/`).
+- Emplacement : copie « Vidéos Offre de Noël 01122026 (Claude) »
+  (210458739028), réglage `videos_place` (voir README Noël). Test sur le Pack
+  Sécurité Intégrale : vidéos à 836 px au lieu de 1 401 px sur ordinateur
+  (sous la galerie), à 1 980 px au lieu de 2 171 px sur mobile ; puis retour à
+  l'emplacement d'origine pour les autres packs.
