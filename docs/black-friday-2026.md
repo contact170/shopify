@@ -761,3 +761,37 @@ par le dirigeant.
   repris. Contrôle en aperçu : page identique à la copie « Contact natif »
   (3 étapes, 9 champs, plus d'iframe), aucune erreur. Formulaire non envoyé
   pendant le test. Copie : `theme/contact-natif-2026/`.
+
+### Fin du Black Friday et Offre de Noël (01/12)
+
+- Constat : le thème en ligne le 01/12 était « Page Cloud responsabilité
+  30112026 (Claude) » (autre session), issu de « Précommande Élite » : sans la
+  prolongation (blocs Black Friday masqués depuis le 30/11 minuit), sans le
+  formulaire de contact natif ni le bandeau en heure de Paris.
+- Fait directement (en ligne tout de suite) :
+  - prix habituels remis, prix barrés vidés : DB502W 129,90 €, W503 119,90 €,
+    NutriVision 159,90 € ;
+  - messages W512MW (10 produits) : « en raison d'une très forte demande »,
+    plus de mention du Black Friday ni des remises ;
+  - collection Black Friday renommée « Offres du moment », adresse
+    `/collections/offres-du-moment` (redirection depuis l'ancienne), SEO mis à
+    jour, DB502W, W503 et NutriVision retirés : restent les 6 packs et l'Offre
+    de Noël ;
+  - entrée « Black Friday » des menus « Menu PC 2 » et « Menu mobile »
+    renommée « Offres du moment » ;
+  - Pack Ultime renommé « Pack Alarme Offre de Noël | 2 caméras extérieures et
+    sirène intérieure | Sans abonnement » (SEO aussi), SKU, variantes, prix et
+    adresse `pack-alarme-ultime` inchangés ; 4 photos remplacées par la
+    version « Offre de Noël ».
+- Thème : copie « Noël et fin BF 01122026 (Claude) » (210450088276), détail
+  dans `theme/noel-2026/README.md`. Contrôle en aperçu (mobile et
+  ordinateur) : plus aucune mention du Black Friday sur 10 pages (accueil,
+  Offres du moment, Offre de Noël, 3 packs, W503, Starter Vigilia, Élite,
+  contact, panier), aucune erreur Liquid ni JavaScript, pas de débordement ;
+  guirlande et neige visibles, formulaire de contact natif en place.
+- Fiche Notion de Franck : renommée « Offres du moment — Offre de Noël et fin
+  du Black Friday 2026 », Black Friday marqué terminé, Offre de Noël, prix
+  habituels, bon d'achat dû pour les achats jusqu'au 01/12 9h. À
+  resynchroniser dans Chatbase.
+- Restent : envoi des bons le 15/12 ; offre « 2e W503 à −50 % » non
+  réactivée (à décider) ; réassort W512MW (5–10/12) et WDS502Z (10–12/12).

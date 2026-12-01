@@ -1,0 +1,58 @@
+{%- comment -%}
+  Section d'accueil « Offre de Noël » (01/12/2026). Tous les textes se règlent
+  dans l'éditeur de thème. Rendu : snippets/noel-offre.liquid.
+  Date de fin facultative : la section disparaît seule après cette date.
+{%- endcomment -%}
+{%- liquid
+  assign no_actif = true
+  if section.settings.end_date != blank
+    assign no_fin = section.settings.end_date | date: '%s' | plus: 0
+    assign no_now = 'now' | date: '%s' | plus: 0
+    if no_now > no_fin
+      assign no_actif = false
+    endif
+  endif
+  if request.design_mode
+    assign no_actif = true
+  endif
+-%}
+{%- if no_actif -%}
+  {% render 'dw-home-head' %}
+  {%- render 'noel-offre',
+    produit: section.settings.product,
+    surtitre: section.settings.eyebrow,
+    titre: section.settings.title,
+    texte: section.settings.text,
+    puces: section.settings.bullets,
+    mention: section.settings.mention,
+    cta: section.settings.cta,
+    lien_label: section.settings.link_label,
+    lien: section.settings.link,
+    rassure: section.settings.reassurance,
+    neige: section.settings.snow,
+    compact: false,
+    uid: section.id
+  -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Offre de Noël",
+  "tag": "div",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Produit mis en avant" },
+    { "type": "text", "id": "eyebrow", "label": "Pastille", "default": "Offre de Noël" },
+    { "type": "text", "id": "title", "label": "Titre", "info": "<em>…</em> pour la partie dorée.", "default": "Un Noël bien protégé, <em>sans abonnement.</em>" },
+    { "type": "textarea", "id": "text", "label": "Texte" },
+    { "type": "textarea", "id": "bullets", "label": "Points forts", "info": "Un point par ligne." },
+    { "type": "text", "id": "mention", "label": "Mention sous le prix" },
+    { "type": "text", "id": "cta", "label": "Bouton", "default": "Découvrir l'Offre de Noël" },
+    { "type": "text", "id": "link_label", "label": "Lien secondaire (libellé)", "default": "Toutes nos offres du moment" },
+    { "type": "url", "id": "link", "label": "Lien secondaire (adresse)" },
+    { "type": "textarea", "id": "reassurance", "label": "Garanties", "info": "Une par ligne." },
+    { "type": "checkbox", "id": "snow", "label": "Neige qui tombe", "default": true },
+    { "type": "text", "id": "end_date", "label": "Fin (facultatif)", "info": "Format 2026-12-24T23:59:59+01:00 (heure de Paris). Vide : toujours affichée." }
+  ],
+  "presets": [{ "name": "Offre de Noël" }]
+}
+{% endschema %}
