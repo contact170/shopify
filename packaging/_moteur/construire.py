@@ -502,7 +502,9 @@ def face_fiche(c, w, h, zones):
     etroit = w < 110 and h >= 80
     compact = h < 80
     top = 30.0 if etroit else (11.6 if compact else 21.0)
-    rh = min(8.05, (h - top - (5 if compact else 7.5)) / rows)
+    contenu = P.get('contenu') if compact else None
+    reserve = 11.2 if contenu else 0
+    rh = min(8.05, (h - top - (5 if compact else 7.5) - reserve) / rows)
     mini = 4.6 if compact else 6.3
     if rh < mini:
         c.warn.append({'face': 'fiche', 'type': f'trop de lignes ({len(specs)}) : interligne {rh:.1f} mm (< {mini} mm)', 'element': 'fiche technique'})
@@ -528,6 +530,11 @@ def face_fiche(c, w, h, zones):
         H.append(at(x, y, T(lab.upper(), fl, 500, C['gris3'], 0.08, 1.2) + T(val, fv, 400, '#fff', 0, 1.25), cw, cls=''))
         if r < rows - 1 and k < len(specs) - 1:
             H.append(at(x, y + rh - (0.6 if compact else 0.9), '', cw, 0.15, 'background:#202226'))
+    if contenu:
+        yb = h - 4.6 - reserve + 1.4
+        H.append(at(mx, yb - 1.2, '', w - 2 * mx, 0.2, f'background:{C["trait"]}'))
+        H.append(at(mx, yb, T('CONTENU DE LA BOÎTE · IN THE BOX', 1.3, 600, C['rouge'], 0.08, 1.2)
+                    + T(contenu, 1.5, 400, '#fff', 0, 1.32, 'margin-top:0.5mm', nom='contenu de la boîte'), w - 2 * mx))
     return ''.join(H), []
 
 
@@ -740,6 +747,9 @@ def build_html(P, G, mode, tmp, warn):
     ctx.warn = warn
     bg = []
     for t in G['traits']:
+        if t['type'] == 'fond':
+            bg.append(f'<path d="{t["d"]}" fill="{C["noir"]}" stroke="{C["noir"]}" stroke-width="6" stroke-linejoin="round"/>')
+            continue
         if t['type'] != 'coupe' or t.get('fond') is False:
             continue
         x0, y0, x1, y1 = t['bbox']
@@ -810,10 +820,12 @@ def annotations(P, G, faces):
     ANNO = "Poppins, 'Noto Sans SC', sans-serif"
     ov = []
     for t in G['traits']:
-        col = {'coupe': MAG, 'special': '#00AEEF', 'repere': MAG}[t['type']]
-        dash = ' stroke-dasharray="1.2 0.8"' if t['type'] == 'special' else ''
+        if t['type'] not in ('coupe', 'special', 'repere', 'pli'):
+            continue
+        col = {'coupe': MAG, 'special': '#00AEEF', 'repere': MAG, 'pli': MAG}[t['type']]
+        dash = ' stroke-dasharray="1.2 0.8"' if t['type'] in ('special', 'pli') else ''
         ov.append(f'<path d="{t["d"]}" fill="none" stroke="{col}" stroke-width="0.18"{dash}/>')
-    tops = [t['bbox'] for t in G['traits']]
+    tops = [t['bbox'] for t in G['traits'] if t['type'] != 'fond']
     for role, f in faces.items():
         x, y, w, h = f['rect']
         en, cn = PHYS.get(f.get('physique', ''), (role.upper(), ''))
@@ -824,7 +836,14 @@ def annotations(P, G, faces):
             lab = f'{en} · PRINTED UPSIDE DOWN   {cn}（倒印）'
         half = len(lab) * 1.0
         span = [b for b in tops if b[0] < x + w / 2 + half and b[2] > x + w / 2 - half]
-        if f.get('physique') in ('avant', 'droite', 'arriere', 'gauche'):
+        fond = [t for t in G['traits'] if t['type'] == 'fond']
+        bas = f.get('physique') in ('avant', 'droite', 'arriere', 'gauche')
+        if fond:
+            # contour réel de la boîte : point le plus bas (ou le plus haut) au droit de la face
+            pts = [tuple(map(float, q.split(','))) for q in re.findall(r'-?\d+\.?\d*,-?\d+\.?\d*', fond[0]['d'])]
+            sel = [py_ for px_, py_ in pts if x - 2 <= px_ <= x + w + 2] or [py_ for _, py_ in pts]
+            yy = (max(sel) + 6) if bas else (min(sel) - 3.5)
+        elif bas:
             yy = max(b[3] for b in span if b[1] >= y - 1) + 6
         else:
             yy = min(b[1] for b in span if b[3] <= y + h + 1) - 3.5
@@ -843,12 +862,14 @@ def annotations(P, G, faces):
         tb.append((f'Material · 材质：{fab.get("matiere_cn", "")}', 400, 2.6, '#111'))
         if fab.get('matiere_en'):
             tb.append((f'({fab["matiere_en"]})', 400, 2.4, '#555'))
-    tb += [(f'Printing · 要求：{fab.get("impression_cn", "四色印刷")} CMYK, {fab.get("finition_en", "matte lamination")}', 400, 2.6, '#111'),
+    fin = fab.get('finition_en', 'matte lamination')
+    tb += [(f'Printing · 要求：{fab.get("impression_cn", "四色印刷")} CMYK' + (f', {fin}' if fin else ''), 400, 2.6, '#111'),
            ('', 400, 1.2, '#111'),
            ('Page 1: layout check with dieline · 第1页：刀模线对位稿', 600, 2.6, '#111'),
            ('Page 2: print-ready artwork, 3 mm bleed · 第2页：印刷文件（出血3mm）', 600, 2.6, '#111'),
            ('Page 3: 3D reference · 第3页：效果图', 600, 2.6, '#111'), ('', 400, 1.2, '#111'),
-           ('Magenta line = die-cut / crease, do not print · 品红线 = 刀模线（不印刷）', 400, 2.6, MAG)]
+           (('Magenta solid = die-cut, magenta dashed = crease, do not print · 品红实线 = 刀线，品红虚线 = 压痕线（不印刷）'
+             if any(t['type'] == 'pli' for t in G['traits']) else 'Magenta line = die-cut / crease, do not print · 品红线 = 刀模线（不印刷）'), 400, 2.6, MAG)]
     if any(t['type'] == 'special' for t in G['traits']):
         tb.append(('Cyan dashed line = hang tab / special cut · 青色虚线 = 挂钩位', 400, 2.6, '#0090C8'))
     if G.get('sans_encre'):

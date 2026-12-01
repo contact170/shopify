@@ -69,12 +69,20 @@ def classify(paths):
     def score(g):
         return sum(1 for p in g if p['ferme']) * 10 + len(g)
     dominant = max(groups, key=lambda c: score(groups[c]))
+    def rouge(col):
+        m = re.findall(r'([\d.]+)%', col)
+        if len(m) == 3:
+            r, g_, b = (float(v) / 100 for v in m)
+            return r > 0.6 and g_ < 0.45 and b < 0.45
+        return col.lower() in ('#ff0000', 'red')
     for col, g in groups.items():
         for p in g:
             x0, y0, x1, y1 = p['bbox']
             length = math.hypot(x1 - x0, y1 - y0)
             if col == dominant:
                 p['type'] = 'coupe'
+            elif rouge(col) and all(q['cmds'] == 'ML' for q in g):
+                p['type'] = 'pli'          # traits rouges droits : plis / rainages
             elif all(q['cmds'] == 'ML' for q in g) and length > 8:
                 p['type'] = 'cote'        # lignes de cotes : ignorées
             elif length <= 4:
@@ -82,6 +90,150 @@ def classify(paths):
             else:
                 p['type'] = 'special'
     return dominant, groups
+
+
+def _ops(d):
+    toks = d.split()
+    ops, i = [], 0
+    while i < len(toks):
+        c = toks[i]
+        if c in ('M', 'L'):
+            ops.append((c, [tuple(map(float, toks[i + 1].split(',')))])); i += 2
+        elif c == 'C':
+            ops.append(('C', [tuple(map(float, t.split(','))) for t in toks[i + 1:i + 4]])); i += 4
+        else:
+            i += 1
+    return ops
+
+
+def _rev(ops):
+    pts = [ops[0][1][0]]
+    segs = []
+    for c, ps in ops[1:]:
+        segs.append((c, ps, pts[-1]))
+        pts.append(ps[-1])
+    out = [('M', [pts[-1]])]
+    for c, ps, start in reversed(segs):
+        out.append(('L', [start]) if c == 'L' else ('C', [ps[1], ps[0], start]))
+    return out
+
+
+def chainer(paths, tol=0.15):
+    """Relie les segments de découpe ouverts (gabarits dessinés trait par trait) en contours fermés."""
+    ouverts = [p for p in paths if p['type'] == 'coupe' and not p['ferme']]
+    if len(ouverts) < 4:
+        return paths
+    reste = [p for p in paths if not (p['type'] == 'coupe' and not p['ferme'])]
+    segs = [_ops(p['d']) for p in ouverts]
+    used = [False] * len(segs)
+    d2 = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1])
+    for i in range(len(segs)):
+        if used[i]:
+            continue
+        used[i] = True
+        boucle = list(segs[i])
+        start, end = boucle[0][1][0], boucle[-1][1][-1]
+        progres = True
+        while progres and d2(start, end) > tol:
+            progres = False
+            for j in range(len(segs)):
+                if used[j]:
+                    continue
+                s0, s1 = segs[j][0][1][0], segs[j][-1][1][-1]
+                if d2(end, s0) <= tol:
+                    boucle += segs[j][1:]; used[j] = True; progres = True
+                elif d2(end, s1) <= tol:
+                    boucle += _rev(segs[j])[1:]; used[j] = True; progres = True
+                else:
+                    continue
+                end = boucle[-1][1][-1]
+                break
+        ferme = d2(start, end) <= tol
+        d = ' '.join(c + ' ' + ' '.join(f'{x:.3f},{y:.3f}' for x, y in ps) for c, ps in boucle) + (' Z' if ferme else '')
+        pts = [pt for _, ps in boucle for pt in ps]
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+        reste.append({'couleur': ouverts[i]['couleur'], 'epaisseur': ouverts[i]['epaisseur'], 'd': d, 'type': 'coupe',
+                      'bbox': [min(xs), min(ys), max(xs), max(ys)], 'ferme': ferme, 'nb_points': len(pts),
+                      'cmds': ''.join(c for c, _ in boucle) + ('Z' if ferme else '')})
+    n_f = sum(1 for p in reste if p['type'] == 'coupe' and p['ferme'])
+    print(f'Segments de découpe reliés : {len(ouverts)} segments → {n_f} contour(s) fermé(s)')
+    return reste
+
+
+def contour_fond(paths, px_mm=10):
+    """Contour extérieur de la boîte, pour le fond noir et le fond perdu, quand le gabarit n'a pas de
+    forme fermée (traits séparés, jonctions en T) : rendu des traits, remplissage de l'extérieur,
+    suivi du bord (Moore), puis simplification (Ramer-Douglas-Peucker)."""
+    from PIL import Image, ImageDraw
+    import numpy as np
+    traits = [p for p in paths if p['type'] in ('coupe', 'pli')]
+    xs = [p['bbox'][0] for p in traits] + [p['bbox'][2] for p in traits]
+    ys = [p['bbox'][1] for p in traits] + [p['bbox'][3] for p in traits]
+    ox, oy = min(xs) - 5, min(ys) - 5
+    W, H = int((max(xs) - ox + 5) * px_mm), int((max(ys) - oy + 5) * px_mm)
+    im = Image.new('L', (W, H), 0)
+    dr = ImageDraw.Draw(im)
+    P = lambda q: ((q[0] - ox) * px_mm, (q[1] - oy) * px_mm)
+    for p in traits:
+        ops = _ops(p['d'])
+        cur = ops[0][1][0]
+        for c, ps in ops[1:]:
+            if c == 'L':
+                dr.line([P(cur), P(ps[0])], fill=255, width=3); cur = ps[0]
+            elif c == 'C':
+                a, b_, c_, d_ = cur, ps[0], ps[1], ps[2]
+                pts = [tuple((1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b_[k] + 3 * (1 - t) * t * t * c_[k] + t ** 3 * d_[k] for k in (0, 1))
+                       for t in [i / 12 for i in range(13)]]
+                dr.line([P(q) for q in pts], fill=255, width=3); cur = d_
+    ImageDraw.floodfill(im, (0, 0), 128)
+    m = np.array(im) != 128
+    ys_, xs_ = np.nonzero(m)
+    if not len(ys_):
+        return None
+    i0 = int(np.argmin(ys_ * W + xs_))
+    start = (int(ys_[i0]), int(xs_[i0]))
+    D = [(0, -1), (-1, -1), (-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1)]
+    inside = lambda y, x: 0 <= y < H and 0 <= x < W and m[y, x]
+    cont, cur, b = [start], start, 0
+    for _ in range(4 * (W + H) * 20):
+        found = False
+        for k in range(8):
+            d = (b + k) % 8
+            ny, nx = cur[0] + D[d][0], cur[1] + D[d][1]
+            if inside(ny, nx):
+                b = (d + 6) % 8          # repartir à 90° en arrière du nouveau pas
+                cur = (ny, nx)
+                found = True
+                break
+        if not found or cur == start:
+            break
+        cont.append(cur)
+    pts = [((x + 0.5) / px_mm + ox, (y + 0.5) / px_mm + oy) for y, x in cont]
+    # Ramer-Douglas-Peucker itératif
+    def rdp(pts, eps):
+        keep = [False] * len(pts); keep[0] = keep[-1] = True
+        stack = [(0, len(pts) - 1)]
+        while stack:
+            a, z = stack.pop()
+            if z <= a + 1:
+                continue
+            (x1, y1), (x2, y2) = pts[a], pts[z]
+            dx, dy = x2 - x1, y2 - y1
+            n = math.hypot(dx, dy) or 1e-9
+            best, bi = -1, -1
+            for i in range(a + 1, z):
+                dd = abs(dy * (pts[i][0] - x1) - dx * (pts[i][1] - y1)) / n
+                if dd > best:
+                    best, bi = dd, i
+            if best > eps:
+                keep[bi] = True
+                stack += [(a, bi), (bi, z)]
+        return [q for q, k in zip(pts, keep) if k]
+    s_ = rdp(pts, 0.12)
+    d = 'M ' + ' L '.join(f'{x:.3f},{y:.3f}' for x, y in s_) + ' Z'
+    xs2, ys2 = [q[0] for q in s_], [q[1] for q in s_]
+    print(f'Contour de fond reconstruit : {len(cont)} pixels de bord → {len(s_)} points')
+    return {'type': 'fond', 'd': d, 'bbox': [min(xs2), min(ys2), max(xs2), max(ys2)]}
 
 
 def near(a, b, tol=0.6):
@@ -216,7 +368,7 @@ def page_zones_to_local(prop):
 
 def apercu(paths, prop, out_png, planche):
     px, py, pw, ph = planche
-    col = {'coupe': '#EC008C', 'special': '#00AEEF', 'repere': '#EC008C', 'cote': '#BBBBBB'}
+    col = {'coupe': '#EC008C', 'special': '#00AEEF', 'repere': '#EC008C', 'cote': '#BBBBBB', 'pli': '#00A651'}
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{px} {py} {pw} {ph}" width="{pw*3:.0f}" height="{ph*3:.0f}">'
          f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" fill="#fff"/>']
     if prop:
@@ -265,11 +417,19 @@ def main():
     if not paths:
         sys.exit('Aucun trait trouvé : le gabarit est peut-être une image. Demander un PDF vectoriel (AI/PDF) au fabricant.')
     dominant, groups = classify(paths)
+    paths = chainer(paths)
     print('Groupes de traits (couleur → nombre, type) :')
     for c, g in groups.items():
         print(f'  {c:42s} {len(g):4d}  {g[0]["type"]}')
     prop, err = propose(paths)
     traits = [{'type': p['type'], 'd': p['d'], 'bbox': [round(v, 3) for v in p['bbox']]} for p in paths if p['type'] != 'cote']
+    xs_all = [t['bbox'][0] for t in traits] + [t['bbox'][2] for t in traits]
+    ys_all = [t['bbox'][1] for t in traits] + [t['bbox'][3] for t in traits]
+    aire_tot = (max(xs_all) - min(xs_all)) * (max(ys_all) - min(ys_all))
+    if not any(p['type'] == 'coupe' and p['ferme'] and (p['bbox'][2] - p['bbox'][0]) * (p['bbox'][3] - p['bbox'][1]) > 0.3 * aire_tot for p in paths):
+        f = contour_fond(paths)
+        if f:
+            traits.append(f)
     xs = [t['bbox'][0] for t in traits] + [t['bbox'][2] for t in traits]
     ys = [t['bbox'][1] for t in traits] + [t['bbox'][3] for t in traits]
     planche = [round(min(xs) - 15, 2), round(min(ys) - 15, 2), round(max(xs) - min(xs) + 30, 2), round(max(ys) - min(ys) + 30, 2)]

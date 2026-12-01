@@ -87,17 +87,31 @@ Signale chaque écart, par exemple : « PoE non mentionné dans la fiche », « 
    - couvercle attaché à la face arrière : `rotation` 180 ;
    - rabat intérieur attaché à l'arrière : `rotation` 180, pour qu'il se lise à l'ouverture ;
    - `physique` donne la position réelle de chaque face : `dessus`, `avant`, `droite`, `arriere`, `gauche`, `rabat`.
-5. Complète `fabricant` dans `gabarit.json` :
+5. **Gabarit dessiné en segments séparés** (traits non fermés, jonctions en T, plis en rouge) :
+   - `gabarit.py` reconnaît les plis rouges et reconstruit seul le contour de la boîte (trait de type `fond`) pour le fond noir et le fond perdu ;
+   - les faces doivent alors être saisies à la main dans `gabarit.json`, d'après les coordonnées des plis ;
+   - exemple : `packaging/IF505/gabarit.json`.
+6. Complète `fabricant` dans `gabarit.json` :
    - la référence du gabarit ;
    - la matière en chinois, **recopiée telle quelle** depuis le PDF du fabricant (`pdftotext -layout`), et sa traduction anglaise ;
    - l'impression (en général 四色印刷).
 
    Si le PDF n'indique rien, demande ces informations au dirigeant.
-6. Zone d'étiquette usine : si le gabarit en prévoit une, l'encart blanc placé au dos à côté de l'EAN la remplace. Signale-le dans le résumé final.
+7. Zone d'étiquette usine : si le gabarit en prévoit une, l'encart blanc placé au dos à côté de l'EAN la remplace. Signale-le dans le résumé final.
 
 # Étape 3 — Rédiger `produit.json`
 
-Pars de `packaging/EF503/produit.json` et remplace tout le contenu.
+Pars de `packaging/EF503/produit.json` (grande boîte) ou de `packaging/IF505/produit.json` (petite boîte presque cubique) et remplace tout le contenu.
+
+**Petites boîtes** (faces de moins de 80 mm de haut) : le moteur utilise des variantes compactes.
+- `hero_duo` : face principale avec le produit, une pastille, 3 points forts et 2 usages.
+- `usages` : deux photos d'usage légendées.
+- Versions compactes de l'application, du dos et de la fiche technique, avec un encart `contenu`.
+- On les choisit avec la clé `gabarit` de chaque face dans `gabarit.json`.
+
+**Information pas encore confirmée** : écris-la entre `{{…}}`. Elle s'affiche en orange sur la boîte, et le moteur refuse de produire le dossier fournisseur tant qu'il en reste.
+
+**Remarques au fabricant** (gabarit à corriger, etc.) : ajoute-les dans `fabricant.remarques` de `gabarit.json`. Elles s'impriment en rouge dans le cartouche du BAT, en anglais et en chinois.
 
 | Champ | Contenu | Longueur indicative |
 |---|---|---|

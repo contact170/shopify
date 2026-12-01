@@ -1,12 +1,21 @@
 # Boîte DAEWOO IF505 — caméra intérieure
 
-**En attente du fournisseur (30/11/2026)** : le support magnétique pour vitre n'est pas livré selon le dirigeant, alors que la fiche du fabricant mentionne « magnetic clips ×2 ». Les mentions liées à la vitre s'affichent en orange et le dossier fournisseur est bloqué. Questions au fournisseur dans `message_fournisseur.md` (anglais et chinois) : patte de collage, contenu exact de la boîte, Wi-Fi bi-bande (doute du dirigeant), distance de détection avec et sans vitre, fonctionnement de la vision nocturne. Le Wi-Fi 5 GHz et la vision nocturne couleur sont aussi en orange en attendant sa réponse.
+**Version 2 du 01/12/2026, prête à envoyer au fournisseur.** Référence fabricant : C690 + support de table. Elle n'est imprimée nulle part : la boîte porte IF505.
 
-Version 1 du 30/11/2026. Référence fabricant : C690. Elle n'est imprimée nulle part : la boîte porte IF505.
+- Gabarit fabricant : `C690Stand_Die_Cut` v2, avec la patte de collage ajoutée à notre demande.
+  - Boîte **88 × 85 × 65 mm**.
+  - Matière : 250 g carte blanche + renfort WF (250G白卡+WF加强), impression quadri.
+  - Le gabarit ne prévoit pas de pelliculage.
+- Caractéristiques : fiche `C690_Specification_EN` et réponses du fournisseur du 01/12/2026.
+- SKU IF505, EAN 3760285866520, application Daewoo Home Connect (basée sur Tuya, comme l'exige le fournisseur).
+- Contenu de la boîte (confirmé par le fournisseur) :
+  - la caméra et son support de table ;
+  - 2 adhésifs magnétiques pour vitre ;
+  - un adaptateur secteur CE et un câble USB-C de 3 m ;
+  - 4 clips de câble ;
+  - le guide FR/EN.
 
-- Gabarit fabricant : `C690Stand_Die_Cut`, boîte **88 × 85 × 65 mm**.
-- Caractéristiques : fiche fabricant C690, onglet « TC692 TC693 » du fichier Excel. Le premier onglet décrit un autre modèle, le C680.
-- SKU IF505, EAN 3760285866520, application Daewoo Home Connect.
+  La carte microSD n'est pas incluse.
 
 ## Concept : deux façons de l'installer
 
@@ -29,16 +38,19 @@ Version 1 du 30/11/2026. Référence fabricant : C690. Elle n'est imprimée null
 | `IF505_maquette_3D_avant.jpg` / `_arriere.jpg` | Rendus 3D |
 | `IF505_faces_dessus_et_avant.png`, `IF505_face_principale.png`, `IF505_a_plat_avec_gabarit.png` | Aperçus |
 
-## Points à vérifier
+## Points restant ouverts
 
-1. **Gabarit sans patte de collage.** Le BAT demande au fabricant, en anglais et en chinois, d'en ajouter une et de renvoyer le gabarit corrigé. Une fois ce gabarit reçu, relancer le build.
-2. **Contenu de la boîte.** Le support de table est livré, et le dirigeant indique que le support magnétique ne l'est pas. La fiche du fabricant cite pourtant « magnetic clips ×2 » : la question lui est posée. Selon sa réponse, on garde l'usage vitre ou on le retire.
-3. Usage intérieur uniquement, sans fixation murale (confirmé). **Vision nocturne couleur** (ouverture F1.0, 0,01 lux) : la caméra n'a pas d'infrarouge. La boîte écrit donc « en faible luminosité », pas « dans le noir complet ».
-4. **microSD.** La boîte affiche 128 Go, comme demandé par le dirigeant le 30/11/2026 ; la fiche du fabricant indique 256 Go maximum.
-5. **Indice d'étanchéité.** La fiche dit « IP54, not waterproof » : rien n'est indiqué sur la boîte, c'est une caméra d'intérieur.
-6. **Photo de la fenêtre.** Elle montre une plaque bleu foncé devant la caméra : vérifier qu'elle correspond bien au support vitre livré.
-7. **Qualité du visuel produit.** Il fait 655 px de haut. C'est suffisant, mais une photo de 2000 px serait plus sûre.
-8. **Format compact.** Les caractéristiques sont en français et en anglais seulement.
+1. **Visuel produit en haute définition.** Le fournisseur dit avoir envoyé des photos de 3000 à 5000 px. Celles reçues ici faisaient 2000 px : elles ont sans doute été compressées par la messagerie. Le détourage actuel fait 655 px de haut, ce qui reste juste mais suffisant. Avec les originaux, il faut refaire le détourage (`images/IF505_pied.png`) puis relancer le build.
+2. **Pelliculage mat (option).** Il n'est pas prévu par le gabarit. Il donnerait un rendu plus haut de gamme, comme sur l'EF503 : à demander au fournisseur si vous le souhaitez.
+3. **Application.** Le fournisseur n'accepte que Tuya ou une application basée sur Tuya. Daewoo Home Connect doit donc en être une : c'est ce qu'indique son lien de téléchargement, sur un domaine Tuya.
+
+Réponses du fournisseur intégrées :
+- **Vitre** : adhésifs magnétiques fournis (×2).
+- **Wi-Fi bi-bande 2,4 / 5 GHz** : confirmé (802.11a/b/g/n, puce ATBM6132C).
+- **Détection** : 5 m, avec ou sans vitre.
+- **Vision nocturne couleur** : dès 0,01 lux grâce à l'ouverture F1.0, sans éclairage ; pas d'image dans le noir complet ; jamais de passage en noir et blanc.
+- **Mode vie privée** : la caméra se coupe et n'enregistre plus.
+- **Dimensions** : 56 × 56 × 42 mm, 60 g.
 
 ## Régénérer
 
