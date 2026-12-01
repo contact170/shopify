@@ -807,3 +807,34 @@ par le dirigeant.
     Élite et WDS502Z (expédition 15–20/12, fenêtre de confirmation), packs et
     caméra W512MW (5–10/12). Présents dans la copie « Noël et fin BF »
     (vérifié sur PA570, Sécurité Intégrale et la caméra W512MW).
+- 01/12, « Noël et fin BF 01122026 (Claude) » publiée par le dirigeant.
+  Contrôle en ligne : aucune mention du Black Friday, ancienne adresse
+  `/collections/black-friday` redirigée vers « Offres du moment », section et
+  bandeau de Noël (guirlande visible), fiche Offre de Noël (ajout au panier :
+  « Pack Alarme Offre de Noël … — Vigilia (Wi-Fi) — 399,90 € »), Pack Duo sur
+  W503 et W512MW, messages de disponibilité (Élite avec fenêtre, « Annuler »
+  laisse le panier vide ; W512MW), formulaire de contact natif, aucune erreur.
+
+### Offres équipements sur la page « Offres du moment » (01/12)
+
+- Demande du dirigeant : ajouter « 2 caméras W512MW, la 2e à −50 % » et « 3
+  prises à 49,90 € ». Remise automatique « W512MW – La 2ème à -50% » déjà
+  active ; variante « Pack de 3 prises connectées SP502F » (DASP502FP3) à
+  49,90 € (barré 89,70 €). Contrôle panier : 2 × W512MW = 239,85 €, pack de 3
+  prises = 49,90 €.
+- Collection : caméra W512MW et prise SP502F ajoutées en fin de liste
+  (9 offres) ; description SEO mise à jour.
+- Thème : copie « Offres équipements 01122026 (Claude) » (210453004628),
+  depuis le thème en ligne. `sections/bf-collection.liquid` : nouveau réglage
+  « Offres équipements » (une ligne par produit : handle | SKU | quantité |
+  remise % sur la dernière unité | nom | sous-titre | badge) ; la carte affiche
+  alors le prix du lot, le prix barré, le badge et lien vers la variante.
+  `templates/collection.black-friday.json` : les 2 lignes, texte d'en-tête et
+  mention des prix barrés.
+- Aperçu vérifié (mobile et ordinateur) : « 2 caméras solaires rotatives
+  W512MW — 239,85 € au lieu de 319,80 € — badge 2e à −50 % — Expédition entre
+  le 5 et le 10 décembre » ; « 3 prises connectées SP502F — 49,90 € au lieu de
+  89,70 € — badge 3 pour 49,90 € » ; aucune erreur. La fiche de la prise ne
+  présélectionne pas la variante du lien, mais son bouton « Ajouter le pack »
+  ajoute bien le lot de 3.
+- Fiche Notion de Franck : 2 offres ajoutées (résumé et partie 4 bis).
