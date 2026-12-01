@@ -874,3 +874,6 @@ par le dirigeant.
   (mobile), lecture plein écran OK ; Sécurité Intégrale inchangée (vidéos sous
   la description) ; accueil, Offres du moment (9 cartes), fiches, messages de
   disponibilité, fenêtre Élite, contact et panier conformes, aucune erreur.
+- Décisions du dirigeant (01/12) : les remises W503 et W512MW restent non
+  cumulables ; les 6 autres packs gardent leurs vidéos sous la description
+  (réglage `videos_place` = `bas`).
