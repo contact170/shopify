@@ -869,3 +869,8 @@ par le dirigeant.
   après le bloc d'achat sur mobile ; la vidéo Offre de Noël se lit en plein
   écran ; aucune erreur. Le thème en ligne ne les affiche qu'après publication
   de la copie.
+- Copie publiée par le dirigeant (01/12). Contrôle en ligne : vidéos de
+  l'Offre de Noël sous la galerie (ordinateur) et après le bloc d'achat
+  (mobile), lecture plein écran OK ; Sécurité Intégrale inchangée (vidéos sous
+  la description) ; accueil, Offres du moment (9 cartes), fiches, messages de
+  disponibilité, fenêtre Élite, contact et panier conformes, aucune erreur.
