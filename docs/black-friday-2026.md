@@ -862,3 +862,10 @@ par le dirigeant.
   Sécurité Intégrale : vidéos à 836 px au lieu de 1 401 px sur ordinateur
   (sous la galerie), à 1 980 px au lieu de 2 171 px sur mobile ; puis retour à
   l'emplacement d'origine pour les autres packs.
+- Vidéos associées par le dirigeant dans Moast (01/12, 10 h 13) : métachamp
+  `moast.schema` du produit avec 4 vidéos, dans l'ordre Offre de Noël, caméra
+  W503, Mode Maison, Carte SIM. Aperçu de la copie : titre « L'Offre de Noël en
+  vidéo » sous la galerie sur ordinateur (820 px, visible au premier écran),
+  après le bloc d'achat sur mobile ; la vidéo Offre de Noël se lit en plein
+  écran ; aucune erreur. Le thème en ligne ne les affiche qu'après publication
+  de la copie.
