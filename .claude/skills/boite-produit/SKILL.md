@@ -125,6 +125,9 @@ Pars de `packaging/EF503/produit.json` (grande boîte) ou de `packaging/IF505/pr
 | `caracteristiques` | listes `fr`, `en`, `es`, `de` (12 lignes au plus chacune) | ≤ 45 |
 | `fiche_technique` | lignes `["Libellé FR · EN", "valeur"]` | ≤ 16 lignes |
 | `rabat.etapes` | 3 étapes d'installation `[titre, texte]` | — |
+| `ean_grossissement` | largeur de l'EAN (0.85 par défaut, 0.8 au minimum) | — |
+| `ean_hauteur` | hauteur des barres de l'EAN (1 par défaut ; 0.5 = demi-hauteur, minimum). Prévenir le dirigeant qu'un EAN tronqué se lit moins bien sur certains scanners | — |
+| `emplacement_numero_serie` | `true` : sur le dos compact, encart blanc vierge de la taille de l'EAN, au-dessus de lui, pour l'étiquette du numéro de série (signalé sur le BAT) | — |
 
 **Icônes disponibles :**
 - tous les fichiers de `packaging/_moteur/assets/icons/`, au format Lucide ;

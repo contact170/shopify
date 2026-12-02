@@ -54,13 +54,14 @@ def T(text, size, weight=400, color='#fff', ls=0, lh=1.25, extra='', chk=True, n
             f'line-height:{lh};{extra}">{typo(text)}</div>')
 
 
-def at(x, y, inner, w=None, h=None, style='', cls=''):
+def at(x, y, inner, w=None, h=None, style='', cls='', nom=None):
     s = f'left:{x:.3f}mm;top:{y:.3f}mm;'
     if w is not None:
         s += f'width:{w:.3f}mm;'
     if h is not None:
         s += f'height:{h:.3f}mm;'
-    return f'<div class="abs {cls}" style="{s}{style}">{inner}</div>'
+    dn = f' data-nom="{nom}"' if nom else ''
+    return f'<div class="abs {cls}"{dn} style="{s}{style}">{inner}</div>'
 
 
 def center(cx, y, inner):
@@ -150,12 +151,13 @@ def qr_svg(url, size):
             f'<img src="{uri(os.path.join(A, "app_icon.png"))}" style="position:absolute;left:{pad + inner*(o+1)/n:.3f}mm;top:{pad + inner*(o+1)/n:.3f}mm;width:{ic:.3f}mm;height:{ic:.3f}mm"></div>')
 
 
-def ean_svg(code, mag):
+def ean_svg(code, mag, haut=1.0):
+    """EAN-13 vectoriel. mag = grossissement (largeur), haut = facteur de hauteur des barres (1 = hauteur nominale)."""
     mods = ean_modules(code)
-    mw, bar_h, guard_ext = 0.33 * mag, 22.85 * mag, 1.65 * mag
+    mw, bar_h, guard_ext = 0.33 * mag, 22.85 * mag * haut, 1.65 * mag
     qz_l, qz_r = 11, 7
     total_w = (qz_l + 95 + qz_r) * mw
-    H = 25.93 * mag
+    H = bar_h + 3.08 * mag
     guards = set(list(range(0, 3)) + list(range(45, 50)) + list(range(92, 95)))
     rects, i = [], 0
     while i < 95:
@@ -441,7 +443,7 @@ def face_dos(c, w, h, zones):
     H.append(at(bx0, tB, f'<div class="chk" data-nom="caractéristiques 4 langues" style="display:grid;grid-template-columns:1fr 1fr;column-gap:2.5mm;row-gap:2.6mm">{blocks}</div>', bx1 - bx0))
     # colonne C : mentions, site, EAN + encart étiquette
     H.append(at(cx0, col_top(cx0, cx1, 7.2), T(m['mentions_legales'], 1.62, 400, C['gris1'], 0, 1.36, 'text-align:left', nom='mentions légales'), cx1 - cx0))
-    esvg, ew, eh = ean_svg(P['ean'], P['_ean_mag'])
+    esvg, ew, eh = ean_svg(P['ean'], P['_ean_mag'], P['_ean_haut'])
     box_h = eh + 2.3
     et = bottom - box_h
     H.append(at(cx0, et, f'<div class="chk" data-nom="EAN" style="background:#fff;border-radius:0.8mm;padding:1.4mm 0.9mm 0.9mm;width:{ew:.3f}mm">{esvg}</div>'))
@@ -471,7 +473,7 @@ def dos_blocs(c):
                      for k in ('fr', 'en', 'es', 'de') if k in langs)
     langues = f'<div class="chk" data-nom="caractéristiques 4 langues" style="display:grid;grid-template-columns:1fr 1fr;column-gap:2.5mm;row-gap:2.6mm">{blocks}</div>'
     legal = T(m['mentions_legales'], 1.62, 400, C['gris1'], 0, 1.36, 'text-align:left', nom='mentions légales')
-    esvg, ew, eh = ean_svg(P['ean'], P['_ean_mag'])
+    esvg, ew, eh = ean_svg(P['ean'], P['_ean_mag'], P['_ean_haut'])
     ean = f'<div class="chk" data-nom="EAN" style="background:#fff;border-radius:0.8mm;padding:1.4mm 0.9mm 0.9mm;width:{ew:.3f}mm;flex:none">{esvg}</div>'
     site = T('PLUS D’INFORMATIONS', 1.6, 500, C['gris3'], 0.14, 1.2) + T(m['site'], 2.7, 600, '#fff', 0, 1.3)
     return tete, admin, certs, langues, legal, ean, ew, eh, site
@@ -700,14 +702,22 @@ def face_dos_compact(c, w, h, zones):
         cw = (w - 2 * pad - 4) * f / sum(widths)
         H.append(at(x, 11.2, T(txt_, fs, 400, C['gris1'], 0, lh), cw))
         x += cw + 2
-    esvg, ew, eh = ean_svg(P['ean'], P['_ean_mag'])
-    box_w = ew + 1.8
+    esvg, ew, eh = ean_svg(P['ean'], P['_ean_mag'], P['_ean_haut'])
+    box_w, box_h = ew + 1.8, eh + 2.3
     rx = w - pad - box_w
+    serie = P.get('emplacement_numero_serie', False)
     H.append(at(pad, 27.6, T(m['mentions_legales'], 1.33, 400, C['gris1'], 0, 1.3, 'text-align:left', nom='mentions légales'), rx - pad - 2.5))
     certs = ''.join(trace_svg(n, hg, '#fff')[0] for n, hg in [('ce', 4.4), ('pointvert', 5.0), ('weee', 5.4), ('rohs', 4.0)]
                     if n in m['logos_reglementaires'])
-    H.append(at(rx, 28.2, f'<div class="chk" data-nom="logos réglementaires" style="display:flex;gap:2.2mm;align-items:flex-end;height:5.4mm">{certs}</div>'))
-    H.append(at(rx, h - pad - (eh + 2.3), f'<div class="chk" data-nom="EAN" style="background:#fff;border-radius:0.7mm;padding:1.4mm 0.9mm 0.9mm;width:{ew:.3f}mm">{esvg}</div>'))
+    logos = f'<div class="chk" data-nom="logos réglementaires" style="display:flex;gap:2.2mm;align-items:flex-end;height:5.4mm">{certs}</div>'
+    if serie:
+        # colonne droite : encart blanc vierge (numéro de série) au-dessus de l'EAN, même taille ; logos en bas à gauche
+        H.append(at(pad, h - pad - 5.4, logos))
+        H.append(at(rx, h - pad - 2 * box_h - 1.8, '', box_w, box_h, 'background:#fff;border-radius:0.7mm',
+                    cls='chk', nom='emplacement numéro de série'))
+    else:
+        H.append(at(rx, 28.2, logos))
+    H.append(at(rx, h - pad - box_h, f'<div class="chk" data-nom="EAN" style="background:#fff;border-radius:0.7mm;padding:1.4mm 0.9mm 0.9mm;width:{ew:.3f}mm">{esvg}</div>'))
     return ''.join(H), []
 
 
@@ -879,8 +889,11 @@ def annotations(P, G, faces):
         tb.append(('Inner flap printed upside down · 内折页倒印', 400, 2.6, '#111'))
     for r_ in fab.get('remarques', []):
         tb.append((r_, 600, 2.6, '#D4380D'))
-    tb += [('Factory label: white box next to barcode (back) · 贴纸位置：背面条码旁白框', 400, 2.6, '#111'),
-           (f'Barcode EAN-13: {P["ean"]} ({round(P["_ean_mag"]*100)} %) · 条码', 400, 2.6, '#111'),
+    tb += [(('Serial number: blank white box above barcode (back), same size · 序列号：背面条码上方白色空框（同尺寸）'
+             if P.get('emplacement_numero_serie') else 'Factory label: white box next to barcode (back) · 贴纸位置：背面条码旁白框'), 400, 2.6, '#111'),
+           (f'Barcode EAN-13: {P["ean"]} (width {round(P["_ean_mag"]*100)} %'
+            + (f', bar height {round(P["_ean_haut"]*100)} %' if P['_ean_haut'] != 1 else '') + ') · 条码'
+            + (f'（宽度{round(P["_ean_mag"]*100)}%，条高{round(P["_ean_haut"]*100)}%）' if P['_ean_haut'] != 1 else ''), 400, 2.6, '#111'),
            ('All text converted to outlines · 文字已转曲', 400, 2.6, '#111')]
     x0 = px + pw + 6
     yy = py + 14
@@ -1029,6 +1042,7 @@ def main():
     P['_annee'] = P.get('annee', today.year)
     P['_date_en'] = P.get('date_en', today.strftime('%d %b %Y'))
     P['_ean_mag'] = P.get('ean_grossissement', 0.85)
+    P['_ean_haut'] = P.get('ean_hauteur', 1.0)
     for k in ('modele', 'ean', 'image', 'categorie', 'sous_titre'):
         if not P.get(k):
             sys.exit(f'Champ obligatoire manquant dans produit.json : « {k} »')
@@ -1036,6 +1050,8 @@ def main():
     P.setdefault('sous_titre_dos', f"DAEWOO – {P['sous_titre']}")
     if P['_ean_mag'] < 0.8:
         sys.exit('EAN : grossissement minimal 80 % (ean_grossissement ≥ 0.8)')
+    if not 0.5 <= P['_ean_haut'] <= 1:
+        sys.exit('EAN : hauteur des barres entre 50 % et 100 % (ean_hauteur entre 0.5 et 1)')
     ean = str(P['ean'])
     if not re.fullmatch(r'\d{13}', ean) or ean_checksum(ean[:12]) != ean[12]:
         sys.exit(f'EAN invalide : {ean} (13 chiffres, clé de contrôle attendue {ean_checksum(ean[:12]) if re.fullmatch(r"[0-9]{12,13}", ean) else "?"})')
