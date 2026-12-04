@@ -877,3 +877,51 @@ par le dirigeant.
 - Décisions du dirigeant (01/12) : les remises W503 et W512MW restent non
   cumulables ; les 6 autres packs gardent leurs vidéos sous la description
   (réglage `videos_place` = `bas`).
+
+### Offre de Noël du configurateur sur l'accueil (04/12)
+
+Demande : 5 % de remise en plus sur le configurateur jusqu'au 24 décembre
+minuit, à mettre en avant sur l'accueil, et améliorer l'accueil (forte baisse
+de la semaine).
+
+Constat (lundi 30/11 au jeudi 3/12, comparé aux semaines précédentes) :
+- Ventes de la semaine en baisse surtout à cause du configurateur : 1 commande
+  par jour du 1er au 3/12 contre 2 à 3 avant le Black Friday. La boutique
+  (canal Online Store) reste à son niveau habituel (8 à 14 commandes par jour).
+- Visiteurs du configurateur venus du site : 250 à 340 par jour jusqu'au 30/11,
+  puis 165, 160 et 124 du 1er au 3/12. Le configurateur lui-même ne se
+  dégrade pas (rebond 22 à 27 %, durée stable) : c'est le passage du site vers
+  le configurateur qui a chuté, depuis le retrait de l'encart Black Friday de
+  l'accueil.
+- Accueil sur ordinateur : rebond 73 % cette semaine (53 à 67 % avant), 83 %
+  pour le trafic direct (74 % mi-novembre). Sur mobile : 58 % (51 % avant). Le
+  premier écran ne montrait que l'Offre de Noël (Pack Ultime) ; le
+  configurateur n'apparaissait qu'en 10e section.
+- Offre du configurateur déjà prête côté Lovable (habillage Noël et −5 %,
+  03/12) et 4 codes de palier actifs dans Shopify jusqu'au 25/12 0 h (heure de
+  Paris), limités à la collection `accessoires-configurateurs`, minimum 300,
+  450, 700 et 900 €. Test de calcul : kit Touch + caméra W503 (319,80 €),
+  remise de 14,5 % appliquée. Aucune commande du configurateur n'a encore
+  utilisé ces codes depuis le 03/12 : à vérifier que la version Noël est bien
+  publiée dans Lovable (le domaine du configurateur n'est pas joignable depuis
+  l'environnement de travail).
+
+Copie « Configurateur Noël accueil 04122026 (Claude) » (210757714260), faite
+à partir du thème en ligne « Audit S49 04122026 (Claude) » :
+- `sections/bf-w503.liquid` (encart du configurateur, nom de fichier gardé) :
+  réglage « Couleurs » Noël (bleu nuit et or, pastille rouge) ou Black Friday ;
+  remise totale affichée au centième près (14,5 / 19,25 / 24 / 28,75 %, comme
+  au paiement) ; nom dans l'éditeur « Encart configurateur ».
+- `templates/index.json` : encart activé juste après l'Offre de Noël (2e
+  section), du 03/12 11h30 au 24/12 23h59:59 (heure de Paris), compte à rebours,
+  bouton « Composer mon alarme » vers `/pages/configurateur_2`. Disparaît seul
+  après la date.
+- `sections/header-group.json` : second message du bandeau d'annonce
+  « Configurateur · Noël : 5 % de remise en plus sur votre alarme sur mesure »,
+  en alternance avec l'Offre de Noël, fin le 24/12 23h59:59.
+- `snippets/noel-offre.liquid` : sur mobile, le paragraphe de présentation de
+  l'Offre de Noël est masqué (les puces disent la même chose) ; le bouton
+  remonte de 760 à 609 px, au-dessus de la barre de boutons du bas d'écran.
+- Contrôle de l'aperçu : encart à 1 211 px sur mobile (au lieu d'environ
+  6 000 px pour la section configurateur) et à 960 px sur ordinateur (juste
+  sous le premier écran) ; aucune erreur, pas de défilement horizontal.
