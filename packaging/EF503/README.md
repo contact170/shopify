@@ -38,7 +38,7 @@ Habillage Daewoo sur le gabarit du fabricant : boîte TS58 de **228 × 149 × 93
 
 ## Étiquette produit (à coller sur la caméra)
 
-Dossier `etiquette/`, version 1 du 04/12/2026. Elle remplace l'étiquette générique du fournisseur (modèle BG622).
+Dossier `etiquette/`, version 2 du 04/12/2026. Elle remplace l'étiquette générique du fournisseur (modèle BG622).
 
 - **Format** : 60 × 35 mm, coins arrondis de 1,5 mm. Ce sont les proportions de l'étiquette du fournisseur, à lui faire confirmer.
 - **Impression** :
@@ -49,8 +49,8 @@ Dossier `etiquette/`, version 1 du 04/12/2026. Elle remplace l'étiquette géné
 - **Contenu** :
   - logo et modèle ;
   - désignation en français et en anglais ;
-  - alimentation DC 12 V · PoE ;
-  - date de fabrication, imprimée par l'usine à chaque lot au format AAAA-MM-JJ ;
+  - alimentation DC 12 V 1 A · PoE ;
+  - lot de fabrication 2701DS ;
   - QR code de l'application ;
   - importateur (Liz Invest SAS, adresse et e-mail) ;
   - avertissement sur la garantie en français et en anglais ;
@@ -69,6 +69,10 @@ Pour régénérer l'étiquette (données dans la clé `etiquette` de `produit.js
 ```bash
 python3 packaging/_moteur/etiquette.py packaging/EF503
 ```
+
+Historique de l'étiquette :
+- **v2 (04/12/2026)** : la date de fabrication est remplacée par le lot de fabrication 2701DS. L'alimentation précise 12 V 1 A.
+- **v1 (04/12/2026)** : première version.
 
 ## Régénérer les fichiers
 
