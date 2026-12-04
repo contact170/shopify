@@ -925,3 +925,13 @@ Copie « Configurateur Noël accueil 04122026 (Claude) » (210757714260), faite
 - Contrôle de l'aperçu : encart à 1 211 px sur mobile (au lieu d'environ
   6 000 px pour la section configurateur) et à 960 px sur ordinateur (juste
   sous le premier écran) ; aucune erreur, pas de défilement horizontal.
+- Copie publiée par le dirigeant (04/12, vers 16 h 50). Contrôle en ligne :
+  encart configurateur en 2e section (paliers −14,5 / −19,25 / −24 / −28,75 %,
+  compte à rebours, pastille blanc sur rouge), bandeau en alternance Offre de
+  Noël / Configurateur sur toutes les pages, bouton de l'Offre de Noël visible
+  au premier écran mobile ; Offres du moment (9 cartes), fiches (Offre de Noël
+  avec ses vidéos, Sécurité Intégrale, W503, W512MW, prise SP502F, PA570),
+  contact natif, page configurateur, packs et panier conformes ; aucune erreur,
+  aucune erreur Liquid, pas de défilement horizontal.
+- Aucune commande du configurateur avec les codes de Noël à cette heure : à
+  surveiller dès la prochaine commande de plus de 300 €.
