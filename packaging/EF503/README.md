@@ -36,6 +36,40 @@ Habillage Daewoo sur le gabarit du fabricant : boîte TS58 de **228 × 149 × 93
 3. **Sens du couvercle** : il se lit depuis la face avant. À vérifier sur une maquette blanche à cause de la languette de suspension.
 4. **Logo Triman et Info-tri** : obligatoires en France, ils ne figuraient pas sur l'IP506P. À vérifier avec votre éco-organisme.
 
+## Étiquette produit (à coller sur la caméra)
+
+Dossier `etiquette/`, version 1 du 04/12/2026. Elle remplace l'étiquette générique du fournisseur (modèle BG622).
+
+- **Format** : 60 × 35 mm, coins arrondis de 1,5 mm. Ce sont les proportions de l'étiquette du fournisseur, à lui faire confirmer.
+- **Impression** :
+  - papier blanc non imprimé ;
+  - textes en noir seul (K) pour qu'ils restent nets en petite taille ;
+  - logo DAEWOO en rouge (C0 M88 Y88 K9).
+- **Matière demandée** : étiquette PET ou PP blanche, étanche, avec un adhésif qui résiste à l'extérieur.
+- **Contenu** :
+  - logo et modèle ;
+  - désignation en français et en anglais ;
+  - alimentation DC 12 V · PoE ;
+  - date de fabrication, imprimée par l'usine à chaque lot au format AAAA-MM-JJ ;
+  - QR code de l'application ;
+  - importateur (Liz Invest SAS, adresse et e-mail) ;
+  - avertissement sur la garantie en français et en anglais ;
+  - marquage CE (5 mm) et poubelle barrée avec sa barre ;
+  - « Fabriqué en Chine · Made in China ».
+- **Logo « 10 » retiré** : c'est le logo RoHS chinois, sans objet en Europe. Le marquage CE, absent de l'étiquette du fournisseur, est ajouté.
+
+| Fichier | Contenu |
+|---|---|
+| `etiquette/EF503_etiquette_dossier_fournisseur.pdf` | À envoyer au fournisseur. Page 1 : BAT avec l'étiquette agrandie et cotée, et les consignes en anglais et en chinois. Page 2 : fichier d'impression à taille réelle |
+| `etiquette/EF503_etiquette_impression_CMJN.pdf` | Fichier d'impression seul, textes vectorisés |
+| `etiquette/EF503_etiquette_apercu.png` | Aperçu |
+
+Pour régénérer l'étiquette (données dans la clé `etiquette` de `produit.json`, valeurs par défaut dans `marque.json`) :
+
+```bash
+python3 packaging/_moteur/etiquette.py packaging/EF503
+```
+
 ## Régénérer les fichiers
 
 La boîte est décrite par `produit.json`, `gabarit.json` et `images/EF503.png`. Elle se reconstruit avec le moteur commun `packaging/_moteur/` (c'est aussi l'exemple de référence de l'agent `/boite-produit`) :

@@ -108,7 +108,7 @@ LOGO_D = re.search(r' d="([^"]+)"', open(os.path.join(A, 'logo.svg')).read()).gr
 
 def logo(width, color):
     return (f'<svg class="chk" data-nom="logo" viewBox="20 20 3228 526" style="width:{width:.3f}mm;height:{width*526/3228:.3f}mm;'
-            f'display:block"><path d="{LOGO_D}" fill="{color}" fill-rule="evenodd"/></svg>')
+            f'display:block;overflow:visible"><path d="{LOGO_D}" fill="{color}" fill-rule="evenodd"/></svg>')
 
 
 def trace_svg(name, height, color):
@@ -116,7 +116,7 @@ def trace_svg(name, height, color):
     W, H = [float(v) for v in re.search(r'viewBox="0 0 (\S+) (\S+)"', s).groups()]
     d = re.search(r' d="([^"]+)"', s).group(1)
     w = height * (W - 40) / (H - 40)
-    return (f'<svg viewBox="20 20 {W-40} {H-40}" style="width:{w:.3f}mm;height:{height}mm;display:block;flex:none">'
+    return (f'<svg viewBox="20 20 {W-40} {H-40}" style="width:{w:.3f}mm;height:{height}mm;display:block;flex:none;overflow:visible">'
             f'<path d="{d}" fill="{color}" fill-rule="evenodd"/></svg>'), w
 
 

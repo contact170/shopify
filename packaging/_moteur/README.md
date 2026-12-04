@@ -32,6 +32,7 @@ Prérequis :
 | `construire.py` | Modèles de faces (`hero`, `argument`, `application`, `dos`, `fiche`, `rabat`, `identite`) qui s'adaptent aux dimensions (paysage ou portrait), éclairages opaques, EAN-13 et QR code vectoriels, contrôles automatiques, BAT annoté en anglais et en chinois, rendus 3D, conversion CMJN avec textes vectorisés. |
 | `marque.json` | Constantes de marque : couleurs, importateur, mentions légales, garantie, application, rabat. Un `produit.json` peut en surcharger n'importe quelle clé. |
 | `ean.py` | Encodage EAN-13 et clé de contrôle. |
+| `etiquette.py` | Étiquette signalétique à coller sur l'appareil : modèle, alimentation, date de fabrication, importateur, CE, DEEE et QR code. Elle utilise la clé `etiquette` de `produit.json`. Produit un BAT anglais/chinois et un PDF CMJN où le noir est imprimé en noir seul (K). |
 | `outils.js` | Rendu Playwright (PDF, PNG, contrôles) et captures. |
 | `assets/` | Logo DAEWOO et logos réglementaires vectorisés, badges des stores, icône de l'application, polices Poppins et Noto Sans SC (sous-ensemble, complété automatiquement par npm si un caractère manque), icônes Lucide (licence ISC). |
 

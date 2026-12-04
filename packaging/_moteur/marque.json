@@ -34,5 +34,17 @@
   "fr": "FR / CARACTÉRISTIQUES TECHNIQUES", "en": "EN / TECHNICAL CHARACTERISTICS",
   "es": "ES / CARACTERÍSTICAS TÉCNICAS", "de": "DE / TECHNISCHE EIGENSCHAFTEN"
  },
- "ean_grossissement": 0.85
+ "ean_grossissement": 0.85,
+ "etiquette": {
+  "_note": "Étiquette signalétique collée sur l'appareil (etiquette.py). Un produit peut surcharger chaque clé dans produit.json > etiquette.",
+  "version": "1",
+  "largeur": 60, "hauteur": 35, "rayon": 1.5, "marge_texte": 1.8, "marge_controle": 1.5,
+  "logo": 15, "qr": 10.5, "corps": 1.62, "petit": 1.18,
+  "qr_legende": ["Scannez pour l’appli", "Scan for the app"],
+  "avertissement": ["Les dommages dus à une mauvaise utilisation ne sont pas couverts par la garantie.", "Damage caused by improper use is not covered by warranty."],
+  "origine": "Fabriqué en Chine · Made in China",
+  "logos": [["ce", 5.0], ["weee", 6.0]],
+  "matiere_en": "white waterproof PET or PP label stock, outdoor-resistant adhesive",
+  "matiere_cn": "白色防水PET或PP标签纸，户外耐候背胶"
+ }
 }

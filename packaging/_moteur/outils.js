@@ -25,14 +25,14 @@ const fs = require('fs');
       const R = (e) => { const r = e.getBoundingClientRect(); return { x: r.left / mm, y: r.top / mm, w: r.width / mm, h: r.height / mm }; };
       const inter = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
       for (const f of document.querySelectorAll('.face')) {
-        const role = f.dataset.role, fr = R(f), marge = 2.5;
+        const role = f.dataset.role, fr = R(f), marge = +(f.dataset.marge || 2.5);
         const zones = JSON.parse(f.dataset.zones || '[]');
         const els = [...f.querySelectorAll('.chk')].map(e => ({ e, r: R(e), nom: e.dataset.nom || e.textContent.trim().slice(0, 40) || e.tagName }));
         for (const o of els) {
           const r = o.r;
           if (r.w === 0 || r.h === 0) continue;
           if (r.x < fr.x + marge - 0.05 || r.y < fr.y + marge - 0.05 || r.x + r.w > fr.x + fr.w - marge + 0.05 || r.y + r.h > fr.y + fr.h - marge + 0.05)
-            res.push({ face: role, type: 'hors zone de sécurité (2,5 mm)', element: o.nom });
+            res.push({ face: role, type: 'hors zone de sécurité (' + String(marge).replace('.', ',') + ' mm)', element: o.nom });
           for (const z of zones) if (!o.e.classList.contains('img') && inter(r, z) > 0.3) res.push({ face: role, type: 'empiète sur une zone réservée (' + z.nom + ')', element: o.nom });
         }
         for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {

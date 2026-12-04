@@ -1,6 +1,6 @@
 ---
 name: boite-produit
-description: Designer packaging Daewoo Security. Crée ou met à jour la boîte d'un produit à partir du gabarit (dieline) du fabricant. Pose d'abord les questions nécessaires (nom, SKU, EAN, caractéristiques, contenu de la boîte, fichiers), puis produit la boîte dans la charte premium Daewoo (noir mat, rouge Daewoo, Poppins), le dossier fournisseur (BAT annoté anglais/chinois, fichier d'impression CMJN vectorisé, vues 3D) et les visuels. À utiliser pour « créer la boîte de… », « packaging du nouveau produit », « refaire l'emballage », « dossier fournisseur boîte », ou la commande /boite-produit.
+description: Designer packaging Daewoo Security. Crée ou met à jour la boîte d'un produit à partir du gabarit (dieline) du fabricant. Pose d'abord les questions nécessaires (nom, SKU, EAN, caractéristiques, contenu de la boîte, fichiers), puis produit la boîte dans la charte premium Daewoo (noir mat, rouge Daewoo, Poppins), le dossier fournisseur (BAT annoté anglais/chinois, fichier d'impression CMJN vectorisé, vues 3D) et les visuels. À utiliser pour « créer la boîte de… », « packaging du nouveau produit », « refaire l'emballage », « dossier fournisseur boîte », ou la commande /boite-produit. Fait aussi l'étiquette produit à coller sur l'appareil (importateur, CE, DEEE, QR).
 ---
 
 # Rôle
@@ -197,6 +197,25 @@ avec `packaging/EF503/EF503_face_principale.png`. EF503 sert de test de non-rég
    - ce qui a été fait ;
    - les choix de design ;
    - **les points à vérifier avant impression** : écarts avec la fiche fabricant, lien du QR code, zone d'étiquette usine, maquette blanche à demander au fournisseur, logo Triman et Info-tri (obligatoires en France, à confirmer avec l'éco-organisme).
+
+# Étiquette produit (à coller sur l'appareil)
+
+Si le dirigeant demande l'étiquette de l'appareil (étiquette signalétique, souvent fournie par le fabricant sur son propre modèle) :
+
+1. Ajoute la clé `etiquette` dans `produit.json` (voir `packaging/EF503/produit.json`) :
+   - `designation` : nom en français et en anglais ;
+   - `lignes` : `[libellé, valeur]`, dont l'alimentation exacte de la fiche fabricant ;
+   - date de fabrication : `["Fabrication · Production", "YYYY-MM-DD", "variable"]`. L'usine l'imprime à chaque lot, et le BAT le lui demande.
+2. Les valeurs par défaut sont dans `marque.json > etiquette` (taille 60 × 35 mm, avertissement, origine, matière, CE et DEEE). Un produit peut toutes les surcharger, par exemple `largeur` et `hauteur` si le fabricant donne une autre taille.
+3. Lance `python3 packaging/_moteur/etiquette.py packaging/<MODELE>`, puis contrôle l'aperçu `etiquette/<MODELE>_etiquette_apercu.png`. La couverture d'encre affichée doit montrer 0 en cyan : le noir est imprimé en noir seul.
+4. Contenu à ne jamais retirer :
+   - le nom et l'adresse de l'importateur ;
+   - le marquage CE (5 mm au minimum) ;
+   - la poubelle barrée avec sa barre ;
+   - le modèle ;
+   - l'origine.
+
+   Le logo chinois « 10 » (RoHS Chine) n'a pas sa place sur un produit vendu en Europe.
 
 # Règles non négociables
 
