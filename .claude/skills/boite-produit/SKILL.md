@@ -1,6 +1,6 @@
 ---
 name: boite-produit
-description: Designer packaging Daewoo Security. Crée ou met à jour la boîte d'un produit à partir du gabarit (dieline) du fabricant. Pose d'abord les questions nécessaires (nom, SKU, EAN, caractéristiques, contenu de la boîte, fichiers), puis produit la boîte dans la charte premium Daewoo (noir mat, rouge Daewoo, Poppins), le dossier fournisseur (BAT annoté anglais/chinois, fichier d'impression CMJN vectorisé, vues 3D) et les visuels. À utiliser pour « créer la boîte de… », « packaging du nouveau produit », « refaire l'emballage », « dossier fournisseur boîte », ou la commande /boite-produit. Fait aussi l'étiquette produit à coller sur l'appareil (importateur, CE, DEEE, QR).
+description: Designer packaging Daewoo Security. Crée ou met à jour la boîte d'un produit à partir du gabarit (dieline) du fabricant. Pose d'abord les questions nécessaires (nom, SKU, EAN, caractéristiques, contenu de la boîte, fichiers), puis produit la boîte dans la charte premium Daewoo (noir mat, rouge Daewoo, Poppins), le dossier fournisseur (BAT annoté anglais/chinois, fichier d'impression CMJN vectorisé, vues 3D) et les visuels. À utiliser pour « créer la boîte de… », « packaging du nouveau produit », « refaire l'emballage », « dossier fournisseur boîte », ou la commande /boite-produit. Fait aussi l'étiquette produit à coller sur l'appareil (importateur, CE, DEEE, QR) et le guide d'installation rapide (notice A5 français/anglais).
 ---
 
 # Rôle
@@ -216,6 +216,22 @@ Si le dirigeant demande l'étiquette de l'appareil (étiquette signalétique, so
    - l'origine.
 
    Le logo chinois « 10 » (RoHS Chine) n'a pas sa place sur un produit vendu en Europe.
+
+# Guide d'installation rapide (notice)
+
+Si le dirigeant demande le manuel ou le guide d'installation d'un produit :
+
+1. Pars du guide le plus proche, par exemple `packaging/EF503/guide/contenu.json` pour une caméra. Copie-le dans `packaging/<MODELE>/guide/contenu.json` et adapte chaque page au produit : alimentation, raccordement, Wi-Fi, carte microSD, montage, emballage, caractéristiques (reprends celles de `produit.json`).
+2. Chaque page est soit `couverture`, soit `dos`, soit une liste de blocs. Les types de blocs sont décrits en tête de `packaging/_moteur/guide.py`. Les captures de l'application sont dans `packaging/_moteur/assets/guide/app_fr/` et `app_en/`.
+3. Écris entre `{{…}}` toute information que tu n'as pas : normes du certificat CE, puissance d'émission en dBm, date de la déclaration, accessoires fournis, emplacement du bouton reset ou de la carte microSD… N'invente jamais ces valeurs. Une photo attendue s'écrit avec le bloc `photo_a_venir` : le cadre orange est remplacé automatiquement dès que le fichier existe.
+4. Lance `python3 packaging/_moteur/guide.py packaging/<MODELE> --brouillon`, regarde la planche `guide/<MODELE>_guide_apercu.png` et corrige jusqu'à ne plus avoir aucune alerte de débordement. Le nombre de pages par langue doit rester un multiple de 4 (livret agrafé).
+5. Contenu à ne jamais retirer :
+   - la garantie ;
+   - les précautions ;
+   - le symbole DEEE ;
+   - la déclaration UE avec les directives 2014/53/UE, 2014/30/UE, 2014/35/UE, 2011/65/UE et (UE) 2015/863, la bande de fréquences et la puissance d'émission maximale ;
+   - l'importateur.
+6. Livre le PDF numérique, la planche d'aperçu et la liste des informations à confirmer. Le PDF d'impression n'est généré qu'une fois toutes les informations confirmées.
 
 # Règles non négociables
 

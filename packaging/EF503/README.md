@@ -76,6 +76,52 @@ Historique de l'étiquette :
 - **v2 (04/12/2026)** : la date de fabrication est remplacée par le lot de fabrication 2701DS. L'alimentation précise 12 V 1 A.
 - **v1 (04/12/2026)** : première version.
 
+## Guide d'installation rapide
+
+Dossier `guide/`, version 1 du 04/12/2026 (brouillon à valider). Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais. La structure et le style (bleu marine) reprennent le guide de la W512MW.
+
+Pages :
+1. couverture ;
+2. garantie limitée à deux ans ;
+3. précautions d'utilisation (adaptées à une caméra extérieure PoE) et entretien ;
+4. recyclage et déclaration de conformité UE ;
+5. contenu de l'emballage et caractéristiques ;
+6. alimentation et raccordement : PoE ou adaptateur secteur, avec un schéma pour chaque cas ;
+7. carte microSD et bouton reset ;
+8. installation de l'application, puis étape 1 de la connexion (mode appairage) ;
+9. étapes 2 et 3 (ajout par QR code, nom de la caméra), avec la variante par câble RJ45 ;
+10. interface de l'application et paramètres ;
+11. montage (2 à 3 m de hauteur, perçage, 4 étapes) ;
+12. dos de couverture.
+
+Corrections par rapport au guide de la W512MW :
+- numéros des directives : 2014/53/UE (équipements radioélectriques), 2014/30/UE (compatibilité électromagnétique), 2014/35/UE (basse tension), 2011/65/UE et (UE) 2015/863 (RoHS). Le guide W512MW indiquait 2012/30/EU et 2015/65/EU, et citait les produits IP501 et EP501 ;
+- bande de fréquences et puissance d'émission maximale ajoutées, comme l'exige la directive 2014/53/UE ;
+- Wi-Fi 2,4 GHz seulement.
+
+| Fichier | Contenu |
+|---|---|
+| `guide/EF503_guide_installation_FR_EN.pdf` | PDF numérique (lecture à l'écran, site, relecture) |
+| `guide/EF503_guide_impression_CMJN.pdf` | PDF d'impression : CMJN, textes vectorisés, fond perdu de 3 mm (154 × 216 mm). Il n'est généré que lorsque toutes les informations à confirmer sont renseignées |
+| `guide/EF503_guide_apercu.png` | Planche de toutes les pages |
+| `guide/contenu.json` | Texte de toutes les pages |
+
+Informations à confirmer (en orange dans le PDF, à remplacer dans `contenu.json`) :
+- normes appliquées, d'après le certificat CE de l'EF503 ;
+- puissance d'émission maximale en dBm (rapport de test radio) ;
+- date de la déclaration de conformité ;
+- kit de fixation fourni (vis et chevilles) ;
+- photo et emplacement de la carte microSD (photo à enregistrer dans `guide/images/carte_sd.jpg`) ;
+- emplacement du bouton reset et durée d'appui (8 s par défaut) ;
+- nom exact de l'option d'ajout par câble dans l'application (« Recherche automatique » / « Auto Scan »).
+
+Pour régénérer le guide :
+
+```bash
+python3 packaging/_moteur/guide.py packaging/EF503 --brouillon   # PDF numérique et aperçu
+python3 packaging/_moteur/guide.py packaging/EF503               # + PDF d'impression si tout est confirmé
+```
+
 ## Régénérer les fichiers
 
 La boîte est décrite par `produit.json`, `gabarit.json` et `images/EF503.png`. Elle se reconstruit avec le moteur commun `packaging/_moteur/` (c'est aussi l'exemple de référence de l'agent `/boite-produit`) :

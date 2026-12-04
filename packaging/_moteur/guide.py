@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""Guide d'installation rapide Daewoo (livret A5, français + anglais), sur le modèle du guide W512MW.
+
+Usage :
+  python3 guide.py <dossier_produit>              → PDF numérique + PDF d'impression (fond perdu 3 mm, CMJN) + aperçus
+  python3 guide.py <dossier_produit> --brouillon  → PDF numérique et aperçus seulement
+
+Le contenu est dans <dossier_produit>/guide/contenu.json : une liste de pages par langue, chaque page étant
+« couverture », « dos » ou une suite de blocs (barre, p, puces, num, etape, telephones, image, encadre,
+emballage, entretien, garantie, deee, ce, raccordement, perçage, photo_a_venir, legende, espace).
+Les informations à confirmer s'écrivent entre {{…}} : elles s'affichent en orange et bloquent le PDF d'impression.
+Livrables écrits dans <dossier_produit>/guide/.
+"""
+import json, os, re, sys, tempfile
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import construire as K  # noqa: E402
+
+GA = os.path.join(K.A, 'guide')
+W, H = 148.0, 210.0          # A5
+MX, MT, MB = 9.0, 8.4, 9.0   # marges latérales, haute, basse
+NAVY, BLEU, TXT = '#1E3256', '#335694', '#1A1A1A'
+
+
+def u(path):
+    return K.uri(path)
+
+
+def t(s):
+    return K.typo(s) if isinstance(s, str) else s
+
+
+# ======================================================================== blocs
+def barre(b, ctx):
+    return (f'<div class="bar"><span>{t(b["texte"])}</span></div>')
+
+
+def p(b, ctx):
+    st = b.get('style', '')
+    return f'<p class="chk" style="{st}">{t(b["texte"])}</p>'
+
+
+def puces(b, ctx):
+    items = ''.join(f'<li>{t(i)}</li>' for i in b['items'])
+    return f'<ul class="chk" style="{b.get("style", "")}">{items}</ul>'
+
+
+def num(b, ctx):
+    items = ''.join(f'<li>{t(i)}</li>' for i in b['items'])
+    return f'<ol class="chk">{items}</ol>'
+
+
+def etape(b, ctx):
+    if b.get('texte') and not b.get('puces') and b['titre'].rstrip().endswith(':'):
+        return f'<p class="chk etape"><b>{t(b["titre"])}</b> {t(b["texte"])}</p>'
+    corps = ''
+    if b.get('texte'):
+        corps += f'<p style="margin:0.6mm 0 0">{t(b["texte"])}</p>'
+    if b.get('puces'):
+        corps += '<ul style="margin:0.6mm 0 0">' + ''.join(f'<li>{t(i)}</li>' for i in b['puces']) + '</ul>'
+    return f'<div class="chk etape"><b>{t(b["titre"])}</b>{corps}</div>'
+
+
+def telephones(b, ctx):
+    lg = ctx['langue']
+    w = b.get('largeur', 30)
+    cells = []
+    for i, nom in enumerate(b['images']):
+        img = os.path.join(GA, f'app_{lg}', nom + '.jpg')
+        leg = b.get('legendes', [None] * len(b['images']))[i]
+        cells.append(f'<div style="display:flex;flex-direction:column;align-items:center;gap:1.6mm">'
+                     f'<div class="tel" style="width:{w}mm"><i></i><img src="{u(img)}"></div>'
+                     + (f'<div class="leg">{t(leg)}</div>' if leg else '') + '</div>')
+    return f'<div class="chk" data-nom="téléphones" style="display:flex;justify-content:center;gap:{b.get("ecart", 5)}mm;margin:{b.get("marge", "3mm 0")}">{"".join(cells)}</div>'
+
+
+def image(b, ctx):
+    src = b['src'] if os.path.isabs(b['src']) else os.path.join(ctx['dossier'], b['src'])
+    leg = f'<div class="leg" style="margin-top:1.5mm">{t(b["legende"])}</div>' if b.get('legende') else ''
+    return (f'<div class="chk" data-nom="image" style="text-align:center;margin:{b.get("marge", "2mm 0")}">'
+            f'<img src="{u(src)}" style="height:{b.get("hauteur", 40)}mm;max-width:100%;object-fit:contain">{leg}</div>')
+
+
+def legende(b, ctx):
+    return f'<div class="leg chk" style="text-align:center;{b.get("style", "")}">{t(b["texte"])}</div>'
+
+
+def encadre(b, ctx):
+    tit = f'<b style="color:{BLEU}">{t(b["titre"])}</b> ' if b.get('titre') else ''
+    return f'<div class="chk encadre">{K.icon(b.get("icone", "info"), 5, BLEU, 0.35) if b.get("icone") else ""}<div>{tit}{t(b["texte"])}</div></div>'
+
+
+def espace(b, ctx):
+    return f'<div style="height:{b.get("h", 4)}mm;flex:{b.get("flex", "none")}"></div>'
+
+
+def emballage(b, ctx):
+    src = os.path.join(ctx['dossier'], ctx['P']['image'])
+    items = ''.join(f'<li>{t(i)}</li>' for i in b['items'])
+    return (f'<div class="chk" data-nom="emballage" style="display:flex;align-items:center;gap:6mm;margin:3mm 0 1mm">'
+            f'<div style="flex:none;text-align:center;width:46mm"><img src="{u(src)}" style="height:{b.get("hauteur", 52)}mm">'
+            f'<div class="leg">{t(b["legende"])}</div></div>'
+            f'<ul style="flex:1;margin:0">{items}</ul></div>')
+
+
+def picto_croix(ok):
+    if ok:
+        return ('<svg viewBox="0 0 40 40" style="position:absolute;right:-3mm;bottom:-2mm;width:11mm;height:11mm">'
+                '<path d="M5 22 L15 32 L36 8" fill="none" stroke="#1E9E3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    return ('<svg viewBox="0 0 40 40" style="position:absolute;right:-3mm;bottom:-2mm;width:10mm;height:10mm">'
+            '<path d="M8 8 L32 32 M32 8 L8 32" stroke="#E2231A" stroke-width="6.5" stroke-linecap="round"/></svg>')
+
+
+def entretien(b, ctx):
+    cells = ''.join(f'<div style="position:relative;width:{w}mm"><img src="{u(os.path.join(GA, n + ".png"))}" style="width:100%;display:block">{picto_croix(ok)}</div>'
+                    for n, w, ok in [('produit_chimique', 22, False), ('aerosol', 13, False), ('chiffon', 24, True)])
+    return f'<div class="chk" data-nom="pictos entretien" style="display:flex;justify-content:center;align-items:flex-end;gap:10mm;margin:6mm 0 2mm">{cells}</div>'
+
+
+def garantie(b, ctx):
+    return (f'<div class="chk" data-nom="badge garantie" style="display:flex;justify-content:center;align-items:center;gap:3mm;margin-top:auto">'
+            f'<img src="{u(os.path.join(GA, "bouclier.png"))}" style="height:30mm">'
+            f'<div style="font-size:15mm;font-weight:300;letter-spacing:-0.02em;line-height:1">{t(b["texte"])}</div></div>'
+            f'<div class="chk" style="text-align:right;font-size:2.3mm;margin-top:3mm">{t(b["note"])}</div>')
+
+
+def deee(b, ctx):
+    return (f'<div class="chk" data-nom="DEEE" style="display:flex;gap:8mm;align-items:center;margin:4mm 0 2mm">'
+            f'<div style="width:30mm;display:flex;justify-content:center;flex:none">{K.trace_svg("weee", 22, "#000")[0]}</div>'
+            f'<p style="margin:0">{t(b["texte"])}</p></div>')
+
+
+def ce(b, ctx):
+    lignes = ''.join(f'<div style="display:flex;justify-content:space-between;gap:3mm"><span>{t(n)}</span><span style="white-space:nowrap">{t(v)}</span></div>'
+                     for n, v in b['directives'])
+    sig = os.path.join(GA, 'signature.png')
+    return (f'<div class="chk" data-nom="CE" style="display:flex;gap:8mm;align-items:flex-start;margin:3mm 0 2mm">'
+            f'<div style="width:30mm;display:flex;justify-content:center;flex:none;padding-top:2mm">{K.trace_svg("ce", 15, "#000")[0]}</div>'
+            f'<div style="flex:1"><p style="margin:0 0 1.5mm">{t(b["texte"])}</p>{lignes}</div></div>'
+            f'<p class="chk" style="margin-top:1mm">{t(b["normes"])}</p>'
+            f'<p class="chk">{t(b["radio"])}</p>'
+            f'<p class="chk" style="margin-bottom:0">{t(b["signataire"])}</p>'
+            f'<img class="chk" data-nom="signature" src="{u(sig)}" style="height:18mm;width:auto;align-self:flex-start;margin:0.5mm 0 0.5mm 2mm">'
+            f'<p class="chk" style="margin-top:0">{t(b["date"])}</p>')
+
+
+def noeud(icone, label, accent=False):
+    bg = BLEU if accent else '#E9EEF7'
+    col = '#fff' if accent else BLEU
+    return (f'<div style="display:flex;flex-direction:column;align-items:center;gap:1.2mm;width:22mm;flex:none">'
+            f'<div style="width:13mm;height:13mm;border-radius:50%;background:{bg};display:flex;align-items:center;justify-content:center">{K.icon(icone, 7.2, col, 0.32)}</div>'
+            f'<div style="font-size:2.35mm;font-weight:500;text-align:center;line-height:1.2">{t(label)}</div></div>')
+
+
+def lien(label, style='solid'):
+    trait = (f'border-top:0.5mm {style} {BLEU}' if style != 'wifi' else '')
+    inner = (K.icon('wifi', 5, BLEU, 0.35) if style == 'wifi' else '')
+    return (f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;margin-top:5.2mm;min-width:8mm">'
+            f'<div style="width:100%;{trait};display:flex;justify-content:center;{"margin-top:-2.6mm" if style == "wifi" else ""}">{inner}</div>'
+            f'<div style="font-size:2.1mm;color:#555;text-align:center;margin-top:0.8mm;line-height:1.2">{t(label)}</div></div>')
+
+
+def raccordement(b, ctx):
+    out = []
+    for opt in b['options']:
+        chaine = []
+        for i, el in enumerate(opt['schema']):
+            if el[0] == 'noeud':
+                chaine.append(noeud(el[1], el[2], len(el) > 3 and el[3]))
+            else:
+                chaine.append(lien(el[2], el[1]))
+        out.append(f'<div class="chk option" data-nom="{opt["titre"][:30]}">'
+                   f'<div style="display:flex;align-items:baseline;gap:2mm"><span class="pastille">{t(opt["numero"])}</span>'
+                   f'<b style="font-size:3.4mm">{t(opt["titre"])}</b></div>'
+                   f'<p style="margin:1.5mm 0 3mm">{t(opt["texte"])}</p>'
+                   f'<div style="display:flex;align-items:flex-start;padding:0 2mm">{"".join(chaine)}</div></div>')
+    return ''.join(out)
+
+
+def percage(b, ctx):
+    lab = b['labels']
+    blanc = ''.join(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff"/>'
+                    for x, y, w, h in [(300, 30, 168, 36), (398, 64, 70, 34), (296, 200, 128, 62), (492, 206, 64, 40)])
+    txt = (f'<text x="466" y="57" text-anchor="end">{lab[0]}</text><text x="464" y="91" text-anchor="end">{lab[1]}</text>'
+           f'<text x="420" y="229" text-anchor="end">{lab[2]}</text><text x="498" y="234">{lab[3]}</text>')
+    return (f'<div class="chk" data-nom="schéma perçage" style="margin:{b.get("marge", "3mm 0")}">'
+            f'<svg viewBox="0 0 750 281" style="width:100%;display:block"><image href="{u(os.path.join(GA, "percage.png"))}" width="750" height="281"/>'
+            f'{blanc}<g font-family="Poppins" font-size="22" fill="#333">{txt}</g></svg></div>')
+
+
+def photo_a_venir(b, ctx):
+    src = b.get('src')
+    if src and os.path.exists(os.path.join(ctx['dossier'], src)):
+        return image({'src': src, 'hauteur': b.get('hauteur', 70), 'legende': b.get('legende')}, ctx)
+    return (f'<div class="chk" data-nom="photo à venir" style="height:{b.get("hauteur", 70)}mm;border:0.5mm dashed #D46B08;border-radius:2mm;'
+            f'display:flex;align-items:center;justify-content:center;text-align:center;color:#D46B08;font-size:3mm;margin:4mm 0;padding:0 8mm">{t(b["texte"])}</div>')
+
+
+BLOCS = {'barre': barre, 'p': p, 'puces': puces, 'num': num, 'etape': etape, 'telephones': telephones, 'image': image,
+         'encadre': encadre, 'espace': espace, 'emballage': emballage, 'entretien': entretien, 'garantie': garantie,
+         'deee': deee, 'ce': ce, 'raccordement': raccordement, 'percage': percage, 'photo_a_venir': photo_a_venir,
+         'legende': legende}
+
+
+# ======================================================================== pages
+def chevrons(w, color='#fff'):
+    pts = ''.join(f'<polygon points="{x},0 {x + 14},0 {x + 34},20 {x + 14},40 {x},40 {x + 20},20" fill="{color}"/>' for x in (0, 24, 48))
+    return f'<svg viewBox="0 0 82 40" style="width:{w}mm;height:{w * 40 / 82:.2f}mm;display:block">{pts}</svg>'
+
+
+def couverture(pg, ctx, b):
+    P = ctx['P']
+    haut, bas, gauche = 27.6, 136.4, 102.0
+    prod = os.path.join(ctx['dossier'], P['image'])
+    return f'''
+<div style="position:absolute;left:0;top:0;right:0;height:{b + haut}mm;background:{NAVY}"></div>
+<div style="position:absolute;right:{b + 9}mm;top:{b + 9.2}mm">{K.logo(50, '#fff')}</div>
+<div style="position:absolute;left:0;right:0;top:{b + haut}mm;height:{bas - haut}mm;overflow:hidden">
+  <img src="{u(os.path.join(GA, 'couverture_fond.jpg'))}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:{pg.get('cadrage', '20% 50%')}">
+  <img src="{u(prod)}" style="position:absolute;right:{b + pg.get('produit_droite', 8)}mm;top:{pg.get('produit_haut', 12)}mm;height:{pg.get('produit_hauteur', 86)}mm;filter:drop-shadow(1.5mm 2.5mm 2.5mm rgba(0,0,0,.35))">
+</div>
+<div style="position:absolute;left:0;top:{b + bas}mm;width:{b + gauche}mm;bottom:0;background:{NAVY}"></div>
+<div class="chk" data-nom="titre couverture" style="position:absolute;left:{b + 6}mm;top:{b + bas + 9}mm;width:{gauche - 12}mm;text-align:center;color:#fff">
+  <div style="font-size:8.6mm;font-weight:700;line-height:1.08">{t(pg['titre'])}</div>
+  <div style="font-size:2.9mm;font-weight:500;letter-spacing:0.12em;margin-top:3.4mm;color:#C9D6EE">{t(pg['sous_titre'])}</div>
+  <div style="display:flex;justify-content:center;margin-top:4.5mm">{chevrons(19)}</div>
+</div>
+<div class="chk" data-nom="site" style="position:absolute;left:{b + 10}mm;width:{gauche - 20}mm;top:{b + 196}mm;text-align:center;color:#fff;font-size:3.3mm">www.daewoo-security.fr</div>
+<div style="position:absolute;left:{b + gauche}mm;top:{b + bas}mm;right:0;bottom:0;background:#fff;overflow:hidden">
+  <div style="position:absolute;left:4mm;top:8mm;width:44mm;height:{44 * 560 / 494:.2f}mm">
+    <div style="position:absolute;left:{39 / 494 * 44 + 0.9:.2f}mm;top:{5 / 560 * 49.9 + 1.1:.2f}mm;width:{(265 - 39) / 494 * 44 - 1.8:.2f}mm;height:{(457 - 5) / 560 * 49.9 - 2.2:.2f}mm;background:#fff;border-radius:3mm"></div>
+    <img src="{u(os.path.join(GA, 'main_telephone.png'))}" style="position:absolute;inset:0;width:100%;height:100%">
+    <div style="position:absolute;left:{39 / 494 * 44 + 0.9:.2f}mm;top:{5 / 560 * 49.9 + 1.1:.2f}mm;width:{(265 - 39) / 494 * 44 - 1.8:.2f}mm;height:{(457 - 5) / 560 * 49.9 - 2.2:.2f}mm;display:flex;align-items:center;justify-content:center">
+      <img src="{u(os.path.join(K.A, 'app_icon.png'))}" style="width:9.5mm;height:9.5mm;border-radius:1.6mm"></div>
+  </div>
+</div>'''
+
+
+def dos(pg, ctx, b):
+    return f'''
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,#2C4A80,#1F3459)"></div>
+<div class="chk" data-nom="dos" style="position:absolute;left:{b + 20}mm;width:{W - 40}mm;top:{b + 72}mm;display:flex;flex-direction:column;align-items:center;gap:7mm">
+  <img src="{u(os.path.join(K.A, 'app_icon.png'))}" style="width:36mm;height:36mm;border-radius:4.5mm;box-shadow:1.4mm 1.4mm 0 #fff">
+  {chevrons(17) if pg.get('chevrons') else ''}
+  {f'<div style="color:#fff;font-weight:600;font-size:3.9mm;letter-spacing:0.02em">{t(pg["texte"])}</div>' if pg.get('texte') else ''}
+</div>'''
+
+
+def page_blocs(pg, ctx, b):
+    corps = ''.join(BLOCS[bl['t']](bl, ctx) for bl in pg['blocs'])
+    return f'<div class="in" style="left:{b + MX}mm;right:{b + MX}mm;top:{b + MT}mm;bottom:{b + MB}mm">{corps}</div>'
+
+
+def css(b):
+    polices = ''.join(f"@font-face{{font-family:'Poppins';font-weight:{wt};src:url('{u(os.path.join(K.A, 'polices', f'poppins-latin-{wt}-normal.woff2'))}') format('woff2');}}"
+                      for wt in (300, 400, 500, 600, 700))
+    pw, ph = W + 2 * b, H + 2 * b
+    return f'''{polices}
+@page {{ size:{pw}mm {ph}mm; margin:0 }}
+html,body {{ margin:0; padding:0; background:#fff }}
+body {{ font-family:'Poppins',sans-serif; color:{TXT}; font-size:3.05mm; line-height:1.45; -webkit-print-color-adjust:exact; print-color-adjust:exact; text-rendering:geometricPrecision }}
+.page {{ position:relative; width:{pw}mm; height:{ph}mm; overflow:hidden; break-after:page; background:#fff }}
+.in {{ position:absolute; display:flex; flex-direction:column }}
+.bar {{ margin:0 0 5mm calc(-{MX}mm - {b}mm); width:calc({138 - MX}mm + {MX}mm + {b}mm); min-height:11.5mm; background:{BLEU}; color:#fff;
+        display:flex; align-items:center; padding:1.6mm 0 1.6mm calc({b}mm + 4.6mm); box-sizing:border-box; font-weight:700; font-size:4.5mm; line-height:1.15; text-transform:uppercase; flex:none }}
+.bar + * {{ margin-top:0 }}
+* + .bar {{ margin-top:5mm }}
+p {{ margin:0 0 2.6mm; text-align:justify; hyphens:auto }}
+ul, ol {{ margin:0 0 2.6mm; padding-left:6mm }}
+li {{ margin-bottom:1.3mm; text-align:justify }}
+.leg {{ font-style:italic; font-size:2.9mm }}
+.etape {{ margin-bottom:2.8mm }}
+.etape b {{ font-weight:700 }}
+.tel {{ position:relative; border:0.55mm solid #2A2A2A; border-radius:3.6mm; padding:2.6mm 0.9mm 3.4mm; background:#fff; box-sizing:content-box }}
+.tel i {{ position:absolute; left:50%; top:0.9mm; width:7mm; height:0.8mm; margin-left:-3.5mm; border-radius:0.4mm; background:#2A2A2A }}
+.tel img {{ width:100%; aspect-ratio:9/20; object-fit:contain; object-position:top; background:#fff; display:block; border-radius:0.6mm }}
+.encadre {{ display:flex; gap:2.5mm; align-items:flex-start; background:#EEF2F9; border-left:1mm solid {BLEU}; border-radius:1mm; padding:2.6mm 3mm; margin:1mm 0 3mm; font-size:2.85mm }}
+.option {{ border:0.3mm solid #D5DDEB; border-radius:2mm; padding:3mm 3.5mm 3.4mm; margin-bottom:4mm }}
+.pastille {{ display:inline-flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:{BLEU}; color:#fff; font-weight:700; font-size:2.9mm; flex:none }}
+.a-confirmer {{ color:#D46B08 !important; font-style:italic }}
+'''
+
+
+def html_langue(pages, ctx, b):
+    out = []
+    for i, pg in enumerate(pages):
+        ty = pg.get('type', 'blocs')
+        inner = {'couverture': couverture, 'dos': dos}.get(ty, page_blocs)(pg, ctx, b)
+        out.append(f'<section class="page face" data-role="{ctx["langue"].upper()} p{i + 1}" data-marge="{b + 5}">{inner}</section>')
+    return ''.join(out)
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    dossier = os.path.abspath(sys.argv[1])
+    brouillon = '--brouillon' in sys.argv
+    marque = json.load(open(os.path.join(K.MOTEUR, 'marque.json'), encoding='utf-8'))
+    produit = json.load(open(os.path.join(dossier, 'produit.json'), encoding='utf-8'))
+    P = K.deep_merge({k: v for k, v in marque.items() if not k.startswith('_')}, produit)
+    contenu = json.load(open(os.path.join(dossier, 'guide', 'contenu.json'), encoding='utf-8'))
+    modele = re.sub(r'[^A-Za-z0-9_-]', '', P['modele'])
+    tmp = os.path.join(tempfile.gettempdir(), f'guide_{modele}')
+    os.makedirs(tmp, exist_ok=True)
+    out = os.path.join(dossier, 'guide')
+    n_conf = len(re.findall(r'\{\{.*?\}\}', json.dumps([contenu[lg] for lg in contenu['langues']], ensure_ascii=False)))
+    pages_total = sum(len(contenu[lg]) for lg in contenu['langues'])
+
+    def rendre(b, nom):
+        corps = ''.join(html_langue(contenu[lg], {'P': P, 'dossier': dossier, 'langue': lg}, b) for lg in contenu['langues'])
+        html = f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>{css(b)}</style></head><body>{corps}</body></html>'
+        open(os.path.join(tmp, f'{nom}.html'), 'w', encoding='utf-8').write(html)
+        K.run(['node', os.path.join(K.MOTEUR, 'outils.js'), 'pdf', os.path.join(tmp, f'{nom}.html'), os.path.join(tmp, nom), str(W + 2 * b), str(H + 2 * b), '1'])
+        return json.load(open(os.path.join(tmp, f'{nom}.controle.json'), encoding='utf-8'))
+
+    print(f'› Guide {P["modele"]} ({pages_total} pages A5)…')
+    warn = rendre(0, 'numerique')
+    pdf_num = os.path.join(out, f'{modele}_guide_installation_FR_EN.pdf')
+    K.run(['gs', '-q', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite', '-dCompatibilityLevel=1.6', '-dPDFSETTINGS=/printer',
+           f'-sOutputFile={pdf_num}', os.path.join(tmp, 'numerique.pdf')])
+    # aperçus : planche de toutes les pages
+    apercu = os.path.join(tmp, 'apercu')
+    for f in os.listdir(tmp):
+        if f.startswith('apercu-'):
+            os.remove(os.path.join(tmp, f))
+    K.run(['pdftoppm', '-r', '60', '-png', pdf_num, apercu])
+    imgs = sorted(f for f in os.listdir(tmp) if f.startswith('apercu-'))
+    ims = [Image.open(os.path.join(tmp, f)).convert('RGB') for f in imgs]
+    if ims:
+        cw, ch = ims[0].size
+        cols = 6
+        rows = (len(ims) + cols - 1) // cols
+        sheet = Image.new('RGB', (cols * (cw + 16) + 16, rows * (ch + 16) + 16), (205, 210, 218))
+        for i, im in enumerate(ims):
+            sheet.paste(im, (16 + (i % cols) * (cw + 16), 16 + (i // cols) * (ch + 16)))
+        sheet.save(os.path.join(out, f'{modele}_guide_apercu.png'), optimize=True)
+
+    if not brouillon:
+        pdf_imp = os.path.join(out, f'{modele}_guide_impression_CMJN.pdf')
+        if n_conf:
+            print(f'⛔ PDF d’impression NON généré : {n_conf} information(s) encore « à confirmer » (en orange).')
+            if os.path.exists(pdf_imp):
+                os.remove(pdf_imp)
+        else:
+            print('› Version impression (fond perdu 3 mm, CMJN)…')
+            rendre(3, 'impression')
+            K.run(['gs', '-q', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite', '-sColorConversionStrategy=CMYK',
+                   '-sProcessColorModel=DeviceCMYK', '-dCompatibilityLevel=1.6', '-dNoOutputFonts',
+                   f'-sOutputFile={pdf_imp}', os.path.join(tmp, 'impression.pdf')])
+
+    print(f'\nAperçu : {out}/{modele}_guide_apercu.png')
+    if n_conf:
+        print(f'ℹ {n_conf} information(s) à confirmer, affichées en orange.')
+    if warn:
+        print(f'⚠ {len(warn)} alerte(s) de mise en page :')
+        for x in warn:
+            print(f'  - [{x["face"]}] {x["type"]} : {x["element"]}')
+    else:
+        print('✓ Aucun débordement ni chevauchement détecté.')
+
+
+if __name__ == '__main__':
+    main()

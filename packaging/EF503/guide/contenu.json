@@ -1,0 +1,947 @@
+{
+ "_note": "Contenu du guide d'installation rapide EF503 (moteur : packaging/_moteur/guide.py). Les informations à confirmer sont entre {{…}} : elles s'affichent en orange et bloquent le PDF d'impression. Modèle de départ : guide W512MW.",
+ "langues": [
+  "fr",
+  "en"
+ ],
+ "fr": [
+  {
+   "type": "couverture",
+   "titre": "GUIDE<br>D'INSTALLATION<br>RAPIDE",
+   "sous_titre": "CAMÉRA EXTÉRIEURE PoE · EF503"
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Garantie limitée à deux ans"
+    },
+    {
+     "t": "p",
+     "texte": "LIZ INVEST (la société) garantit les caméras de sécurité DAEWOO contre les défauts du matériel ou de fabrication, dans le cadre d'une utilisation normale, pendant une période de deux ans à compter de la date d'achat par l'acheteur d'origine."
+    },
+    {
+     "t": "puces",
+     "items": [
+      "Lorsqu'un produit est échangé, le produit qui vous est retourné devient votre propriété et le produit défectueux devient la propriété de la société.",
+      "Lorsque le produit est échangé, la durée de garantie n'est pas prolongée. Celle-ci dure deux ans à compter de la date d'achat du produit d'origine.",
+      "Tous les produits achetés auprès de distributeurs, de magasins de détail ou de boutiques en ligne doivent être retournés au magasin d'origine pendant la période de garantie. Veuillez contacter votre revendeur.",
+      "Il est de votre responsabilité de contacter le revendeur lorsqu'une panne est constatée. LIZ INVEST ne sera pas responsable en cas de dommages ou de pertes.",
+      "Pour toute question technique, rendez-vous sur www.daewoo-security.fr : vous pourrez y télécharger le manuel d'installation complet, visionner nos vidéos ou consulter notre FAQ.",
+      "Vous pouvez nous contacter par e-mail à contact@daewoo-security.fr"
+     ]
+    },
+    {
+     "t": "garantie",
+     "texte": "2 ANS*",
+     "note": "*à compter de la date d'achat par l'acheteur d'origine."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Précautions d'utilisation"
+    },
+    {
+     "t": "p",
+     "texte": "La caméra doit être installée dans un lieu sécurisé, limitant l'exposition de l'objectif à la saleté ou aux rayures."
+    },
+    {
+     "t": "puces",
+     "items": [
+      "Ne dirigez pas l'objectif vers le soleil ou vers une source de lumière intense.",
+      "Pour limiter les interférences, éloignez la caméra d'au moins 1 mètre des autres appareils sans fil.",
+      "Protégez les raccordements du câble (RJ45 et alimentation) de la pluie et de l'humidité, par exemple dans un boîtier de dérivation étanche.",
+      "Branchez l'adaptateur secteur sur une prise à l'abri de la pluie.",
+      "N'installez pas la caméra près de produits chimiques acides, d'ammoniac ou d'une source de gaz toxiques.",
+      "Température de fonctionnement : −10 °C à +55 °C.",
+      "Installez et utilisez la caméra dans le respect de la législation : ne filmez ni la voie publique ni la propriété de vos voisins."
+     ]
+    },
+    {
+     "t": "barre",
+     "texte": "Entretien"
+    },
+    {
+     "t": "p",
+     "texte": "Pour votre sécurité, débranchez toujours l'alimentation de la caméra (câble PoE ou adaptateur secteur) avant de la nettoyer."
+    },
+    {
+     "t": "puces",
+     "items": [
+      "N'utilisez pas de produits abrasifs ou corrosifs pour nettoyer l'appareil.",
+      "N'utilisez pas d'aérosol : il pourrait endommager l'appareil.",
+      "Utilisez un chiffon doux et légèrement humide."
+     ]
+    },
+    {
+     "t": "entretien"
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Recyclage"
+    },
+    {
+     "t": "deee",
+     "texte": "Ce logo indique que les produits qui ne sont plus utilisés ne doivent pas être jetés avec les déchets ménagers. Ils sont susceptibles de contenir des substances dangereuses pour la santé et pour l'environnement. Déposez-les dans un point de collecte adapté."
+    },
+    {
+     "t": "barre",
+     "texte": "Déclaration de conformité UE"
+    },
+    {
+     "t": "ce",
+     "texte": "LIZ INVEST SAS, Mérignac, France, déclare que la caméra DAEWOO EF503 portant le marquage CE est conforme aux directives européennes suivantes :",
+     "directives": [
+      [
+       "Équipements radioélectriques",
+       "2014/53/UE"
+      ],
+      [
+       "Compatibilité électromagnétique",
+       "2014/30/UE"
+      ],
+      [
+       "Basse tension",
+       "2014/35/UE"
+      ],
+      [
+       "RoHS",
+       "2011/65/UE · (UE) 2015/863"
+      ]
+     ],
+     "normes": "Normes appliquées : {{liste des normes du certificat CE de l'EF503}}",
+     "radio": "Bande de fréquences : 2 400 – 2 483,5 MHz (Wi-Fi 2,4 GHz). Puissance d'émission maximale : {{… dBm}}.",
+     "signataire": "Représentant autorisé : David Haddad, Président.",
+     "date": "Mérignac, le {{date de la déclaration}}"
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Dans l'emballage"
+    },
+    {
+     "t": "emballage",
+     "legende": "Caméra EF503",
+     "hauteur": 54,
+     "items": [
+      "Caméra extérieure EF503 ×1",
+      "Adaptateur secteur 12 V 1 A avec câble de 3 m ×1",
+      "Guide d'installation rapide ×1",
+      "{{Kit de fixation (vis et chevilles) ×1}}"
+     ]
+    },
+    {
+     "t": "barre",
+     "texte": "Caractéristiques"
+    },
+    {
+     "t": "puces",
+     "items": [
+      "Alimentation PoE (Power over Ethernet) ou adaptateur secteur 12 V 1 A fourni (câble de 3 m)",
+      "Connexion internet par câble réseau RJ45 ou en Wi-Fi 2,4 GHz",
+      "Full HD 1080p (1920 × 1080), objectif 4 mm F2.0, angle de vue de 82°",
+      "Vision nocturne infrarouge ou couleur",
+      "Détection humaine et notifications push",
+      "Audio bidirectionnel : micro et haut-parleur intégrés",
+      "Emplacement pour carte microSD jusqu'à 128 Go",
+      "Structure métallique",
+      "Visionnage à distance depuis l'application mobile gratuite DAEWOO HOME CONNECT"
+     ]
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Alimentation et raccordement"
+    },
+    {
+     "t": "p",
+     "texte": "L'EF503 s'alimente de deux façons. Choisissez celle qui convient à votre installation."
+    },
+    {
+     "t": "raccordement",
+     "options": [
+      {
+       "numero": "1",
+       "titre": "Par PoE (Power over Ethernet)",
+       "texte": "Un seul câble réseau RJ45 transporte l'électricité et la vidéo. Reliez la caméra à un switch ou à un injecteur PoE (non fourni), lui-même raccordé à votre box internet. Pas besoin de prise électrique près de la caméra.",
+       "schema": [
+        [
+         "noeud",
+         "router",
+         "Box internet"
+        ],
+        [
+         "lien",
+         "solid",
+         "Câble RJ45"
+        ],
+        [
+         "noeud",
+         "switch",
+         "Switch ou injecteur PoE"
+        ],
+        [
+         "lien",
+         "solid",
+         "Câble RJ45<br>énergie + vidéo"
+        ],
+        [
+         "noeud",
+         "cctv",
+         "Caméra EF503",
+         true
+        ]
+       ]
+      },
+      {
+       "numero": "2",
+       "titre": "Avec l'adaptateur secteur fourni",
+       "texte": "Branchez l'adaptateur 12 V 1 A (câble de 3 m) sur une prise à l'abri de la pluie. La caméra se connecte ensuite à votre box en Wi-Fi 2,4 GHz, ou par un câble RJ45.",
+       "schema": [
+        [
+         "noeud",
+         "plug",
+         "Prise secteur"
+        ],
+        [
+         "lien",
+         "solid",
+         "Adaptateur<br>12 V 1 A · 3 m"
+        ],
+        [
+         "noeud",
+         "cctv",
+         "Caméra EF503",
+         true
+        ],
+        [
+         "lien",
+         "wifi",
+         "Wi-Fi 2,4 GHz<br>ou câble RJ45"
+        ],
+        [
+         "noeud",
+         "router",
+         "Box internet"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "encadre",
+     "icone": "cloud-rain",
+     "titre": "Extérieur :",
+     "texte": "les connecteurs du câble de la caméra ne sont pas étanches. Protégez-les de la pluie, par exemple dans un boîtier de dérivation étanche."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Installation de la carte microSD"
+    },
+    {
+     "t": "photo_a_venir",
+     "src": "guide/images/carte_sd.jpg",
+     "hauteur": 72,
+     "legende": "Caméra EF503",
+     "texte": "{{Photo de l'emplacement de la carte microSD sur l'EF503 (à venir)}}"
+    },
+    {
+     "t": "p",
+     "texte": "L'emplacement de la carte microSD se trouve {{emplacement sur l'EF503}}."
+    },
+    {
+     "t": "puces",
+     "items": [
+      "Mettez la caméra hors tension avant d'insérer ou de retirer la carte.",
+      "Insérez la carte dans le bon sens, sans forcer, jusqu'au déclic.",
+      "Compatible avec une carte microSD de 128 Go maximum (non fournie).",
+      "Une fois la caméra ajoutée à l'application, formatez la carte depuis les paramètres de la caméra."
+     ]
+    },
+    {
+     "t": "encadre",
+     "icone": "power",
+     "titre": "Bouton reset :",
+     "texte": "{{emplacement du bouton reset sur l'EF503}}. Il sert à remettre la caméra en mode appairage (voir page suivante)."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Installation de l'application"
+    },
+    {
+     "t": "p",
+     "texte": "Avant de commencer, assurez-vous que votre téléphone est connecté à un réseau Wi-Fi 2,4 GHz, que votre mot de passe Wi-Fi ne dépasse pas 20 caractères et qu'il utilise au minimum une sécurité WPA/WPA2."
+    },
+    {
+     "t": "num",
+     "items": [
+      "Depuis votre téléphone, téléchargez gratuitement l'application DAEWOO HOME CONNECT sur l'App Store ou Google Play.",
+      "Ouvrez l'application.",
+      "Créez un compte."
+     ]
+    },
+    {
+     "t": "telephones",
+     "images": [
+      "connexion",
+      "accueil",
+      "menu_ajout"
+     ],
+     "largeur": 31,
+     "ecart": 6
+    },
+    {
+     "t": "barre",
+     "texte": "Connecter la caméra à l'application"
+    },
+    {
+     "t": "etape",
+     "titre": "Étape 1 - Mettre la caméra en mode appairage",
+     "puces": [
+      "Alimentez la caméra (PoE ou adaptateur secteur) et patientez une minute.",
+      "Si la caméra a déjà été configurée, appuyez sur le bouton reset pendant environ {{8}} secondes, puis patientez une minute."
+     ]
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "etape",
+     "titre": "Étape 2 - Ajouter la caméra",
+     "puces": [
+      "Appuyez sur « + » puis sur « Ajouter un appareil ». Vous êtes normalement déjà dans l'onglet Sécurité.",
+      "Sélectionnez votre caméra dans la liste.",
+      "Cochez « Étape suivante », puis appuyez sur « Suivant » lorsque vous entendez les bips réguliers (attention, ces bips ne sont pas systématiques).",
+      "Choisissez votre réseau Wi-Fi 2,4 GHz, entrez son mot de passe, puis appuyez sur « Suivant ».",
+      "Présentez le QR code affiché sur votre téléphone devant l'objectif de la caméra, à 15 – 20 cm, jusqu'au bip de confirmation. La connexion peut prendre quelques minutes."
+     ]
+    },
+    {
+     "t": "etape",
+     "titre": "Étape 3 - Nommer votre caméra",
+     "texte": "Nous vous conseillons de choisir un nom facilement reconnaissable, par exemple la zone qu'elle surveille."
+    },
+    {
+     "t": "encadre",
+     "icone": "ethernet-port",
+     "titre": "Caméra raccordée par câble ?",
+     "texte": "Si la caméra est reliée par câble RJ45 à votre box (directement ou via un switch PoE), l'application peut l'ajouter sans passer par le Wi-Fi : à l'étape 2, choisissez {{« Recherche automatique »}}."
+    },
+    {
+     "t": "telephones",
+     "images": [
+      "liste",
+      "installation",
+      "wifi",
+      "qr",
+      "recherche",
+      "termine"
+     ],
+     "largeur": 18.5,
+     "ecart": 2.6,
+     "marge": "3mm 0 0"
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Interface de l'application"
+    },
+    {
+     "t": "telephones",
+     "images": [
+      "page_principale",
+      "direct"
+     ],
+     "legendes": [
+      "Page principale",
+      "Visionnage en direct"
+     ],
+     "largeur": 28,
+     "ecart": 12,
+     "marge": "0 0 1mm"
+    },
+    {
+     "t": "barre",
+     "texte": "Paramètres"
+    },
+    {
+     "t": "telephones",
+     "images": [
+      "parametres",
+      "detection"
+     ],
+     "legendes": [
+      "Paramètres",
+      "Alertes de détection"
+     ],
+     "largeur": 28,
+     "ecart": 12,
+     "marge": "0 0 1mm"
+    },
+    {
+     "t": "legende",
+     "texte": "Les informations indiquées peuvent varier suivant les modèles de caméras.",
+     "style": "margin-top:auto"
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Instructions de montage - Caméra"
+    },
+    {
+     "t": "p",
+     "texte": "Installez la caméra à 2 à 3 mètres au-dessus du sol. Cette hauteur maximise la zone de détection et met la caméra hors de portée."
+    },
+    {
+     "t": "encadre",
+     "icone": "smartphone",
+     "titre": "Avant de percer :",
+     "texte": "vérifiez dans l'application que l'image et la connexion sont bonnes à l'emplacement choisi."
+    },
+    {
+     "t": "p",
+     "texte": "Pour fixer la caméra, vous aurez besoin :",
+     "style": "margin-bottom:1mm"
+    },
+    {
+     "t": "puces",
+     "items": [
+      "d'une perceuse et d'un foret de 6 mm ;",
+      "d'un tournevis."
+     ]
+    },
+    {
+     "t": "percage",
+     "labels": [
+      "Chevilles",
+      "Support",
+      "Vis",
+      "Mur"
+     ]
+    },
+    {
+     "t": "etape",
+     "titre": "Étape 1 :",
+     "texte": "présentez le support de la caméra à l'emplacement choisi et marquez l'emplacement des trous. Percez avec un foret de 6 mm, puis insérez les chevilles."
+    },
+    {
+     "t": "etape",
+     "titre": "Étape 2 :",
+     "texte": "fixez le support de la caméra au mur avec les vis."
+    },
+    {
+     "t": "etape",
+     "titre": "Étape 3 :",
+     "texte": "raccordez le câble (PoE ou adaptateur secteur) et protégez les connexions de la pluie."
+    },
+    {
+     "t": "etape",
+     "titre": "Étape 4 :",
+     "texte": "orientez la caméra vers la zone à surveiller, puis resserrez le support pour la bloquer."
+    }
+   ]
+  },
+  {
+   "type": "dos",
+   "chevrons": true
+  }
+ ],
+ "en": [
+  {
+   "type": "couverture",
+   "titre": "QUICK<br>INSTALLATION<br>GUIDE",
+   "sous_titre": "OUTDOOR PoE CAMERA · EF503"
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Two-year limited warranty"
+    },
+    {
+     "t": "p",
+     "texte": "LIZ INVEST (the company) warrants DAEWOO security cameras against defects in material or workmanship, under normal use, for a period of two years from the date of purchase by the original purchaser."
+    },
+    {
+     "t": "puces",
+     "items": [
+      "When a product is exchanged, the product returned to you becomes your property and the defective product becomes the property of the company.",
+      "When the product is exchanged, the warranty period is not extended. It lasts two years from the date of purchase of the original product.",
+      "All products purchased from distributors, retail stores or online stores must be returned to the original store within the warranty period. Please contact your dealer.",
+      "It is your responsibility to contact the retailer when a fault is observed. LIZ INVEST will not be responsible for any damage or loss.",
+      "For any technical question, visit www.daewoo-security.fr: you can download the complete installation manual, watch our videos or read our FAQ.",
+      "You can contact us by e-mail at contact@daewoo-security.fr"
+     ]
+    },
+    {
+     "t": "garantie",
+     "texte": "2 YEARS*",
+     "note": "*from the date of purchase by the original purchaser."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Precautions for use"
+    },
+    {
+     "t": "p",
+     "texte": "The camera should be installed in a secure location that limits exposure of the lens to dirt or scratches."
+    },
+    {
+     "t": "puces",
+     "items": [
+      "Do not point the lens at the sun or at any other strong light source.",
+      "To limit interference, keep the camera at least 1 metre away from other wireless devices.",
+      "Protect the cable connections (RJ45 and power) from rain and moisture, for example in a waterproof junction box.",
+      "Plug the power adapter into a socket sheltered from the rain.",
+      "Do not install the camera near acidic chemicals, ammonia or a source of toxic gas emissions.",
+      "Operating temperature: −10 °C to +55 °C.",
+      "Install and use the camera in full compliance with local legislation: do not film public roads or your neighbours' property."
+     ]
+    },
+    {
+     "t": "barre",
+     "texte": "Maintenance"
+    },
+    {
+     "t": "p",
+     "texte": "For your safety, always disconnect the camera's power (PoE cable or power adapter) before cleaning it."
+    },
+    {
+     "t": "puces",
+     "items": [
+      "Do not use abrasive or corrosive products to clean the device.",
+      "Do not use aerosols: they could damage the device.",
+      "Use a soft, slightly damp cloth."
+     ]
+    },
+    {
+     "t": "entretien"
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Recycling"
+    },
+    {
+     "t": "deee",
+     "texte": "This symbol indicates that products that are no longer used must not be disposed of with household waste. They may contain substances that are hazardous to health and the environment. Take them to a suitable collection point."
+    },
+    {
+     "t": "barre",
+     "texte": "EU declaration of conformity"
+    },
+    {
+     "t": "ce",
+     "texte": "LIZ INVEST SAS, Mérignac, France, declares that the DAEWOO EF503 camera bearing the CE marking complies with the following European directives:",
+     "directives": [
+      [
+       "Radio equipment",
+       "2014/53/EU"
+      ],
+      [
+       "Electromagnetic compatibility",
+       "2014/30/EU"
+      ],
+      [
+       "Low voltage",
+       "2014/35/EU"
+      ],
+      [
+       "RoHS",
+       "2011/65/EU · (EU) 2015/863"
+      ]
+     ],
+     "normes": "Applied standards: {{list of standards from the EF503 CE certificate}}",
+     "radio": "Frequency band: 2400 – 2483.5 MHz (2.4 GHz Wi-Fi). Maximum transmit power: {{… dBm}}.",
+     "signataire": "Authorised representative: David Haddad, President.",
+     "date": "Mérignac, {{date of the declaration}}"
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "In the packaging"
+    },
+    {
+     "t": "emballage",
+     "legende": "EF503 camera",
+     "hauteur": 54,
+     "items": [
+      "EF503 outdoor camera ×1",
+      "12 V 1 A power adapter with 3 m cable ×1",
+      "Quick installation guide ×1",
+      "{{Fixing kit (screws and wall anchors) ×1}}"
+     ]
+    },
+    {
+     "t": "barre",
+     "texte": "Features"
+    },
+    {
+     "t": "puces",
+     "items": [
+      "PoE power (Power over Ethernet) or supplied 12 V 1 A power adapter (3 m cable)",
+      "Internet connection via RJ45 network cable or 2.4 GHz Wi-Fi",
+      "Full HD 1080p (1920 × 1080), 4 mm F2.0 lens, 82° field of view",
+      "Infrared or colour night vision",
+      "Human detection and push notifications",
+      "Two-way audio: built-in microphone and speaker",
+      "microSD card slot, up to 128 GB",
+      "Metal housing",
+      "Remote viewing from the free DAEWOO HOME CONNECT mobile app"
+     ]
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Power and connection"
+    },
+    {
+     "t": "p",
+     "texte": "The EF503 can be powered in two ways. Choose the one that suits your installation."
+    },
+    {
+     "t": "raccordement",
+     "options": [
+      {
+       "numero": "1",
+       "titre": "With PoE (Power over Ethernet)",
+       "texte": "A single RJ45 network cable carries both power and video. Connect the camera to a PoE switch or injector (not supplied), itself connected to your internet router. No power socket is needed near the camera.",
+       "schema": [
+        [
+         "noeud",
+         "router",
+         "Internet router"
+        ],
+        [
+         "lien",
+         "solid",
+         "RJ45 cable"
+        ],
+        [
+         "noeud",
+         "switch",
+         "PoE switch or injector"
+        ],
+        [
+         "lien",
+         "solid",
+         "RJ45 cable<br>power + video"
+        ],
+        [
+         "noeud",
+         "cctv",
+         "EF503 camera",
+         true
+        ]
+       ]
+      },
+      {
+       "numero": "2",
+       "titre": "With the supplied power adapter",
+       "texte": "Plug the 12 V 1 A adapter (3 m cable) into a socket sheltered from the rain. The camera then connects to your router over 2.4 GHz Wi-Fi, or with an RJ45 cable.",
+       "schema": [
+        [
+         "noeud",
+         "plug",
+         "Power socket"
+        ],
+        [
+         "lien",
+         "solid",
+         "Adapter<br>12 V 1 A · 3 m"
+        ],
+        [
+         "noeud",
+         "cctv",
+         "EF503 camera",
+         true
+        ],
+        [
+         "lien",
+         "wifi",
+         "2.4 GHz Wi-Fi<br>or RJ45 cable"
+        ],
+        [
+         "noeud",
+         "router",
+         "Internet router"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "encadre",
+     "icone": "cloud-rain",
+     "titre": "Outdoors:",
+     "texte": "the connectors on the camera cable are not waterproof. Protect them from the rain, for example in a waterproof junction box."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Installing the microSD card"
+    },
+    {
+     "t": "photo_a_venir",
+     "src": "guide/images/carte_sd.jpg",
+     "hauteur": 72,
+     "legende": "EF503 camera",
+     "texte": "{{Photo of the microSD card slot on the EF503 (coming soon)}}"
+    },
+    {
+     "t": "p",
+     "texte": "The microSD card slot is located {{location on the EF503}}."
+    },
+    {
+     "t": "puces",
+     "items": [
+      "Switch off the camera before inserting or removing the card.",
+      "Insert the card the right way round, without forcing, until it clicks.",
+      "Compatible with microSD cards up to 128 GB (not supplied).",
+      "Once the camera has been added to the app, format the card from the camera settings."
+     ]
+    },
+    {
+     "t": "encadre",
+     "icone": "power",
+     "titre": "Reset button:",
+     "texte": "{{location of the reset button on the EF503}}. It puts the camera back into pairing mode (see next page)."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Installing the app"
+    },
+    {
+     "t": "p",
+     "texte": "Before you start, make sure your phone is connected to a 2.4 GHz Wi-Fi network, that your Wi-Fi password does not exceed 20 characters and that it uses at least WPA/WPA2 security."
+    },
+    {
+     "t": "num",
+     "items": [
+      "From your phone, download the free DAEWOO HOME CONNECT app from the App Store or Google Play.",
+      "Open the app.",
+      "Create an account."
+     ]
+    },
+    {
+     "t": "telephones",
+     "images": [
+      "connexion",
+      "accueil",
+      "menu_ajout"
+     ],
+     "largeur": 31,
+     "ecart": 6
+    },
+    {
+     "t": "barre",
+     "texte": "Connect the camera to the app"
+    },
+    {
+     "t": "etape",
+     "titre": "Step 1 - Put the camera in pairing mode",
+     "puces": [
+      "Power the camera (PoE or power adapter) and wait one minute.",
+      "If the camera has already been set up, press the reset button for about {{8}} seconds, then wait one minute."
+     ]
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "etape",
+     "titre": "Step 2 - Add the camera",
+     "puces": [
+      "Tap \"+\" then \"Add Device\". You are normally already in the Security tab.",
+      "Select your camera from the list.",
+      "Tick \"Next step\", then tap \"Next\" when you hear regular beeps (note: these beeps are not systematic).",
+      "Choose your 2.4 GHz Wi-Fi network, enter its password, then tap \"Next\".",
+      "Hold the QR code shown on your phone in front of the camera lens, 15 – 20 cm away, until you hear the confirmation beep. The connection may take a few minutes."
+     ]
+    },
+    {
+     "t": "etape",
+     "titre": "Step 3 - Name your camera",
+     "texte": "We advise you to choose an easily recognisable name, for example the area it monitors."
+    },
+    {
+     "t": "encadre",
+     "icone": "ethernet-port",
+     "titre": "Camera connected by cable?",
+     "texte": "If the camera is connected to your router with an RJ45 cable (directly or through a PoE switch), the app can add it without Wi-Fi: at step 2, choose {{\"Auto Scan\"}}."
+    },
+    {
+     "t": "telephones",
+     "images": [
+      "liste",
+      "installation",
+      "wifi",
+      "qr",
+      "recherche",
+      "termine"
+     ],
+     "largeur": 18.5,
+     "ecart": 2.6,
+     "marge": "3mm 0 0"
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "App interface"
+    },
+    {
+     "t": "telephones",
+     "images": [
+      "page_principale",
+      "direct"
+     ],
+     "legendes": [
+      "Home page",
+      "Live view"
+     ],
+     "largeur": 28,
+     "ecart": 12,
+     "marge": "0 0 1mm"
+    },
+    {
+     "t": "barre",
+     "texte": "Settings"
+    },
+    {
+     "t": "telephones",
+     "images": [
+      "parametres",
+      "detection"
+     ],
+     "legendes": [
+      "Settings",
+      "Detection alarm settings"
+     ],
+     "largeur": 28,
+     "ecart": 12,
+     "marge": "0 0 1mm"
+    },
+    {
+     "t": "legende",
+     "texte": "The information shown may vary depending on the camera model.",
+     "style": "margin-top:auto"
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Mounting instructions - Camera"
+    },
+    {
+     "t": "p",
+     "texte": "Install the camera 2 to 3 metres above the ground. This height maximises the detection area and keeps the camera out of reach."
+    },
+    {
+     "t": "encadre",
+     "icone": "smartphone",
+     "titre": "Before drilling:",
+     "texte": "check in the app that the image and the connection are good at the chosen location."
+    },
+    {
+     "t": "p",
+     "texte": "To mount the camera you will need:",
+     "style": "margin-bottom:1mm"
+    },
+    {
+     "t": "puces",
+     "items": [
+      "a drill and a 6 mm drill bit;",
+      "a screwdriver."
+     ]
+    },
+    {
+     "t": "percage",
+     "labels": [
+      "Wall anchors",
+      "Base",
+      "Screws",
+      "Wall"
+     ]
+    },
+    {
+     "t": "etape",
+     "titre": "Step 1:",
+     "texte": "hold the camera base at the chosen location and mark the holes. Drill with a 6 mm bit, then insert the wall anchors."
+    },
+    {
+     "t": "etape",
+     "titre": "Step 2:",
+     "texte": "fix the camera base to the wall with the screws."
+    },
+    {
+     "t": "etape",
+     "titre": "Step 3:",
+     "texte": "connect the cable (PoE or power adapter) and protect the connections from the rain."
+    },
+    {
+     "t": "etape",
+     "titre": "Step 4:",
+     "texte": "point the camera at the area to monitor, then tighten the bracket to lock it."
+    }
+   ]
+  },
+  {
+   "type": "dos",
+   "texte": "WWW.DAEWOO-SECURITY.FR"
+  }
+ ]
+}
