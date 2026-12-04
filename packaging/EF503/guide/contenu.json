@@ -97,29 +97,26 @@
     },
     {
      "t": "ce",
-     "texte": "LIZ INVEST SAS, Mérignac, France, déclare que la caméra DAEWOO EF503 portant le marquage CE est conforme aux directives européennes suivantes :",
+     "texte": "LIZ INVEST SAS, Mérignac, France, déclare sous sa seule responsabilité que la caméra DAEWOO EF503 portant le marquage CE est conforme aux directives européennes suivantes :",
      "directives": [
       [
-       "Équipements radioélectriques",
+       "Équipements radioélectriques (RED)",
        "2014/53/UE"
-      ],
-      [
-       "Compatibilité électromagnétique",
-       "2014/30/UE"
-      ],
-      [
-       "Basse tension",
-       "2014/35/UE"
       ],
       [
        "RoHS",
        "2011/65/UE · (UE) 2015/863"
       ]
      ],
-     "normes": "Normes appliquées : {{liste des normes du certificat CE de l'EF503}}",
-     "radio": "Bande de fréquences : 2 400 – 2 483,5 MHz (Wi-Fi 2,4 GHz). Puissance d'émission maximale : {{… dBm}}.",
-     "signataire": "Représentant autorisé : David Haddad, Président.",
-     "date": "Mérignac, le {{date de la déclaration}}"
+     "normes": [
+      "Normes harmonisées appliquées :",
+      "Sécurité et santé (art. 3.1 a) : EN 62368-1:2014+A11:2017 ; EN IEC 62311:2020",
+      "Compatibilité électromagnétique (art. 3.1 b) : ETSI EN 301 489-1 V2.2.3 ; ETSI EN 301 489-3 V2.1.1 ; ETSI EN 301 489-17 V3.2.4 ; EN 55032:2015+A11:2020 ; EN 55035:2017+A11:2020 ; EN IEC 55015:2019+A11:2020 ; EN 61547:2009 ; EN IEC 61000-3-2:2019+A1:2021 ; EN 61000-3-3:2013+A1:2019+A2:2021",
+      "Spectre radioélectrique (art. 3.2) : ETSI EN 300 328 V2.2.2"
+     ],
+     "radio": "Bande de fréquences : 2 400 – 2 483,5 MHz (Wi-Fi 2,4 GHz). Puissance d'émission maximale : 18,53 dBm (PIRE).",
+     "signataire": "Signé pour et au nom de LIZ INVEST SAS : David Haddad, Président.",
+     "date": "Mérignac, le 4 décembre 2026"
     }
    ]
   },
@@ -253,24 +250,145 @@
    "blocs": [
     {
      "t": "barre",
-     "texte": "Installation de la carte microSD"
+     "texte": "Présentation de la caméra"
     },
     {
-     "t": "photo_a_venir",
-     "src": "guide/images/carte_sd.jpg",
-     "hauteur": 72,
-     "legende": "Caméra EF503",
-     "texte": "{{Photo de l'emplacement de la carte microSD sur l'EF503 (à venir)}}"
+     "t": "figure",
+     "src": "guide/images/EF503_presentation.jpg",
+     "cadre": [
+      185,
+      325,
+      1595,
+      815
+     ],
+     "masques": [
+      [
+       100,
+       320,
+       770,
+       130
+      ],
+      [
+       905,
+       320,
+       870,
+       130
+      ],
+      [
+       555,
+       522,
+       130,
+       48
+      ],
+      [
+       415,
+       817,
+       70,
+       38
+      ],
+      [
+       362,
+       855,
+       124,
+       38
+      ],
+      [
+       292,
+       899,
+       194,
+       40
+      ],
+      [
+       100,
+       1008,
+       545,
+       46
+      ],
+      [
+       869,
+       957,
+       272,
+       46
+      ],
+      [
+       1473,
+       907,
+       203,
+       46
+      ],
+      [
+       1565,
+       957,
+       92,
+       44
+      ]
+     ],
+     "labels": [
+      [
+       680,
+       556,
+       "Antenne Wi-Fi",
+       "end"
+      ],
+      [
+       480,
+       847,
+       "Micro",
+       "end"
+      ],
+      [
+       481,
+       882,
+       "Objectif HD",
+       "end"
+      ],
+      [
+       481,
+       928,
+       "LED infrarouges",
+       "end"
+      ],
+      [
+       636,
+       1042,
+       "Lecteur microSD intégré",
+       "end"
+      ],
+      [
+       1132,
+       990,
+       "Bouton reset",
+       "end"
+      ],
+      [
+       1478,
+       940,
+       "Alimentation",
+       "start"
+      ],
+      [
+       1572,
+       990,
+       "RJ45 (PoE)",
+       "start"
+      ]
+     ],
+     "taille": 34,
+     "marge": "0 0 1mm"
+    },
+    {
+     "t": "barre",
+     "texte": "Carte microSD et bouton reset"
     },
     {
      "t": "p",
-     "texte": "L'emplacement de la carte microSD se trouve {{emplacement sur l'EF503}}."
+     "texte": "Le lecteur de carte microSD est intégré à l'intérieur de la caméra, derrière une trappe vissée (voir la photo ci-dessus)."
     },
     {
      "t": "puces",
      "items": [
       "Mettez la caméra hors tension avant d'insérer ou de retirer la carte.",
-      "Insérez la carte dans le bon sens, sans forcer, jusqu'au déclic.",
+      "Dévissez la trappe, insérez la carte dans le bon sens, sans forcer, jusqu'au déclic, puis revissez soigneusement la trappe pour préserver l'étanchéité.",
       "Compatible avec une carte microSD de 128 Go maximum (non fournie).",
       "Une fois la caméra ajoutée à l'application, formatez la carte depuis les paramètres de la caméra."
      ]
@@ -279,7 +397,7 @@
      "t": "encadre",
      "icone": "power",
      "titre": "Bouton reset :",
-     "texte": "{{emplacement du bouton reset sur l'EF503}}. Il sert à remettre la caméra en mode appairage (voir page suivante)."
+     "texte": "il se trouve sur le câble de la caméra, à côté des connecteurs RJ45 et d'alimentation. Il sert à remettre la caméra en mode appairage (voir page suivante)."
     }
    ]
   },
@@ -320,7 +438,7 @@
      "titre": "Étape 1 - Mettre la caméra en mode appairage",
      "puces": [
       "Alimentez la caméra (PoE ou adaptateur secteur) et patientez une minute.",
-      "Si la caméra a déjà été configurée, appuyez sur le bouton reset pendant environ {{8}} secondes, puis patientez une minute."
+      "Si la caméra a déjà été configurée, appuyez sur le bouton reset (sur le câble) pendant environ {{8}} secondes, puis patientez une minute."
      ]
     }
    ]
@@ -567,29 +685,26 @@
     },
     {
      "t": "ce",
-     "texte": "LIZ INVEST SAS, Mérignac, France, declares that the DAEWOO EF503 camera bearing the CE marking complies with the following European directives:",
+     "texte": "LIZ INVEST SAS, Mérignac, France, declares under its sole responsibility that the DAEWOO EF503 camera bearing the CE marking complies with the following European directives:",
      "directives": [
       [
-       "Radio equipment",
+       "Radio equipment (RED)",
        "2014/53/EU"
-      ],
-      [
-       "Electromagnetic compatibility",
-       "2014/30/EU"
-      ],
-      [
-       "Low voltage",
-       "2014/35/EU"
       ],
       [
        "RoHS",
        "2011/65/EU · (EU) 2015/863"
       ]
      ],
-     "normes": "Applied standards: {{list of standards from the EF503 CE certificate}}",
-     "radio": "Frequency band: 2400 – 2483.5 MHz (2.4 GHz Wi-Fi). Maximum transmit power: {{… dBm}}.",
-     "signataire": "Authorised representative: David Haddad, President.",
-     "date": "Mérignac, {{date of the declaration}}"
+     "normes": [
+      "Harmonised standards applied:",
+      "Safety and health (art. 3.1 a): EN 62368-1:2014+A11:2017; EN IEC 62311:2020",
+      "Electromagnetic compatibility (art. 3.1 b): ETSI EN 301 489-1 V2.2.3; ETSI EN 301 489-3 V2.1.1; ETSI EN 301 489-17 V3.2.4; EN 55032:2015+A11:2020; EN 55035:2017+A11:2020; EN IEC 55015:2019+A11:2020; EN 61547:2009; EN IEC 61000-3-2:2019+A1:2021; EN 61000-3-3:2013+A1:2019+A2:2021",
+      "Radio spectrum (art. 3.2): ETSI EN 300 328 V2.2.2"
+     ],
+     "radio": "Frequency band: 2400 – 2483.5 MHz (2.4 GHz Wi-Fi). Maximum transmit power: 18.53 dBm (EIRP).",
+     "signataire": "Signed for and on behalf of LIZ INVEST SAS: David Haddad, President.",
+     "date": "Mérignac, 4 December 2026"
     }
    ]
   },
@@ -723,24 +838,145 @@
    "blocs": [
     {
      "t": "barre",
-     "texte": "Installing the microSD card"
+     "texte": "Camera overview"
     },
     {
-     "t": "photo_a_venir",
-     "src": "guide/images/carte_sd.jpg",
-     "hauteur": 72,
-     "legende": "EF503 camera",
-     "texte": "{{Photo of the microSD card slot on the EF503 (coming soon)}}"
+     "t": "figure",
+     "src": "guide/images/EF503_presentation.jpg",
+     "cadre": [
+      185,
+      325,
+      1595,
+      815
+     ],
+     "masques": [
+      [
+       100,
+       320,
+       770,
+       130
+      ],
+      [
+       905,
+       320,
+       870,
+       130
+      ],
+      [
+       555,
+       522,
+       130,
+       48
+      ],
+      [
+       415,
+       817,
+       70,
+       38
+      ],
+      [
+       362,
+       855,
+       124,
+       38
+      ],
+      [
+       292,
+       899,
+       194,
+       40
+      ],
+      [
+       100,
+       1008,
+       545,
+       46
+      ],
+      [
+       869,
+       957,
+       272,
+       46
+      ],
+      [
+       1473,
+       907,
+       203,
+       46
+      ],
+      [
+       1565,
+       957,
+       92,
+       44
+      ]
+     ],
+     "labels": [
+      [
+       680,
+       556,
+       "Wi-Fi antenna",
+       "end"
+      ],
+      [
+       480,
+       847,
+       "Microphone",
+       "end"
+      ],
+      [
+       481,
+       882,
+       "HD lens",
+       "end"
+      ],
+      [
+       481,
+       928,
+       "Infrared LEDs",
+       "end"
+      ],
+      [
+       636,
+       1042,
+       "Built-in microSD slot",
+       "end"
+      ],
+      [
+       1132,
+       990,
+       "Reset button",
+       "end"
+      ],
+      [
+       1478,
+       940,
+       "Power supply",
+       "start"
+      ],
+      [
+       1572,
+       990,
+       "RJ45 (PoE)",
+       "start"
+      ]
+     ],
+     "taille": 34,
+     "marge": "0 0 1mm"
+    },
+    {
+     "t": "barre",
+     "texte": "microSD card and reset button"
     },
     {
      "t": "p",
-     "texte": "The microSD card slot is located {{location on the EF503}}."
+     "texte": "The microSD card slot is built into the camera, behind a screwed cover (see the photo above)."
     },
     {
      "t": "puces",
      "items": [
       "Switch off the camera before inserting or removing the card.",
-      "Insert the card the right way round, without forcing, until it clicks.",
+      "Unscrew the cover, insert the card the right way round, without forcing, until it clicks, then screw the cover back on carefully to keep the camera watertight.",
       "Compatible with microSD cards up to 128 GB (not supplied).",
       "Once the camera has been added to the app, format the card from the camera settings."
      ]
@@ -749,7 +985,7 @@
      "t": "encadre",
      "icone": "power",
      "titre": "Reset button:",
-     "texte": "{{location of the reset button on the EF503}}. It puts the camera back into pairing mode (see next page)."
+     "texte": "it is located on the camera cable, next to the RJ45 and power connectors. It puts the camera back into pairing mode (see next page)."
     }
    ]
   },
@@ -790,7 +1026,7 @@
      "titre": "Step 1 - Put the camera in pairing mode",
      "puces": [
       "Power the camera (PoE or power adapter) and wait one minute.",
-      "If the camera has already been set up, press the reset button for about {{8}} seconds, then wait one minute."
+      "If the camera has already been set up, press the reset button (on the cable) for about {{8}} seconds, then wait one minute."
      ]
     }
    ]

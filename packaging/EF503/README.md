@@ -78,7 +78,7 @@ Historique de l'étiquette :
 
 ## Guide d'installation rapide
 
-Dossier `guide/`, version 1 du 04/12/2026 (brouillon à valider). Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais. La structure et le style (bleu marine) reprennent le guide de la W512MW.
+Dossier `guide/`, version 2 du 04/12/2026. Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais. La structure et le style (bleu marine) reprennent le guide de la W512MW.
 
 Pages :
 1. couverture ;
@@ -87,17 +87,27 @@ Pages :
 4. recyclage et déclaration de conformité UE ;
 5. contenu de l'emballage et caractéristiques ;
 6. alimentation et raccordement : PoE ou adaptateur secteur, avec un schéma pour chaque cas ;
-7. carte microSD et bouton reset ;
+7. présentation de la caméra (photo du fournisseur, légendes traduites), carte microSD et bouton reset ;
 8. installation de l'application, puis étape 1 de la connexion (mode appairage) ;
 9. étapes 2 et 3 (ajout par QR code, nom de la caméra), avec la variante par câble RJ45 ;
 10. interface de l'application et paramètres ;
 11. montage (2 à 3 m de hauteur, perçage, 4 étapes) ;
 12. dos de couverture.
 
-Corrections par rapport au guide de la W512MW :
-- numéros des directives : 2014/53/UE (équipements radioélectriques), 2014/30/UE (compatibilité électromagnétique), 2014/35/UE (basse tension), 2011/65/UE et (UE) 2015/863 (RoHS). Le guide W512MW indiquait 2012/30/EU et 2015/65/EU, et citait les produits IP501 et EP501 ;
-- bande de fréquences et puissance d'émission maximale ajoutées, comme l'exige la directive 2014/53/UE ;
-- Wi-Fi 2,4 GHz seulement.
+Déclaration de conformité UE (page 4) :
+- **Source** : certificat CE-RED n° AT18220WC300101 du laboratoire Anbotek (07/04/2023), copié dans `conformite/`. Il couvre la famille Vstarcam CS58Q, dont le modèle **CS58Q-POE**, qui est la base de l'EF503. Les rapports de test complets (archive de 58 Mo envoyée le 04/12/2026) ne sont pas versionnés.
+- **Directives** : 2014/53/UE (RED) et RoHS 2011/65/UE modifiée par (UE) 2015/863. La sécurité et la compatibilité électromagnétique d'un équipement radio relèvent des articles 3.1 a et 3.1 b de la RED : les directives 2014/35/UE et 2014/30/UE ne sont donc plus citées à part.
+- **Normes** : celles du certificat, classées par article. Les normes Wi-Fi 5 GHz (EN 301 893, EN 300 440) ne sont pas citées, car l'EF503 est vendue en Wi-Fi 2,4 GHz seulement.
+- **Radio** : 2 400 – 2 483,5 MHz, 18,53 dBm PIRE au maximum (annexe du certificat).
+- **Signature** : David Haddad, pour LIZ INVEST SAS, datée du 4 décembre 2026.
+
+Points à faire valider par le fournisseur :
+- le nom EF503 ne figure pas sur le certificat. Demander l'ajout d'EF503 à la liste des modèles, ou une attestation d'équivalence EF503 = CS58Q-POE, à garder dans le dossier technique ;
+- le certificat couvre aussi le Wi-Fi 5 GHz. Si l'EF503 peut s'en servir, il faut ajouter ses bandes et ses puissances au guide ;
+- l'archive ne contient pas de rapport RoHS : le demander ;
+- emplacement du lecteur microSD : le guide parle d'une trappe vissée, d'après la photo. À vérifier sur un échantillon.
+
+Corrections par rapport au guide de la W512MW : numéros de directives (2012/30/EU et 2015/65/EU dans la W512MW), produits cités (IP501 et EP501), bande et puissance d'émission ajoutées.
 
 | Fichier | Contenu |
 |---|---|
@@ -105,14 +115,11 @@ Corrections par rapport au guide de la W512MW :
 | `guide/EF503_guide_impression_CMJN.pdf` | PDF d'impression : CMJN, textes vectorisés, fond perdu de 3 mm (154 × 216 mm). Il n'est généré que lorsque toutes les informations à confirmer sont renseignées |
 | `guide/EF503_guide_apercu.png` | Planche de toutes les pages |
 | `guide/contenu.json` | Texte de toutes les pages |
+| `guide/images/EF503_presentation.jpg` | Photo du fournisseur utilisée en page 7 (légendes anglaises masquées et remplacées) |
 
-Informations à confirmer (en orange dans le PDF, à remplacer dans `contenu.json`) :
-- normes appliquées, d'après le certificat CE de l'EF503 ;
-- puissance d'émission maximale en dBm (rapport de test radio) ;
-- date de la déclaration de conformité ;
+Informations encore à confirmer (en orange dans le PDF, à remplacer dans `contenu.json`) :
 - kit de fixation fourni (vis et chevilles) ;
-- photo et emplacement de la carte microSD (photo à enregistrer dans `guide/images/carte_sd.jpg`) ;
-- emplacement du bouton reset et durée d'appui (8 s par défaut) ;
+- durée d'appui sur le bouton reset (8 s par défaut) ;
 - nom exact de l'option d'ajout par câble dans l'application (« Recherche automatique » / « Auto Scan »).
 
 Pour régénérer le guide :
@@ -121,6 +128,10 @@ Pour régénérer le guide :
 python3 packaging/_moteur/guide.py packaging/EF503 --brouillon   # PDF numérique et aperçu
 python3 packaging/_moteur/guide.py packaging/EF503               # + PDF d'impression si tout est confirmé
 ```
+
+Historique du guide :
+- **v2 (04/12/2026)** : déclaration UE complétée d'après le certificat CE (normes, puissance, date), page 7 refaite avec la photo du fournisseur (lecteur microSD intégré, bouton reset sur le câble).
+- **v1 (04/12/2026)** : première version.
 
 ## Régénérer les fichiers
 

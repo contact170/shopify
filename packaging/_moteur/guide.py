@@ -7,7 +7,7 @@ Usage :
 
 Le contenu est dans <dossier_produit>/guide/contenu.json : une liste de pages par langue, chaque page étant
 « couverture », « dos » ou une suite de blocs (barre, p, puces, num, etape, telephones, image, encadre,
-emballage, entretien, garantie, deee, ce, raccordement, perçage, photo_a_venir, legende, espace).
+emballage, entretien, garantie, deee, ce, raccordement, perçage, figure (photo annotée), photo_a_venir, legende, espace).
 Les informations à confirmer s'écrivent entre {{…}} : elles s'affichent en orange et bloquent le PDF d'impression.
 Livrables écrits dans <dossier_produit>/guide/.
 """
@@ -82,6 +82,21 @@ def image(b, ctx):
             f'<img src="{u(src)}" style="height:{b.get("hauteur", 40)}mm;max-width:100%;object-fit:contain">{leg}</div>')
 
 
+def figure(b, ctx):
+    """Photo annotée : recadrage (cadre = [x, y, l, h] en pixels de l'image), masques blancs sur les légendes
+    d'origine, puis nouvelles légendes [x, y, texte, ancrage start|middle|end] dans la langue de la page."""
+    src = b['src'] if os.path.isabs(b['src']) else os.path.join(ctx['dossier'], b['src'])
+    iw, ih = Image.open(src).size
+    x, y, w, h = b.get('cadre', [0, 0, iw, ih])
+    masques = ''.join(f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh}" fill="#fff"/>' for mx, my, mw, mh in b.get('masques', []))
+    labels = ''.join(f'<text x="{lx}" y="{ly}" text-anchor="{a}">{t(txt)}</text>' for lx, ly, txt, a in b.get('labels', []))
+    leg = f'<div class="leg" style="margin-top:1mm;text-align:center">{t(b["legende"])}</div>' if b.get('legende') else ''
+    return (f'<div class="chk" data-nom="figure" style="margin:{b.get("marge", "2mm 0")}">'
+            f'<svg viewBox="{x} {y} {w} {h}" style="width:{b.get("largeur", 100)}%;display:block;margin:0 auto">'
+            f'<image href="{u(src)}" width="{iw}" height="{ih}"/>{masques}'
+            f'<g font-family="Poppins" font-size="{b.get("taille", 28)}" fill="#333">{labels}</g></svg>{leg}</div>')
+
+
 def legende(b, ctx):
     return f'<div class="leg chk" style="text-align:center;{b.get("style", "")}">{t(b["texte"])}</div>'
 
@@ -131,6 +146,15 @@ def deee(b, ctx):
             f'<p style="margin:0">{t(b["texte"])}</p></div>')
 
 
+def normes_html(n):
+    """Normes appliquées : texte simple, ou liste [titre, ligne, ligne…] affichée alignée à gauche en petit corps."""
+    if isinstance(n, str):
+        return f'<p class="chk" style="margin-top:1mm">{t(n)}</p>'
+    items = ''.join(f'<li style="text-align:left;margin-bottom:0.6mm">{t(x)}</li>' for x in n[1:])
+    return (f'<div class="chk" data-nom="normes" style="margin:1mm 0 2.6mm;font-size:2.55mm;line-height:1.38">{t(n[0])}'
+            f'<ul style="margin:0.6mm 0 0">{items}</ul></div>')
+
+
 def ce(b, ctx):
     lignes = ''.join(f'<div style="display:flex;justify-content:space-between;gap:3mm"><span>{t(n)}</span><span style="white-space:nowrap">{t(v)}</span></div>'
                      for n, v in b['directives'])
@@ -138,7 +162,7 @@ def ce(b, ctx):
     return (f'<div class="chk" data-nom="CE" style="display:flex;gap:8mm;align-items:flex-start;margin:3mm 0 2mm">'
             f'<div style="width:30mm;display:flex;justify-content:center;flex:none;padding-top:2mm">{K.trace_svg("ce", 15, "#000")[0]}</div>'
             f'<div style="flex:1"><p style="margin:0 0 1.5mm">{t(b["texte"])}</p>{lignes}</div></div>'
-            f'<p class="chk" style="margin-top:1mm">{t(b["normes"])}</p>'
+            + normes_html(b['normes']) +
             f'<p class="chk">{t(b["radio"])}</p>'
             f'<p class="chk" style="margin-bottom:0">{t(b["signataire"])}</p>'
             f'<img class="chk" data-nom="signature" src="{u(sig)}" style="height:18mm;width:auto;align-self:flex-start;margin:0.5mm 0 0.5mm 2mm">'
@@ -199,7 +223,7 @@ def photo_a_venir(b, ctx):
 
 BLOCS = {'barre': barre, 'p': p, 'puces': puces, 'num': num, 'etape': etape, 'telephones': telephones, 'image': image,
          'encadre': encadre, 'espace': espace, 'emballage': emballage, 'entretien': entretien, 'garantie': garantie,
-         'deee': deee, 'ce': ce, 'raccordement': raccordement, 'percage': percage, 'photo_a_venir': photo_a_venir,
+         'deee': deee, 'ce': ce, 'raccordement': raccordement, 'percage': percage, 'photo_a_venir': photo_a_venir, 'figure': figure,
          'legende': legende}
 
 

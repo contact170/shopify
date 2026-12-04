@@ -223,13 +223,13 @@ Si le dirigeant demande le manuel ou le guide d'installation d'un produit :
 
 1. Pars du guide le plus proche, par exemple `packaging/EF503/guide/contenu.json` pour une caméra. Copie-le dans `packaging/<MODELE>/guide/contenu.json` et adapte chaque page au produit : alimentation, raccordement, Wi-Fi, carte microSD, montage, emballage, caractéristiques (reprends celles de `produit.json`).
 2. Chaque page est soit `couverture`, soit `dos`, soit une liste de blocs. Les types de blocs sont décrits en tête de `packaging/_moteur/guide.py`. Les captures de l'application sont dans `packaging/_moteur/assets/guide/app_fr/` et `app_en/`.
-3. Écris entre `{{…}}` toute information que tu n'as pas : normes du certificat CE, puissance d'émission en dBm, date de la déclaration, accessoires fournis, emplacement du bouton reset ou de la carte microSD… N'invente jamais ces valeurs. Une photo attendue s'écrit avec le bloc `photo_a_venir` : le cadre orange est remplacé automatiquement dès que le fichier existe.
+3. Écris entre `{{…}}` toute information que tu n'as pas : normes du certificat CE, puissance d'émission en dBm, date de la déclaration, accessoires fournis, emplacement du bouton reset ou de la carte microSD… N'invente jamais ces valeurs. Une photo attendue s'écrit avec le bloc `photo_a_venir` : le cadre orange est remplacé automatiquement dès que le fichier existe. Une photo du fournisseur avec des légendes en anglais s'utilise avec le bloc `figure` : recadrage, masques blancs sur les légendes d'origine et nouvelles légendes dans chaque langue (exemple : page 7 de l'EF503).
 4. Lance `python3 packaging/_moteur/guide.py packaging/<MODELE> --brouillon`, regarde la planche `guide/<MODELE>_guide_apercu.png` et corrige jusqu'à ne plus avoir aucune alerte de débordement. Le nombre de pages par langue doit rester un multiple de 4 (livret agrafé).
 5. Contenu à ne jamais retirer :
    - la garantie ;
    - les précautions ;
    - le symbole DEEE ;
-   - la déclaration UE avec les directives 2014/53/UE, 2014/30/UE, 2014/35/UE, 2011/65/UE et (UE) 2015/863, la bande de fréquences et la puissance d'émission maximale ;
+   - la déclaration UE : directive 2014/53/UE (RED, qui couvre aussi la sécurité et la CEM d'un produit radio) et RoHS 2011/65/UE modifiée par (UE) 2015/863, normes du certificat CE classées par article (3.1 a, 3.1 b, 3.2), bande de fréquences et puissance d'émission maximale (annexe du certificat). Si le nom Daewoo du produit n'apparaît pas sur le certificat, signale-le au dirigeant ;
    - l'importateur.
 6. Livre le PDF numérique, la planche d'aperçu et la liste des informations à confirmer. Le PDF d'impression n'est généré qu'une fois toutes les informations confirmées.
 
