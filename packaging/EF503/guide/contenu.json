@@ -112,9 +112,10 @@
       "Normes harmonisées appliquées :",
       "Sécurité et santé (art. 3.1 a) : EN 62368-1:2014+A11:2017 ; EN IEC 62311:2020",
       "Compatibilité électromagnétique (art. 3.1 b) : ETSI EN 301 489-1 V2.2.3 ; ETSI EN 301 489-3 V2.1.1 ; ETSI EN 301 489-17 V3.2.4 ; EN 55032:2015+A11:2020 ; EN 55035:2017+A11:2020 ; EN IEC 55015:2019+A11:2020 ; EN 61547:2009 ; EN IEC 61000-3-2:2019+A1:2021 ; EN 61000-3-3:2013+A1:2019+A2:2021",
-      "Spectre radioélectrique (art. 3.2) : ETSI EN 300 328 V2.2.2"
+      "Spectre radioélectrique (art. 3.2) : ETSI EN 300 328 V2.2.2",
+      "RoHS : méthodes d'essai de la série IEC 62321"
      ],
-     "radio": "Bande de fréquences : 2 400 – 2 483,5 MHz (Wi-Fi 2,4 GHz). Puissance d'émission maximale : 18,53 dBm (PIRE).",
+     "radio": "Bande de fréquences : 2 400 – 2 483,5 MHz (Wi-Fi 2,4 GHz et Bluetooth). Puissance d'émission maximale : Wi-Fi 18,53 dBm (PIRE) ; Bluetooth {{… dBm}} (PIRE).",
      "signataire": "Signé pour et au nom de LIZ INVEST SAS : David Haddad, Président.",
      "date": "Mérignac, le 4 décembre 2026"
     }
@@ -134,7 +135,7 @@
       "Caméra extérieure EF503 ×1",
       "Adaptateur secteur 12 V 1 A avec câble de 3 m ×1",
       "Guide d'installation rapide ×1",
-      "{{Kit de fixation (vis et chevilles) ×1}}"
+      "Kit de fixation (vis et chevilles) ×1"
      ]
     },
     {
@@ -145,7 +146,7 @@
      "t": "puces",
      "items": [
       "Alimentation PoE (Power over Ethernet) ou adaptateur secteur 12 V 1 A fourni (câble de 3 m)",
-      "Connexion internet par câble réseau RJ45 ou en Wi-Fi 2,4 GHz",
+      "Connexion internet par câble réseau RJ45 ou en Wi-Fi 2,4 GHz, ajout rapide par Bluetooth",
       "Full HD 1080p (1920 × 1080), objectif 4 mm F2.0, angle de vue de 82°",
       "Vision nocturne infrarouge ou couleur",
       "Détection humaine et notifications push",
@@ -409,7 +410,7 @@
     },
     {
      "t": "p",
-     "texte": "Avant de commencer, assurez-vous que votre téléphone est connecté à un réseau Wi-Fi 2,4 GHz, que votre mot de passe Wi-Fi ne dépasse pas 20 caractères et qu'il utilise au minimum une sécurité WPA/WPA2."
+     "texte": "Avant de commencer, assurez-vous que votre téléphone est connecté à un réseau Wi-Fi 2,4 GHz, que votre mot de passe Wi-Fi ne dépasse pas 20 caractères et qu'il utilise au minimum une sécurité WPA/WPA2. Activez aussi le Bluetooth de votre téléphone : il permet à l'application de détecter la caméra automatiquement."
     },
     {
      "t": "num",
@@ -438,7 +439,7 @@
      "titre": "Étape 1 - Mettre la caméra en mode appairage",
      "puces": [
       "Alimentez la caméra (PoE ou adaptateur secteur) et patientez une minute.",
-      "Si la caméra a déjà été configurée, appuyez sur le bouton reset (sur le câble) pendant environ {{8}} secondes, puis patientez une minute."
+      "Si la caméra a déjà été configurée, appuyez sur le bouton reset (sur le câble) pendant environ 8 secondes, puis patientez une minute."
      ]
     }
    ]
@@ -448,6 +449,17 @@
     {
      "t": "etape",
      "titre": "Étape 2 - Ajouter la caméra",
+     "texte": "Deux méthodes sont possibles : par Bluetooth, la plus simple, ou par QR code."
+    },
+    {
+     "t": "encadre",
+     "icone": "bluetooth",
+     "titre": "Méthode 1 - Par Bluetooth (recommandée) :",
+     "texte": "vérifiez que le Bluetooth de votre téléphone est activé et que la caméra est en mode appairage, neuve ou réinitialisée (étape 1). Appuyez sur « + » puis sur « Ajouter un appareil » : la caméra est détectée automatiquement. Appuyez dessus, choisissez votre réseau Wi-Fi 2,4 GHz, entrez son mot de passe, puis patientez pendant la connexion."
+    },
+    {
+     "t": "etape",
+     "titre": "Méthode 2 - Par QR code (si la caméra n'est pas détectée)",
      "puces": [
       "Appuyez sur « + » puis sur « Ajouter un appareil ». Vous êtes normalement déjà dans l'onglet Sécurité.",
       "Sélectionnez votre caméra dans la liste.",
@@ -700,9 +712,10 @@
       "Harmonised standards applied:",
       "Safety and health (art. 3.1 a): EN 62368-1:2014+A11:2017; EN IEC 62311:2020",
       "Electromagnetic compatibility (art. 3.1 b): ETSI EN 301 489-1 V2.2.3; ETSI EN 301 489-3 V2.1.1; ETSI EN 301 489-17 V3.2.4; EN 55032:2015+A11:2020; EN 55035:2017+A11:2020; EN IEC 55015:2019+A11:2020; EN 61547:2009; EN IEC 61000-3-2:2019+A1:2021; EN 61000-3-3:2013+A1:2019+A2:2021",
-      "Radio spectrum (art. 3.2): ETSI EN 300 328 V2.2.2"
+      "Radio spectrum (art. 3.2): ETSI EN 300 328 V2.2.2",
+      "RoHS: IEC 62321 series test methods"
      ],
-     "radio": "Frequency band: 2400 – 2483.5 MHz (2.4 GHz Wi-Fi). Maximum transmit power: 18.53 dBm (EIRP).",
+     "radio": "Frequency band: 2400 – 2483.5 MHz (2.4 GHz Wi-Fi and Bluetooth). Maximum transmit power: Wi-Fi 18.53 dBm (EIRP); Bluetooth {{… dBm}} (EIRP).",
      "signataire": "Signed for and on behalf of LIZ INVEST SAS: David Haddad, President.",
      "date": "Mérignac, 4 December 2026"
     }
@@ -722,7 +735,7 @@
       "EF503 outdoor camera ×1",
       "12 V 1 A power adapter with 3 m cable ×1",
       "Quick installation guide ×1",
-      "{{Fixing kit (screws and wall anchors) ×1}}"
+      "Fixing kit (screws and wall anchors) ×1"
      ]
     },
     {
@@ -733,7 +746,7 @@
      "t": "puces",
      "items": [
       "PoE power (Power over Ethernet) or supplied 12 V 1 A power adapter (3 m cable)",
-      "Internet connection via RJ45 network cable or 2.4 GHz Wi-Fi",
+      "Internet connection via RJ45 network cable or 2.4 GHz Wi-Fi, quick pairing via Bluetooth",
       "Full HD 1080p (1920 × 1080), 4 mm F2.0 lens, 82° field of view",
       "Infrared or colour night vision",
       "Human detection and push notifications",
@@ -997,7 +1010,7 @@
     },
     {
      "t": "p",
-     "texte": "Before you start, make sure your phone is connected to a 2.4 GHz Wi-Fi network, that your Wi-Fi password does not exceed 20 characters and that it uses at least WPA/WPA2 security."
+     "texte": "Before you start, make sure your phone is connected to a 2.4 GHz Wi-Fi network, that your Wi-Fi password does not exceed 20 characters and that it uses at least WPA/WPA2 security. Also turn on your phone's Bluetooth: it lets the app detect the camera automatically."
     },
     {
      "t": "num",
@@ -1026,7 +1039,7 @@
      "titre": "Step 1 - Put the camera in pairing mode",
      "puces": [
       "Power the camera (PoE or power adapter) and wait one minute.",
-      "If the camera has already been set up, press the reset button (on the cable) for about {{8}} seconds, then wait one minute."
+      "If the camera has already been set up, press the reset button (on the cable) for about 8 seconds, then wait one minute."
      ]
     }
    ]
@@ -1036,6 +1049,17 @@
     {
      "t": "etape",
      "titre": "Step 2 - Add the camera",
+     "texte": "There are two methods: via Bluetooth, the easiest, or via QR code."
+    },
+    {
+     "t": "encadre",
+     "icone": "bluetooth",
+     "titre": "Method 1 - Via Bluetooth (recommended):",
+     "texte": "make sure your phone's Bluetooth is on and that the camera is in pairing mode, new or reset (step 1). Tap \"+\" then \"Add Device\": the camera is detected automatically. Tap it, choose your 2.4 GHz Wi-Fi network, enter its password, then wait while it connects."
+    },
+    {
+     "t": "etape",
+     "titre": "Method 2 - Via QR code (if the camera is not detected)",
      "puces": [
       "Tap \"+\" then \"Add Device\". You are normally already in the Security tab.",
       "Select your camera from the list.",

@@ -232,6 +232,7 @@ Si le dirigeant demande le manuel ou le guide d'installation d'un produit :
    - la déclaration UE : directive 2014/53/UE (RED, qui couvre aussi la sécurité et la CEM d'un produit radio) et RoHS 2011/65/UE modifiée par (UE) 2015/863, normes du certificat CE classées par article (3.1 a, 3.1 b, 3.2), bande de fréquences et puissance d'émission maximale (annexe du certificat). Si le nom Daewoo du produit n'apparaît pas sur le certificat, signale-le au dirigeant ;
    - l'importateur.
 6. Livre le PDF numérique, la planche d'aperçu et la liste des informations à confirmer. Le PDF d'impression n'est généré qu'une fois toutes les informations confirmées.
+7. Déclaration UE de conformité : le fournisseur ne fournit en général que les certificats du laboratoire. Prépare la déclaration de LIZ INVEST SAS avec `packaging/_moteur/declaration.py` (modèle : `packaging/EF503/conformite/declaration.json`). Vérifie que chaque radio du produit (Wi-Fi, Bluetooth…) est couverte par un rapport d'essai, et que le modèle Daewoo ou le modèle d'origine figure sur les certificats. Signale toute radio non testée au dirigeant.
 
 # Règles non négociables
 

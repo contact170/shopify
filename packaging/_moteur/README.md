@@ -20,6 +20,7 @@ python3 packaging/_moteur/construire.py packaging/<MODELE>
 # Étiquette à coller sur l'appareil, puis guide d'installation rapide
 python3 packaging/_moteur/etiquette.py packaging/<MODELE>
 python3 packaging/_moteur/guide.py packaging/<MODELE> [--brouillon]
+python3 packaging/_moteur/declaration.py packaging/<MODELE>
 ```
 
 Prérequis :
@@ -38,6 +39,7 @@ Prérequis :
 | `ean.py` | Encodage EAN-13 et clé de contrôle. |
 | `etiquette.py` | Étiquette signalétique à coller sur l'appareil : modèle, alimentation, date de fabrication, importateur, CE, DEEE et QR code. Elle utilise la clé `etiquette` de `produit.json`. Produit un BAT anglais/chinois et un PDF CMJN où le noir est imprimé en noir seul (K). |
 | `guide.py` | Guide d'installation rapide : livret A5 en français et en anglais, dans le style du guide W512MW (bleu marine). Le texte de chaque page est dans `<MODELE>/guide/contenu.json` (blocs : texte, puces, étapes, captures de l'application dans un cadre de téléphone, encadrés, schéma de raccordement, perçage, garantie, DEEE, déclaration UE…). Les informations à confirmer s'écrivent entre `{{…}}` : elles s'affichent en orange et bloquent le PDF d'impression. Produit un PDF numérique, une planche d'aperçu et, une fois tout confirmé, un PDF d'impression CMJN avec fond perdu de 3 mm. |
+| `declaration.py` | Déclaration UE de conformité (directive 2014/53/UE, annexe VI) en français et en anglais, A4, signée par LIZ INVEST SAS. Le texte est dans `<MODELE>/conformite/declaration.json`. Tant qu'une information est entre `{{…}}`, la déclaration porte la mention « PROJET ». |
 | `outils.js` | Rendu Playwright (PDF, PNG, contrôles) et captures. |
 | `assets/` | Logo DAEWOO et logos réglementaires vectorisés, badges des stores, icône de l'application, polices Poppins et Noto Sans SC (sous-ensemble, complété automatiquement par npm si un caractère manque), icônes Lucide (licence ISC). Le sous-dossier `assets/guide/` contient les éléments du guide : captures de l'application en français et en anglais, fond de couverture, main et téléphone, pictos d'entretien, bouclier de garantie, schéma de perçage, signature. |
 

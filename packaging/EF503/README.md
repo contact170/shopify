@@ -78,7 +78,7 @@ Historique de l'étiquette :
 
 ## Guide d'installation rapide
 
-Dossier `guide/`, version 2 du 04/12/2026. Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais. La structure et le style (bleu marine) reprennent le guide de la W512MW.
+Dossier `guide/`, version 3 du 04/12/2026. Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais. La structure et le style (bleu marine) reprennent le guide de la W512MW.
 
 Pages :
 1. couverture ;
@@ -89,22 +89,23 @@ Pages :
 6. alimentation et raccordement : PoE ou adaptateur secteur, avec un schéma pour chaque cas ;
 7. présentation de la caméra (photo du fournisseur, légendes traduites), carte microSD et bouton reset ;
 8. installation de l'application, puis étape 1 de la connexion (mode appairage) ;
-9. étapes 2 et 3 (ajout par QR code, nom de la caméra), avec la variante par câble RJ45 ;
+9. étapes 2 et 3 : ajout par Bluetooth (détection automatique) ou par QR code, nom de la caméra, variante par câble RJ45 ;
 10. interface de l'application et paramètres ;
 11. montage (2 à 3 m de hauteur, perçage, 4 étapes) ;
 12. dos de couverture.
 
 Déclaration de conformité UE (page 4) :
 - **Source** : certificat CE-RED n° AT18220WC300101 du laboratoire Anbotek (07/04/2023), copié dans `conformite/`. Il couvre la famille Vstarcam CS58Q, dont le modèle **CS58Q-POE**, qui est la base de l'EF503. Les rapports de test complets (archive de 58 Mo envoyée le 04/12/2026) ne sont pas versionnés.
+- **RoHS** : certificat Anbotek AT18300RC300272 (10/04/2023, rapport 18300RC30027201), même famille CS58Q dont CS58Q-POE, copié dans `conformite/`.
 - **Directives** : 2014/53/UE (RED) et RoHS 2011/65/UE modifiée par (UE) 2015/863. La sécurité et la compatibilité électromagnétique d'un équipement radio relèvent des articles 3.1 a et 3.1 b de la RED : les directives 2014/35/UE et 2014/30/UE ne sont donc plus citées à part.
 - **Normes** : celles du certificat, classées par article. Les normes Wi-Fi 5 GHz (EN 301 893, EN 300 440) ne sont pas citées, car l'EF503 est vendue en Wi-Fi 2,4 GHz seulement.
-- **Radio** : 2 400 – 2 483,5 MHz, 18,53 dBm PIRE au maximum (annexe du certificat).
+- **Radio** : 2 400 – 2 483,5 MHz. Wi-Fi : 18,53 dBm PIRE au maximum (annexe du certificat). Bluetooth : puissance à obtenir du fournisseur.
 - **Signature** : David Haddad, pour LIZ INVEST SAS, datée du 4 décembre 2026.
 
 Points à faire valider par le fournisseur :
 - le nom EF503 ne figure pas sur le certificat. Demander l'ajout d'EF503 à la liste des modèles, ou une attestation d'équivalence EF503 = CS58Q-POE, à garder dans le dossier technique ;
 - le certificat couvre aussi le Wi-Fi 5 GHz. Si l'EF503 peut s'en servir, il faut ajouter ses bandes et ses puissances au guide ;
-- l'archive ne contient pas de rapport RoHS : le demander ;
+- **Bluetooth** : l'EF503 s'ajoute par Bluetooth, mais aucun des rapports CE ne teste le Bluetooth (seul le Wi-Fi 2,4 et 5 GHz l'est). Demander le rapport d'essai Bluetooth (ETSI EN 300 328) et la puissance maximale en dBm, à reporter dans le guide et dans la déclaration ;
 - emplacement du lecteur microSD : le guide parle d'une trappe vissée, d'après la photo. À vérifier sur un échantillon.
 
 Corrections par rapport au guide de la W512MW : numéros de directives (2012/30/EU et 2015/65/EU dans la W512MW), produits cités (IP501 et EP501), bande et puissance d'émission ajoutées.
@@ -118,9 +119,10 @@ Corrections par rapport au guide de la W512MW : numéros de directives (2012/30/
 | `guide/images/EF503_presentation.jpg` | Photo du fournisseur utilisée en page 7 (légendes anglaises masquées et remplacées) |
 
 Informations encore à confirmer (en orange dans le PDF, à remplacer dans `contenu.json`) :
-- kit de fixation fourni (vis et chevilles) ;
-- durée d'appui sur le bouton reset (8 s par défaut) ;
+- puissance d'émission maximale du Bluetooth en dBm ;
 - nom exact de l'option d'ajout par câble dans l'application (« Recherche automatique » / « Auto Scan »).
+
+Confirmé le 04/12/2026 : kit de fixation fourni, appui de 8 secondes sur le bouton reset, ajout automatique par Bluetooth après un reset.
 
 Pour régénérer le guide :
 
@@ -130,8 +132,27 @@ python3 packaging/_moteur/guide.py packaging/EF503               # + PDF d'impre
 ```
 
 Historique du guide :
+- **v3 (04/12/2026)** : méthode d'ajout par Bluetooth (pages 8 et 9, caractéristiques), RoHS et Bluetooth dans la déclaration, kit de fixation et reset de 8 secondes confirmés.
 - **v2 (04/12/2026)** : déclaration UE complétée d'après le certificat CE (normes, puissance, date), page 7 refaite avec la photo du fournisseur (lecteur microSD intégré, bouton reset sur le câble).
 - **v1 (04/12/2026)** : première version.
+
+## Déclaration UE de conformité
+
+Dossier `conformite/`. Le fournisseur n'en fournit pas : les certificats Anbotek attestent des essais, mais la déclaration doit être établie et signée par LIZ INVEST SAS, qui met le produit sur le marché sous la marque DAEWOO. Elle suit l'annexe VI de la directive 2014/53/UE : produit, responsable de la mise sur le marché, normes appliquées, essais, accessoires, bandes de fréquences et puissances, signature.
+
+| Fichier | Contenu |
+|---|---|
+| `conformite/EF503_declaration_UE_conformite.pdf` | Déclaration en français (page 1) et en anglais (page 2), A4 |
+| `conformite/EF503_declaration_UE_apercu.png` | Aperçu |
+| `conformite/declaration.json` | Texte de la déclaration |
+| `conformite/Certificat_CE-RED_AT18220WC300101_CS58Q.pdf` | Certificat CE-RED du laboratoire (Wi-Fi) |
+| `conformite/Certificat_RoHS_AT18300RC300272_CS58Q.pdf` | Certificat RoHS du laboratoire |
+
+Tant qu'il reste des informations à confirmer (Bluetooth), la déclaration porte la mention « PROJET » et ne doit pas être signée ni diffusée. Elle se conserve 10 ans avec le dossier technique, et se fournit sur demande aux autorités et aux places de marché.
+
+```bash
+python3 packaging/_moteur/declaration.py packaging/EF503
+```
 
 ## Régénérer les fichiers
 
