@@ -205,7 +205,7 @@ Si le dirigeant demande l'étiquette de l'appareil (étiquette signalétique, so
 1. Ajoute la clé `etiquette` dans `produit.json` (voir `packaging/EF503/produit.json`) :
    - `designation` : nom en français et en anglais ;
    - `lignes` : `[libellé, valeur]`, dont l'alimentation exacte de la fiche fabricant ;
-   - date de fabrication : `["Fabrication · Production", "YYYY-MM-DD", "variable"]`. L'usine l'imprime à chaque lot, et le BAT le lui demande.
+   - donnée imprimée par l'usine (numéro de série, date…) : `["N° de série · Serial number", "", "variable", "<consigne en anglais>", "<consigne en chinois>"]`. Une valeur vide laisse une plage blanche, entourée de magenta sur le BAT, et la consigne s'imprime en rouge dans le cartouche. Pour un numéro de lot fixe, écris simplement la valeur (`["Lot de fabrication · Batch", "2701DS"]`).
 2. Les valeurs par défaut sont dans `marque.json > etiquette` (taille 60 × 35 mm, avertissement, origine, matière, CE et DEEE). Un produit peut toutes les surcharger, par exemple `largeur` et `hauteur` si le fabricant donne une autre taille.
 3. Lance `python3 packaging/_moteur/etiquette.py packaging/<MODELE>`, puis contrôle l'aperçu `etiquette/<MODELE>_etiquette_apercu.png`. La couverture d'encre affichée doit montrer 0 en cyan : le noir est imprimé en noir seul.
 4. Contenu à ne jamais retirer :

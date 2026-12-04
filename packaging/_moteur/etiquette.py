@@ -45,15 +45,23 @@ def T(text, size, weight=400, color=NOIR, lh=1.22, extra='', nom=None):
     return K.T(text, size, weight, color, 0, lh, extra, True, nom)
 
 
-def contenu(P, E):
+def ligne_html(i, lab, val, opt, E, bat):
+    """Ligne « libellé : valeur ». Valeur vide + "variable" → plage blanche laissée à l'usine (contour magenta sur le BAT)."""
+    tete = f'<span style="color:{GRIS}">{K.typo(lab)}&nbsp;:</span>'
+    st = f'font-size:{E["corps"]:.3f}mm;line-height:1.32;white-space:nowrap'
+    if opt and opt[0] == 'variable' and not val:
+        cadre = f'outline:0.12mm dashed {MAG};outline-offset:0.1mm;' if bat else ''
+        return (f'<div class="chk" data-nom="ligne {i + 1}" style="{st};display:flex;align-items:stretch">{tete}'
+                f'<span style="flex:1;min-width:12mm;margin-left:0.9mm;{cadre}"></span></div>')
+    return f'<div class="chk" data-nom="ligne {i + 1}" style="{st}">{tete} <span style="font-weight:600">{K.typo(val)}</span></div>'
+
+
+def contenu(P, E, bat=False):
     """HTML de l'étiquette (repère : coin haut gauche, en mm)."""
     m = P['_marque']
     W, H, M = E['largeur'], E['hauteur'], E['marge_texte']
     qr, n = qr_simple(m['application']['qr_url'], E['qr'])
-    lignes = ''.join(
-        f'<div class="chk" data-nom="ligne {i + 1}" style="font-size:{E["corps"]:.3f}mm;line-height:1.32;white-space:nowrap">'
-        f'<span style="color:{GRIS}">{K.typo(lab)}&nbsp;:</span> <span style="font-weight:600">{K.typo(val)}</span></div>'
-        for i, (lab, val, *_) in enumerate(E['lignes']))
+    lignes = ''.join(ligne_html(i, lab, val, opt, E, bat) for i, (lab, val, *opt) in enumerate(E['lignes']))
     imp = m['importateur']
     importateur = (f'<b style="font-weight:600">Importateur · Importer&nbsp;:</b> {imp[0]}, {", ".join(imp[1:-2])}, {imp[-2]} – {imp[-1]}')
     logos = ''.join(K.trace_svg(nm, hg, NOIR)[0] for nm, hg in E['logos'])
@@ -66,7 +74,7 @@ def contenu(P, E):
   </div>
   <div style="height:0.22mm;background:{NOIR};margin:1.0mm 0 1.0mm"></div>
   <div style="display:flex;justify-content:space-between;gap:1.6mm">
-    <div style="display:flex;flex-direction:column;gap:0.15mm;min-width:0">
+    <div style="display:flex;flex-direction:column;gap:0.15mm;min-width:0;flex:1">
       {T(E['designation'][0], E['corps'] * 1.2, 600, NOIR, 1.2, nom='désignation FR')}
       {T(E['designation'][1], E['corps'] * 0.92, 400, GRIS, 1.2, 'margin-bottom:0.75mm', nom='désignation EN')}
       {lignes}
@@ -110,7 +118,7 @@ def bat(P, E, tmp):
     W, H, R = E['largeur'], E['hauteur'], E['rayon']
     k = min(2.5, 150 / W, 90 / H)
     x0, y0 = 22, 36
-    inner = contenu(P, E)
+    inner = contenu(P, E, bat=True)
     big = (f'<div style="position:absolute;left:{x0}mm;top:{y0}mm;width:{W}mm;height:{H}mm;transform:scale({k});transform-origin:0 0">'
            f'<div style="position:absolute;inset:0;background:#fff;border-radius:{R}mm"></div>{inner}'
            f'<svg style="position:absolute;left:0;top:0;width:{W}mm;height:{H}mm;overflow:visible" viewBox="0 0 {W} {H}">'
@@ -145,8 +153,11 @@ def bat(P, E, tmp):
     ]
     for lab, val, *opt in E['lignes']:
         if opt and opt[0] == 'variable':
-            notes.append((f'Variable data: production date printed by the factory for each batch, format {val}', 600, 2.7, '#D4380D'))
-            notes.append((f'可变数据：生产日期由工厂按批次打印，格式 {val}', 600, 2.7, '#D4380D'))
+            # consignes propres à la ligne (anglais, chinois) ; à défaut, date de fabrication au format donné
+            en = opt[1] if len(opt) > 1 else f'production date printed by the factory for each batch, format {val}'
+            cn = opt[2] if len(opt) > 2 else f'生产日期由工厂按批次打印，格式 {val}'
+            notes.append((f'Variable data: {en}', 600, 2.7, '#D4380D'))
+            notes.append((f'可变数据：{cn}', 600, 2.7, '#D4380D'))
     notes += [
         ('QR code: Daewoo Home Connect app download, do not change · 二维码：App下载链接，请勿更改', 400, 2.7, '#111'),
         ('Replaces your current label: no other logo (no China RoHS “10” logo) · 替换原标签：不要添加其他标志（不要“10”环保标志）', 400, 2.7, '#111'),
