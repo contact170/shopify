@@ -935,3 +935,12 @@ Copie « Configurateur Noël accueil 04122026 (Claude) » (210757714260), faite
   aucune erreur Liquid, pas de défilement horizontal.
 - Aucune commande du configurateur avec les codes de Noël à cette heure : à
   surveiller dès la prochaine commande de plus de 300 €.
+- Configurateur Lovable publié par le dirigeant (04/12, après la copie) : pas
+  de nouvelle modification depuis le 03/12, c'est donc la version « Amélioré
+  bandeau Noël » (habillage Noël, −5 %, codes de palier) qui est en ligne.
+- Contrôle des 4 paliers dans Shopify (calcul de commande, articles du
+  configurateur) : 319,80 € → −14,5 % ; 464,60 € → −19,25 % ; 729,50 € → −24 % ;
+  904,30 € → −28,75 %. Sous le seuil d'un palier, son code ne s'applique pas et
+  la remise habituelle du configurateur reste (464,60 € avec le code du palier
+  700 € → −15 %). Pas de cumul entre la remise du configurateur et celle de
+  Noël : c'est la remise totale qui s'applique, comme prévu.
