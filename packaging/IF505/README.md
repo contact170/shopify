@@ -54,7 +54,7 @@ Réponses du fournisseur intégrées :
 
 ## Étiquette produit (à coller sur la caméra)
 
-Dossier `etiquette/`, version 1 du 06/12/2026, **en brouillon** : le numéro de lot manque, donc les fichiers fournisseur ne sont pas encore générés (seul l'aperçu existe).
+Dossier `etiquette/`, version 1 du 06/12/2026, **prête à envoyer au fournisseur**.
 
 - **Format proposé** : 40 × 30 mm, coins arrondis de 1,5 mm, au dos de la caméra, entre la grille du haut-parleur et le port USB-C. Taille et emplacement à faire confirmer au fournisseur (ou à remplacer par la taille de son étiquette actuelle).
 - **Impression** : papier blanc non imprimé, textes en noir seul (K), logo DAEWOO en rouge (C0 M88 Y88 K9).
@@ -62,8 +62,8 @@ Dossier `etiquette/`, version 1 du 06/12/2026, **en brouillon** : le numéro de 
 - **Contenu** :
   - logo et modèle ;
   - désignation en français et en anglais ;
-  - alimentation DC 5 V · 1,7 W · USB-C (fiche `C690_Specification_EN`) ;
-  - lot de fabrication : **à compléter** (`{{…}}` dans `produit.json`) ;
+  - alimentation DC 5 V 1 A · USB-C (confirmée par le dirigeant le 06/12/2026) ;
+  - lot de fabrication 2701DS (le même que l'EF503) ;
   - numéro de série : plage laissée en blanc, que l'usine imprime sur chaque caméra ;
   - importateur (Liz Invest SAS, adresse et e-mail) ;
   - marquage CE (5 mm) et poubelle barrée avec sa barre ;
@@ -73,8 +73,8 @@ Dossier `etiquette/`, version 1 du 06/12/2026, **en brouillon** : le numéro de 
 | Fichier | Contenu |
 |---|---|
 | `etiquette/IF505_etiquette_apercu.png` | Aperçu |
-| `etiquette/IF505_etiquette_dossier_fournisseur.pdf` | Généré dès que le lot est renseigné : BAT agrandi et coté avec consignes anglais/chinois, puis fichier d'impression à taille réelle |
-| `etiquette/IF505_etiquette_impression_CMJN.pdf` | Généré dès que le lot est renseigné : fichier d'impression seul, textes vectorisés |
+| `etiquette/IF505_etiquette_dossier_fournisseur.pdf` | À envoyer au fournisseur. Page 1 : BAT avec l'étiquette agrandie et cotée, et les consignes en anglais et en chinois. Page 2 : fichier d'impression à taille réelle |
+| `etiquette/IF505_etiquette_impression_CMJN.pdf` | Fichier d'impression seul, textes vectorisés |
 
 Pour régénérer l'étiquette (clé `etiquette` de `produit.json`) :
 
@@ -82,14 +82,11 @@ Pour régénérer l'étiquette (clé `etiquette` de `produit.json`) :
 python3 packaging/_moteur/etiquette.py packaging/IF505
 ```
 
-Points à confirmer :
-1. **Numéro de lot** à remplacer dans `produit.json` (ligne « Lot de fabrication · Batch »).
-2. **Puissance** : 1,7 W vient de la fiche technique. L'idéal est de reprendre la valeur du certificat CE de la C690.
-3. **Taille et emplacement** de l'étiquette sur la caméra.
+Point à confirmer par le fournisseur : **la taille et l'emplacement** de l'étiquette sur la caméra (le BAT le lui demande).
 
 ## Historique
 
-- **Étiquette v1 (06/12/2026)** : première version de l'étiquette produit, 40 × 30 mm, sans QR code ni avertissement (brouillon : lot à compléter).
+- **Étiquette v1 (06/12/2026)** : première version de l'étiquette produit, 40 × 30 mm, sans QR code ni avertissement ; alimentation DC 5 V 1 A, lot 2701DS.
 - **v3 (02/12/2026)** : 5 GHz retiré (Wi-Fi 2,4 GHz seul) ; « véhicule » retiré de la détection ; au dos, EAN à demi-hauteur et encart blanc de même taille pour le numéro de série (options `ean_hauteur: 0.5` et `emplacement_numero_serie: true`).
 - **v2 (01/12/2026)** : réponses du fournisseur intégrées, nouveau gabarit avec patte de collage.
 
