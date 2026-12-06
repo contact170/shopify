@@ -116,8 +116,9 @@ Les dessins viennent de la notice du fournisseur, rendus sans leur texte anglais
 | `guide/images/` | Dessins extraits de la notice du fournisseur, et captures « Ajouter un appareil » avec la vignette et le nom de l'IF505 |
 
 Informations encore à confirmer (en orange, à remplacer dans `contenu.json`) :
-- **déclaration de conformité** : normes appliquées et puissances Wi-Fi et Bluetooth, à reprendre du certificat CE (RED) de la C690. Il faut aussi son certificat RoHS ;
-- **Wi-Fi 5 GHz** : la C690 est bi-bande, mais le guide ne parle que du 2,4 GHz, comme la boîte. Si le 5 GHz reste actif, ses bandes et sa puissance doivent figurer dans la déclaration.
+- **déclaration de conformité** : normes appliquées et puissances Wi-Fi et Bluetooth, à reprendre du certificat CE (RED) de la C690. Il faut aussi son certificat RoHS.
+
+Wi-Fi : la C690 est bi-bande, mais le 5 GHz n'est pas mentionné, ni dans le guide ni dans la déclaration (décision du 06/12/2026, comme pour la boîte).
 
 Choix faits d'après la notice du fournisseur, à valider : reset de 5 secondes, appairage par Bluetooth seulement, carte microSD de 128 Go maximum (la fiche dit 256 Go, la boîte 128 Go).
 
