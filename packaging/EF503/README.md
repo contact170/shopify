@@ -78,7 +78,7 @@ Historique de l'étiquette :
 
 ## Guide d'installation rapide
 
-Dossier `guide/`, version 3 du 04/12/2026. Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais. La structure et le style (bleu marine) reprennent le guide de la W512MW.
+Dossier `guide/`, version 4 du 06/12/2026. Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais. La structure et le style (bleu marine) reprennent le guide de la W512MW.
 
 Pages :
 1. couverture ;
@@ -89,7 +89,7 @@ Pages :
 6. alimentation et raccordement : PoE ou adaptateur secteur, avec un schéma pour chaque cas ;
 7. présentation de la caméra (photo du fournisseur, légendes traduites), carte microSD et bouton reset ;
 8. installation de l'application, puis étape 1 de la connexion (mode appairage) ;
-9. étapes 2 et 3 : ajout par Bluetooth (détection automatique) ou par QR code, nom de la caméra, variante par câble RJ45 ;
+9. étapes 2 et 3 : ajout par Bluetooth avec la capture de l'application (détection automatique, aussi pour une caméra raccordée en RJ45 ou PoE), ajout par QR code en secours, nom de la caméra ;
 10. interface de l'application et paramètres ;
 11. montage (2 à 3 m de hauteur, perçage, 4 étapes) ;
 12. dos de couverture.
@@ -117,12 +117,13 @@ Corrections par rapport au guide de la W512MW : numéros de directives (2012/30/
 | `guide/EF503_guide_apercu.png` | Planche de toutes les pages |
 | `guide/contenu.json` | Texte de toutes les pages |
 | `guide/images/EF503_presentation.jpg` | Photo du fournisseur utilisée en page 7 (légendes anglaises masquées et remplacées) |
+| `guide/images/app_fr_ajout_bluetooth.jpg` / `app_en_ajout_bluetooth.jpg` | Capture « Ajouter un appareil » de la page 9 : « AI Smart Camera » remplacé par « Caméra EF503 », textes traduits dans la version anglaise. Capture d'origine : `capture_ajout_bluetooth_source.jpg` |
 
 Informations encore à confirmer (en orange dans le PDF, à remplacer dans `contenu.json`) :
-- puissance d'émission maximale du Bluetooth en dBm ;
-- nom exact de l'option d'ajout par câble dans l'application (« Recherche automatique » / « Auto Scan »).
+- puissance d'émission maximale du Bluetooth en dBm.
 
 Confirmé le 04/12/2026 : kit de fixation fourni, appui de 8 secondes sur le bouton reset, ajout automatique par Bluetooth après un reset.
+Confirmé le 06/12/2026 : une caméra raccordée en RJ45 ou en PoE s'ajoute aussi par Bluetooth (détection automatique, installation en quelques secondes).
 
 Pour régénérer le guide :
 
@@ -132,6 +133,7 @@ python3 packaging/_moteur/guide.py packaging/EF503               # + PDF d'impre
 ```
 
 Historique du guide :
+- **v4 (06/12/2026)** : page 9 refaite. La méthode Bluetooth est présentée en premier avec la capture de l'application, et vaut aussi pour une caméra raccordée en RJ45 ou PoE ; la méthode QR code passe en secours.
 - **v3 (04/12/2026)** : méthode d'ajout par Bluetooth (pages 8 et 9, caractéristiques), RoHS et Bluetooth dans la déclaration, kit de fixation et reset de 8 secondes confirmés.
 - **v2 (04/12/2026)** : déclaration UE complétée d'après le certificat CE (normes, puissance, date), page 7 refaite avec la photo du fournisseur (lecteur microSD intégré, bouton reset sur le câble).
 - **v1 (04/12/2026)** : première version.

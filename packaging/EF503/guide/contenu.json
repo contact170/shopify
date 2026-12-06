@@ -452,32 +452,36 @@
      "texte": "Deux méthodes sont possibles : par Bluetooth, la plus simple, ou par QR code."
     },
     {
-     "t": "encadre",
-     "icone": "bluetooth",
-     "titre": "Méthode 1 - Par Bluetooth (recommandée) :",
-     "texte": "vérifiez que le Bluetooth de votre téléphone est activé et que la caméra est en mode appairage, neuve ou réinitialisée (étape 1). Appuyez sur « + » puis sur « Ajouter un appareil » : la caméra est détectée automatiquement. Appuyez dessus, choisissez votre réseau Wi-Fi 2,4 GHz, entrez son mot de passe, puis patientez pendant la connexion."
+     "t": "tel_texte",
+     "image": "guide/images/app_{langue}_ajout_bluetooth.jpg",
+     "largeur": 22,
+     "blocs": [
+      {
+       "t": "etape",
+       "titre": "Méthode 1 - Par Bluetooth (recommandée)",
+       "puces": [
+        "Activez le Bluetooth de votre téléphone. La caméra doit être en mode appairage (neuve ou réinitialisée, voir étape 1).",
+        "Appuyez sur « + » puis sur « Ajouter un appareil » : la caméra est détectée automatiquement.",
+        "Appuyez sur la caméra détectée. Pour une connexion en Wi-Fi, choisissez votre réseau 2,4 GHz et entrez son mot de passe."
+       ]
+      },
+      {
+       "t": "encadre",
+       "icone": "ethernet-port",
+       "titre": "Caméra raccordée par câble :",
+       "texte": "reliez-la en RJ45 à votre box, directement ou via un switch PoE. Avec le Bluetooth activé, elle est détectée automatiquement et s'installe en quelques secondes."
+      }
+     ]
     },
     {
      "t": "etape",
      "titre": "Méthode 2 - Par QR code (si la caméra n'est pas détectée)",
      "puces": [
-      "Appuyez sur « + » puis sur « Ajouter un appareil ». Vous êtes normalement déjà dans l'onglet Sécurité.",
-      "Sélectionnez votre caméra dans la liste.",
-      "Cochez « Étape suivante », puis appuyez sur « Suivant » lorsque vous entendez les bips réguliers (attention, ces bips ne sont pas systématiques).",
+      "Appuyez sur « + » puis sur « Ajouter un appareil », puis sélectionnez votre caméra sous « Ajouter manuellement ».",
+      "Cochez « Étape suivante », puis appuyez sur « Suivant » lorsque vous entendez les bips réguliers (ces bips ne sont pas systématiques).",
       "Choisissez votre réseau Wi-Fi 2,4 GHz, entrez son mot de passe, puis appuyez sur « Suivant ».",
       "Présentez le QR code affiché sur votre téléphone devant l'objectif de la caméra, à 15 – 20 cm, jusqu'au bip de confirmation. La connexion peut prendre quelques minutes."
      ]
-    },
-    {
-     "t": "etape",
-     "titre": "Étape 3 - Nommer votre caméra",
-     "texte": "Nous vous conseillons de choisir un nom facilement reconnaissable, par exemple la zone qu'elle surveille."
-    },
-    {
-     "t": "encadre",
-     "icone": "ethernet-port",
-     "titre": "Caméra raccordée par câble ?",
-     "texte": "Si la caméra est reliée par câble RJ45 à votre box (directement ou via un switch PoE), l'application peut l'ajouter sans passer par le Wi-Fi : à l'étape 2, choisissez {{« Recherche automatique »}}."
     },
     {
      "t": "telephones",
@@ -489,9 +493,14 @@
       "recherche",
       "termine"
      ],
-     "largeur": 18.5,
-     "ecart": 2.6,
-     "marge": "3mm 0 0"
+     "largeur": 16,
+     "ecart": 3,
+     "marge": "1mm 0 3mm"
+    },
+    {
+     "t": "etape",
+     "titre": "Étape 3 - Nommer votre caméra",
+     "texte": "Nous vous conseillons de choisir un nom facilement reconnaissable, par exemple la zone qu'elle surveille."
     }
    ]
   },
@@ -1052,32 +1061,36 @@
      "texte": "There are two methods: via Bluetooth, the easiest, or via QR code."
     },
     {
-     "t": "encadre",
-     "icone": "bluetooth",
-     "titre": "Method 1 - Via Bluetooth (recommended):",
-     "texte": "make sure your phone's Bluetooth is on and that the camera is in pairing mode, new or reset (step 1). Tap \"+\" then \"Add Device\": the camera is detected automatically. Tap it, choose your 2.4 GHz Wi-Fi network, enter its password, then wait while it connects."
+     "t": "tel_texte",
+     "image": "guide/images/app_{langue}_ajout_bluetooth.jpg",
+     "largeur": 22,
+     "blocs": [
+      {
+       "t": "etape",
+       "titre": "Method 1 - Via Bluetooth (recommended)",
+       "puces": [
+        "Turn on your phone's Bluetooth. The camera must be in pairing mode (new or reset, see step 1).",
+        "Tap \"+\" then \"Add Device\": the camera is detected automatically.",
+        "Tap the detected camera. For a Wi-Fi connection, choose your 2.4 GHz network and enter its password."
+       ]
+      },
+      {
+       "t": "encadre",
+       "icone": "ethernet-port",
+       "titre": "Camera connected by cable:",
+       "texte": "connect it to your router with an RJ45 cable, directly or through a PoE switch. With Bluetooth on, it is detected automatically and set up in a few seconds."
+      }
+     ]
     },
     {
      "t": "etape",
      "titre": "Method 2 - Via QR code (if the camera is not detected)",
      "puces": [
-      "Tap \"+\" then \"Add Device\". You are normally already in the Security tab.",
-      "Select your camera from the list.",
-      "Tick \"Next step\", then tap \"Next\" when you hear regular beeps (note: these beeps are not systematic).",
+      "Tap \"+\" then \"Add Device\", then select your camera under \"Add Manually\".",
+      "Tick \"Next step\", then tap \"Next\" when you hear regular beeps (these beeps are not systematic).",
       "Choose your 2.4 GHz Wi-Fi network, enter its password, then tap \"Next\".",
       "Hold the QR code shown on your phone in front of the camera lens, 15 – 20 cm away, until you hear the confirmation beep. The connection may take a few minutes."
      ]
-    },
-    {
-     "t": "etape",
-     "titre": "Step 3 - Name your camera",
-     "texte": "We advise you to choose an easily recognisable name, for example the area it monitors."
-    },
-    {
-     "t": "encadre",
-     "icone": "ethernet-port",
-     "titre": "Camera connected by cable?",
-     "texte": "If the camera is connected to your router with an RJ45 cable (directly or through a PoE switch), the app can add it without Wi-Fi: at step 2, choose {{\"Auto Scan\"}}."
     },
     {
      "t": "telephones",
@@ -1089,9 +1102,14 @@
       "recherche",
       "termine"
      ],
-     "largeur": 18.5,
-     "ecart": 2.6,
-     "marge": "3mm 0 0"
+     "largeur": 16,
+     "ecart": 3,
+     "marge": "1mm 0 3mm"
+    },
+    {
+     "t": "etape",
+     "titre": "Step 3 - Name your camera",
+     "texte": "We advise you to choose an easily recognisable name, for example the area it monitors."
     }
    ]
   },

@@ -7,7 +7,7 @@ Usage :
 
 Le contenu est dans <dossier_produit>/guide/contenu.json : une liste de pages par langue, chaque page étant
 « couverture », « dos » ou une suite de blocs (barre, p, puces, num, etape, telephones, image, encadre,
-emballage, entretien, garantie, deee, ce, raccordement, perçage, figure (photo annotée), photo_a_venir, legende, espace).
+emballage, entretien, garantie, deee, ce, raccordement, perçage, figure (photo annotée), tel_texte (capture + texte), photo_a_venir, legende, espace).
 Les informations à confirmer s'écrivent entre {{…}} : elles s'affichent en orange et bloquent le PDF d'impression.
 Livrables écrits dans <dossier_produit>/guide/.
 """
@@ -67,12 +67,22 @@ def telephones(b, ctx):
     w = b.get('largeur', 30)
     cells = []
     for i, nom in enumerate(b['images']):
-        img = os.path.join(GA, f'app_{lg}', nom + '.jpg')
+        # capture commune (assets/guide/app_<langue>/<nom>.jpg) ou propre au produit (chemin relatif au dossier, {langue} remplacé)
+        img = (os.path.join(ctx['dossier'], nom.replace('{langue}', lg)) if '/' in nom else os.path.join(GA, f'app_{lg}', nom + '.jpg'))
         leg = b.get('legendes', [None] * len(b['images']))[i]
         cells.append(f'<div style="display:flex;flex-direction:column;align-items:center;gap:1.6mm">'
                      f'<div class="tel" style="width:{w}mm"><i></i><img src="{u(img)}"></div>'
                      + (f'<div class="leg">{t(leg)}</div>' if leg else '') + '</div>')
     return f'<div class="chk" data-nom="téléphones" style="display:flex;justify-content:center;gap:{b.get("ecart", 5)}mm;margin:{b.get("marge", "3mm 0")}">{"".join(cells)}</div>'
+
+
+def tel_texte(b, ctx):
+    """Une capture dans un cadre de téléphone à gauche, des blocs de texte à droite."""
+    tel = telephones({'images': [b['image']], 'largeur': b.get('largeur', 22), 'ecart': 0, 'marge': '0',
+                      'legendes': [b.get('legende')]}, ctx)
+    corps = ''.join(BLOCS[x['t']](x, ctx) for x in b['blocs'])
+    return (f'<div class="chk" data-nom="téléphone et texte" style="display:flex;gap:5mm;align-items:center;margin:{b.get("marge", "1mm 0 3mm")}">'
+            f'<div style="flex:none">{tel}</div><div class="tt" style="flex:1;min-width:0">{corps}</div></div>')
 
 
 def image(b, ctx):
@@ -223,7 +233,7 @@ def photo_a_venir(b, ctx):
 
 BLOCS = {'barre': barre, 'p': p, 'puces': puces, 'num': num, 'etape': etape, 'telephones': telephones, 'image': image,
          'encadre': encadre, 'espace': espace, 'emballage': emballage, 'entretien': entretien, 'garantie': garantie,
-         'deee': deee, 'ce': ce, 'raccordement': raccordement, 'percage': percage, 'photo_a_venir': photo_a_venir, 'figure': figure,
+         'deee': deee, 'ce': ce, 'raccordement': raccordement, 'percage': percage, 'photo_a_venir': photo_a_venir, 'figure': figure, 'tel_texte': tel_texte,
          'legende': legende}
 
 
@@ -293,6 +303,7 @@ body {{ font-family:'Poppins',sans-serif; color:{TXT}; font-size:3.05mm; line-he
 p {{ margin:0 0 2.6mm; text-align:justify; hyphens:auto }}
 ul, ol {{ margin:0 0 2.6mm; padding-left:6mm }}
 li {{ margin-bottom:1.3mm; text-align:justify }}
+.tt p, .tt li {{ text-align:left; hyphens:manual }}
 .leg {{ font-style:italic; font-size:2.9mm }}
 .etape {{ margin-bottom:2.8mm }}
 .etape b {{ font-weight:700 }}
