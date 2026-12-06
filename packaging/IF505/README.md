@@ -85,8 +85,52 @@ python3 packaging/_moteur/etiquette.py packaging/IF505
 
 Point à confirmer par le fournisseur : **la taille et l'emplacement** de l'étiquette sur la caméra (le BAT le lui demande).
 
+## Guide d'installation rapide
+
+Dossier `guide/`, version 1 du 06/12/2026, **en brouillon** : la déclaration de conformité attend le certificat CE de la C690. Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais, dans le style du guide de l'EF503.
+
+Sources : notice fournisseur de la C690 (`guide/sources/notice_fournisseur_C690.pdf`), notice du support d'angle (`guide/sources/notice_support_angle_vitre.pdf`) et fiche `C690_Specification_EN`.
+
+Pages :
+1. couverture ;
+2. garantie limitée à deux ans ;
+3. précautions d'utilisation (caméra d'intérieur, −10 °C à +55 °C, respect de la vie privée à travers une vitre) et entretien ;
+4. recyclage et déclaration de conformité UE ;
+5. contenu de l'emballage et caractéristiques ;
+6. présentation de la caméra (dessin du fournisseur, légendes traduites), voyant lumineux, carte microSD et bouton reset (5 secondes) ;
+7. installation de l'application, puis étape 1 de la connexion (branchement) ;
+8. étapes 2 et 3 : ajout par Bluetooth avec la capture de l'application (« Caméra IF505 »), caméra non détectée, nom de la caméra. La C690 ne s'appaire que par Bluetooth : pas de méthode QR code ;
+9. interface de l'application et dépannage (5 cas, d'après la FAQ du fournisseur) ;
+10. installation sur une vitre en 4 étapes illustrées, et remarque sur le double vitrage ;
+11. installation sur une table ou une surface métallique, puis **support d'angle pour vitre en option** (20°, vendu séparément) ;
+12. dos de couverture.
+
+Les dessins viennent de la notice du fournisseur, rendus sans leur texte anglais (`gs -dFILTERTEXT`), puis légendés en français et en anglais.
+
+| Fichier | Contenu |
+|---|---|
+| `guide/IF505_guide_installation_FR_EN.pdf` | PDF numérique (lecture à l'écran, site, relecture) |
+| `guide/IF505_guide_impression_CMJN.pdf` | PDF d'impression (fond perdu de 3 mm), généré seulement quand toutes les informations à confirmer sont renseignées |
+| `guide/IF505_guide_apercu.png` | Planche de toutes les pages |
+| `guide/contenu.json` | Texte de toutes les pages |
+| `guide/images/` | Dessins extraits de la notice du fournisseur, et captures « Ajouter un appareil » avec la vignette et le nom de l'IF505 |
+
+Informations encore à confirmer (en orange, à remplacer dans `contenu.json`) :
+- **déclaration de conformité** : normes appliquées et puissances Wi-Fi et Bluetooth, à reprendre du certificat CE (RED) de la C690. Il faut aussi son certificat RoHS ;
+- **Wi-Fi 5 GHz** : la C690 est bi-bande, mais le guide ne parle que du 2,4 GHz, comme la boîte. Si le 5 GHz reste actif, ses bandes et sa puissance doivent figurer dans la déclaration.
+
+Choix faits d'après la notice du fournisseur, à valider : reset de 5 secondes, appairage par Bluetooth seulement, carte microSD de 128 Go maximum (la fiche dit 256 Go, la boîte 128 Go).
+
+Pour régénérer le guide :
+
+```bash
+python3 packaging/_moteur/guide.py packaging/IF505 --brouillon   # PDF numérique et aperçu
+python3 packaging/_moteur/guide.py packaging/IF505               # + PDF d'impression si tout est confirmé
+```
+
 ## Historique
 
+- **Guide v1 (06/12/2026)** : première version du guide d'installation rapide FR/EN, en brouillon (déclaration de conformité à compléter).
 - **Étiquette v2 (06/12/2026)** : ajout du QR code de l'application (8 mm, en bas à droite, option `qr_position: "bas"`) ; l'importateur passe sur trois lignes.
 - **Étiquette v1 (06/12/2026)** : première version de l'étiquette produit, 40 × 30 mm, sans QR code ni avertissement ; alimentation DC 5 V 1 A, lot 2701DS.
 - **v3 (02/12/2026)** : 5 GHz retiré (Wi-Fi 2,4 GHz seul) ; « véhicule » retiré de la détection ; au dos, EAN à demi-hauteur et encart blanc de même taille pour le numéro de série (options `ean_hauteur: 0.5` et `emplacement_numero_serie: true`).

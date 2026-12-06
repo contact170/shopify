@@ -7,7 +7,8 @@ Usage :
 
 Le contenu est dans <dossier_produit>/guide/contenu.json : une liste de pages par langue, chaque page étant
 « couverture », « dos » ou une suite de blocs (barre, p, puces, num, etape, telephones, image, encadre,
-emballage, entretien, garantie, deee, ce, raccordement, perçage, figure (photo annotée), tel_texte (capture + texte), photo_a_venir, legende, espace).
+emballage, entretien, garantie, deee, ce, raccordement, perçage, figure (photo annotée), tel_texte (capture + texte), image_texte (illustration + texte), images (illustrations
+côte à côte), photo_a_venir, legende, espace).
 Les informations à confirmer s'écrivent entre {{…}} : elles s'affichent en orange et bloquent le PDF d'impression.
 Livrables écrits dans <dossier_produit>/guide/.
 """
@@ -90,6 +91,26 @@ def image(b, ctx):
     leg = f'<div class="leg" style="margin-top:1.5mm">{t(b["legende"])}</div>' if b.get('legende') else ''
     return (f'<div class="chk" data-nom="image" style="text-align:center;margin:{b.get("marge", "2mm 0")}">'
             f'<img src="{u(src)}" style="height:{b.get("hauteur", 40)}mm;max-width:100%;object-fit:contain">{leg}</div>')
+
+
+def image_texte(b, ctx):
+    """Une illustration à gauche (ou à droite avec « droite »: true), des blocs de texte à côté."""
+    src = b['src'] if os.path.isabs(b['src']) else os.path.join(ctx['dossier'], b['src'])
+    img = f'<div style="flex:none;width:{b.get("largeur", 28)}mm"><img src="{u(src)}" style="width:100%;display:block"></div>'
+    corps = f'<div class="tt" style="flex:1;min-width:0">{"".join(BLOCS[x["t"]](x, ctx) for x in b["blocs"])}</div>'
+    return (f'<div class="chk" data-nom="image et texte" style="display:flex;gap:{b.get("ecart", 5)}mm;align-items:center;margin:{b.get("marge", "1mm 0 2mm")}">'
+            f'{corps + img if b.get("droite") else img + corps}</div>')
+
+
+def images(b, ctx):
+    """Plusieurs illustrations côte à côte, alignées en bas, chacune avec sa légende : items = [{src, hauteur, legende}]."""
+    cells = []
+    for it in b['items']:
+        src = it['src'] if os.path.isabs(it['src']) else os.path.join(ctx['dossier'], it['src'])
+        leg = f'<div class="leg" style="margin-top:1.5mm">{t(it["legende"])}</div>' if it.get('legende') else ''
+        cells.append(f'<div style="text-align:center"><img src="{u(src)}" style="height:{it.get("hauteur", 35)}mm;display:block;margin:0 auto">{leg}</div>')
+    return (f'<div class="chk" data-nom="images" style="display:flex;justify-content:center;align-items:flex-end;gap:{b.get("ecart", 12)}mm;margin:{b.get("marge", "2mm 0")}">'
+            f'{"".join(cells)}</div>')
 
 
 def figure(b, ctx):
@@ -234,7 +255,7 @@ def photo_a_venir(b, ctx):
 BLOCS = {'barre': barre, 'p': p, 'puces': puces, 'num': num, 'etape': etape, 'telephones': telephones, 'image': image,
          'encadre': encadre, 'espace': espace, 'emballage': emballage, 'entretien': entretien, 'garantie': garantie,
          'deee': deee, 'ce': ce, 'raccordement': raccordement, 'percage': percage, 'photo_a_venir': photo_a_venir, 'figure': figure, 'tel_texte': tel_texte,
-         'legende': legende}
+         'legende': legende, 'image_texte': image_texte, 'images': images}
 
 
 # ======================================================================== pages
