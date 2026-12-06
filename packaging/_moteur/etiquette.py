@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Étiquette signalétique Daewoo à coller sur l'appareil (modèle, alimentation, date, importateur, CE, DEEE, QR).
+"""Étiquette signalétique Daewoo à coller sur l'appareil (modèle, alimentation, lot, n° de série, importateur, CE, DEEE, QR).
+Petite étiquette : « qr »: 0 retire le QR code, « avertissement »: [] retire l'avertissement, « position »: [anglais, chinois]
+précise l'emplacement sur le BAT. Les informations à confirmer s'écrivent entre {{…}} : elles bloquent les fichiers fournisseur.
 
 Usage :
   python3 etiquette.py <dossier_produit>              → dossier fournisseur + fichier d'impression + aperçu
@@ -60,14 +62,20 @@ def contenu(P, E, bat=False):
     """HTML de l'étiquette (repère : coin haut gauche, en mm)."""
     m = P['_marque']
     W, H, M = E['largeur'], E['hauteur'], E['marge_texte']
-    qr, n = qr_simple(m['application']['qr_url'], E['qr'])
+    bloc_qr = ''
+    if E.get('qr'):  # qr = 0 : pas de QR code (petite étiquette)
+        qr, n = qr_simple(m['application']['qr_url'], E['qr'])
+        bloc_qr = (f'<div style="display:flex;flex-direction:column;align-items:center;flex:none">{qr}'
+                   + T(E['qr_legende'][0], E['petit'], 500, NOIR, 1.15, 'margin-top:0.35mm;text-align:center;white-space:nowrap', nom='légende QR FR')
+                   + T(E['qr_legende'][1], E['petit'], 400, GRIS, 1.15, 'text-align:center;white-space:nowrap', nom='légende QR EN') + '</div>')
     lignes = ''.join(ligne_html(i, lab, val, opt, E, bat) for i, (lab, val, *opt) in enumerate(E['lignes']))
     imp = m['importateur']
     importateur = (f'<b style="font-weight:600">Importateur · Importer&nbsp;:</b> {imp[0]}, {", ".join(imp[1:-2])}, {imp[-2]} – {imp[-1]}')
     logos = ''.join(K.trace_svg(nm, hg, NOIR)[0] for nm, hg in E['logos'])
-    av = E['avertissement']
+    av = E.get('avertissement') or []
+    avert = ''.join(T(a, E['petit'], 400, NOIR if i == 0 else GRIS, 1.22, nom=f'avertissement {i + 1}') for i, a in enumerate(av))
     return f'''
-<div style="position:absolute;left:{M}mm;top:{M}mm;width:{W - 2 * M}mm;height:{H - 2 * M}mm;display:flex;flex-direction:column">
+<div class="etq" style="position:absolute;left:{M}mm;top:{M}mm;width:{W - 2 * M}mm;height:{H - 2 * M}mm;display:flex;flex-direction:column">
   <div style="display:flex;justify-content:space-between;align-items:center">
     {K.logo(E['logo'], P['couleurs']['rouge'])}
     {T(P['modele'], E['corps'] * 1.75, 700, NOIR, 1, nom='modèle (en-tête)')}
@@ -79,11 +87,7 @@ def contenu(P, E, bat=False):
       {T(E['designation'][1], E['corps'] * 0.92, 400, GRIS, 1.2, 'margin-bottom:0.75mm', nom='désignation EN')}
       {lignes}
     </div>
-    <div style="display:flex;flex-direction:column;align-items:center;flex:none">
-      {qr}
-      {T(E['qr_legende'][0], E['petit'], 500, NOIR, 1.15, 'margin-top:0.35mm;text-align:center;white-space:nowrap', nom='légende QR FR')}
-      {T(E['qr_legende'][1], E['petit'], 400, GRIS, 1.15, 'text-align:center;white-space:nowrap', nom='légende QR EN')}
-    </div>
+    {bloc_qr}
   </div>
   <div style="height:0.12mm;background:{NOIR};margin:1.0mm 0 0.9mm"></div>
   {T(importateur, E['petit'] * 1.05, 400, NOIR, 1.25, nom='importateur')}
@@ -91,9 +95,8 @@ def contenu(P, E, bat=False):
   <div style="display:flex;align-items:flex-end;gap:1.8mm">
     <div class="chk" data-nom="logos réglementaires" style="display:flex;gap:1.3mm;align-items:flex-end;flex:none">{logos}</div>
     <div style="display:flex;flex-direction:column;min-width:0">
-      {T(av[0], E['petit'], 400, NOIR, 1.22, nom='avertissement FR')}
-      {T(av[1], E['petit'], 400, GRIS, 1.22, nom='avertissement EN')}
-      {T(E['origine'], E['petit'] * 1.12, 600, NOIR, 1.2, 'margin-top:0.35mm', nom='origine')}
+      {avert}
+      {T(E['origine'], E['petit'] * 1.12, 600, NOIR, 1.2, 'margin-top:0.35mm' if av else '', nom='origine')}
     </div>
   </div>
 </div>'''
@@ -110,6 +113,7 @@ def page(W, H, corps, extra_css=''):
 html,body {{ margin:0; padding:0; background:#fff }}
 body {{ font-family:'Poppins',sans-serif; color:#000; -webkit-print-color-adjust:exact; print-color-adjust:exact; text-rendering:geometricPrecision }}
 .abs {{ position:absolute }}
+.etq > * {{ flex-shrink:0 }}
 </style></head><body><div style="position:relative;width:{W}mm;height:{H}mm;overflow:hidden;background:#fff">{corps}</div></body></html>'''
 
 
@@ -159,9 +163,10 @@ def bat(P, E, tmp):
             notes.append((f'Variable data: {en}', 600, 2.7, '#D4380D'))
             notes.append((f'可变数据：{cn}', 600, 2.7, '#D4380D'))
     notes += [
-        ('QR code: Daewoo Home Connect app download, do not change · 二维码：App下载链接，请勿更改', 400, 2.7, '#111'),
+        *([('QR code: Daewoo Home Connect app download, do not change · 二维码：App下载链接，请勿更改', 400, 2.7, '#111')] if E.get('qr') else []),
         ('Replaces your current label: no other logo (no China RoHS “10” logo) · 替换原标签：不要添加其他标志（不要“10”环保标志）', 400, 2.7, '#111'),
-        ('Position: on the camera body, same place as the current label · 位置：与原标签相同位置', 400, 2.7, '#111'),
+        (f'Position: {E.get("position", ["on the camera body, same place as the current label", "与原标签相同位置"])[0]} · '
+         f'位置：{E.get("position", ["", "与原标签相同位置"])[1]}', 400, 2.7, '#111'),
         ('Page 2: print-ready file, actual size · 第2页：印刷文件（1:1）', 600, 2.7, '#111'),
         ('All text converted to outlines · 文字已转曲', 400, 2.7, '#111'),
     ]
@@ -217,6 +222,13 @@ def main():
             warn.append({'face': '-', 'type': f'police de secours utilisée ({name})', 'element': '-'})
     Image.open(os.path.join(tmp, 'impression.png')).convert('RGB').save(os.path.join(out, f'{modele}_etiquette_apercu.png'), optimize=True)
 
+    n_conf = len(re.findall(r'\{\{.*?\}\}', json.dumps(E, ensure_ascii=False)))
+    if n_conf and not brouillon:
+        print(f'⛔ {n_conf} information(s) à confirmer (en orange) : dossier fournisseur et fichier d’impression NON générés.')
+        for f in (f'{modele}_etiquette_dossier_fournisseur.pdf', f'{modele}_etiquette_impression_CMJN.pdf'):
+            if os.path.exists(os.path.join(out, f)):
+                os.remove(os.path.join(out, f))
+        brouillon = True
     if not brouillon:
         print('› Planche BAT et fichiers fournisseur…')
         html, _ = bat(P, E, tmp)
@@ -243,6 +255,8 @@ def main():
         print('✓ Aucun débordement ni chevauchement détecté.')
     if not brouillon:
         print(f'Livrables écrits dans {out}')
+    elif n_conf:
+        print(f'ℹ {n_conf} information(s) à confirmer, affichées en orange.')
 
 
 if __name__ == '__main__':

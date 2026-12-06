@@ -52,8 +52,44 @@ Réponses du fournisseur intégrées :
 - **Mode vie privée** : la caméra se coupe et n'enregistre plus.
 - **Dimensions** : 56 × 56 × 42 mm, 60 g.
 
+## Étiquette produit (à coller sur la caméra)
+
+Dossier `etiquette/`, version 1 du 06/12/2026, **en brouillon** : le numéro de lot manque, donc les fichiers fournisseur ne sont pas encore générés (seul l'aperçu existe).
+
+- **Format proposé** : 40 × 30 mm, coins arrondis de 1,5 mm, au dos de la caméra, entre la grille du haut-parleur et le port USB-C. Taille et emplacement à faire confirmer au fournisseur (ou à remplacer par la taille de son étiquette actuelle).
+- **Impression** : papier blanc non imprimé, textes en noir seul (K), logo DAEWOO en rouge (C0 M88 Y88 K9).
+- **Matière demandée** : étiquette PET ou PP blanche, adhésif permanent (usage intérieur).
+- **Contenu** :
+  - logo et modèle ;
+  - désignation en français et en anglais ;
+  - alimentation DC 5 V · 1,7 W · USB-C (fiche `C690_Specification_EN`) ;
+  - lot de fabrication : **à compléter** (`{{…}}` dans `produit.json`) ;
+  - numéro de série : plage laissée en blanc, que l'usine imprime sur chaque caméra ;
+  - importateur (Liz Invest SAS, adresse et e-mail) ;
+  - marquage CE (5 mm) et poubelle barrée avec sa barre ;
+  - « Fabriqué en Chine · Made in China ».
+- **Retirés par rapport à l'EF503, faute de place** : le QR code de l'application (il figure sur la boîte et dans le guide) et l'avertissement sur la garantie.
+
+| Fichier | Contenu |
+|---|---|
+| `etiquette/IF505_etiquette_apercu.png` | Aperçu |
+| `etiquette/IF505_etiquette_dossier_fournisseur.pdf` | Généré dès que le lot est renseigné : BAT agrandi et coté avec consignes anglais/chinois, puis fichier d'impression à taille réelle |
+| `etiquette/IF505_etiquette_impression_CMJN.pdf` | Généré dès que le lot est renseigné : fichier d'impression seul, textes vectorisés |
+
+Pour régénérer l'étiquette (clé `etiquette` de `produit.json`) :
+
+```bash
+python3 packaging/_moteur/etiquette.py packaging/IF505
+```
+
+Points à confirmer :
+1. **Numéro de lot** à remplacer dans `produit.json` (ligne « Lot de fabrication · Batch »).
+2. **Puissance** : 1,7 W vient de la fiche technique. L'idéal est de reprendre la valeur du certificat CE de la C690.
+3. **Taille et emplacement** de l'étiquette sur la caméra.
+
 ## Historique
 
+- **Étiquette v1 (06/12/2026)** : première version de l'étiquette produit, 40 × 30 mm, sans QR code ni avertissement (brouillon : lot à compléter).
 - **v3 (02/12/2026)** : 5 GHz retiré (Wi-Fi 2,4 GHz seul) ; « véhicule » retiré de la détection ; au dos, EAN à demi-hauteur et encart blanc de même taille pour le numéro de série (options `ean_hauteur: 0.5` et `emplacement_numero_serie: true`).
 - **v2 (01/12/2026)** : réponses du fournisseur intégrées, nouveau gabarit avec patte de collage.
 
