@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Étiquette signalétique Daewoo à coller sur l'appareil (modèle, alimentation, lot, n° de série, importateur, CE, DEEE, QR).
-Petite étiquette : « qr »: 0 retire le QR code, « avertissement »: [] retire l'avertissement, « position »: [anglais, chinois]
-précise l'emplacement sur le BAT. Les informations à confirmer s'écrivent entre {{…}} : elles bloquent les fichiers fournisseur.
+Petite étiquette : « qr »: 0 retire le QR code, « qr_position »: "bas" le place seul en bas à droite (sans légende, origine
+sur deux lignes), « avertissement »: [] retire l'avertissement, « position »: [anglais, chinois] précise l'emplacement sur le BAT. Les informations à confirmer s'écrivent entre {{…}} : elles bloquent les fichiers fournisseur.
 
 Usage :
   python3 etiquette.py <dossier_produit>              → dossier fournisseur + fichier d'impression + aperçu
@@ -62,8 +62,10 @@ def contenu(P, E, bat=False):
     """HTML de l'étiquette (repère : coin haut gauche, en mm)."""
     m = P['_marque']
     W, H, M = E['largeur'], E['hauteur'], E['marge_texte']
-    bloc_qr = ''
-    if E.get('qr'):  # qr = 0 : pas de QR code (petite étiquette)
+    bloc_qr = qr_bas = ''
+    if E.get('qr') and E.get('qr_position') == 'bas':  # petite étiquette : QR seul, en bas à droite
+        qr_bas = qr_simple(m['application']['qr_url'], E['qr'])[0]
+    elif E.get('qr'):  # qr = 0 : pas de QR code
         qr, n = qr_simple(m['application']['qr_url'], E['qr'])
         bloc_qr = (f'<div style="display:flex;flex-direction:column;align-items:center;flex:none">{qr}'
                    + T(E['qr_legende'][0], E['petit'], 500, NOIR, 1.15, 'margin-top:0.35mm;text-align:center;white-space:nowrap', nom='légende QR FR')
@@ -74,6 +76,19 @@ def contenu(P, E, bat=False):
     logos = ''.join(K.trace_svg(nm, hg, NOIR)[0] for nm, hg in E['logos'])
     av = E.get('avertissement') or []
     avert = ''.join(T(a, E['petit'], 400, NOIR if i == 0 else GRIS, 1.22, nom=f'avertissement {i + 1}') for i, a in enumerate(av))
+    origine = E['origine'].replace(' · ', '<br>') if qr_bas else E['origine']
+    bas = f'''{T(importateur, E['petit'] * 1.05, 400, NOIR, 1.25, nom='importateur')}
+  <div style="flex:1"></div>
+  <div style="display:flex;align-items:flex-end;gap:1.8mm">
+    <div class="chk" data-nom="logos réglementaires" style="display:flex;gap:1.3mm;align-items:flex-end;flex:none">{logos}</div>
+    <div style="display:flex;flex-direction:column;min-width:0">
+      {avert}
+      {T(origine, E['petit'] * 1.12, 600, NOIR, 1.2, 'margin-top:0.35mm' if av else '', nom='origine')}
+    </div>
+  </div>'''
+    if qr_bas:  # importateur et logos à gauche, QR dans sa propre colonne (zone blanche d'au moins 4 modules autour)
+        bas = (f'<div style="flex:1 0 auto;display:flex;gap:1.2mm"><div style="flex:1;min-width:0;display:flex;flex-direction:column">{bas}</div>'
+               f'<div style="flex:none;align-self:flex-end">{qr_bas}</div></div>')
     return f'''
 <div class="etq" style="position:absolute;left:{M}mm;top:{M}mm;width:{W - 2 * M}mm;height:{H - 2 * M}mm;display:flex;flex-direction:column">
   <div style="display:flex;justify-content:space-between;align-items:center">
@@ -90,15 +105,7 @@ def contenu(P, E, bat=False):
     {bloc_qr}
   </div>
   <div style="height:0.12mm;background:{NOIR};margin:1.0mm 0 0.9mm"></div>
-  {T(importateur, E['petit'] * 1.05, 400, NOIR, 1.25, nom='importateur')}
-  <div style="flex:1"></div>
-  <div style="display:flex;align-items:flex-end;gap:1.8mm">
-    <div class="chk" data-nom="logos réglementaires" style="display:flex;gap:1.3mm;align-items:flex-end;flex:none">{logos}</div>
-    <div style="display:flex;flex-direction:column;min-width:0">
-      {avert}
-      {T(E['origine'], E['petit'] * 1.12, 600, NOIR, 1.2, 'margin-top:0.35mm' if av else '', nom='origine')}
-    </div>
-  </div>
+  {bas}
 </div>'''
 
 

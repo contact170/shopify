@@ -54,7 +54,7 @@ Réponses du fournisseur intégrées :
 
 ## Étiquette produit (à coller sur la caméra)
 
-Dossier `etiquette/`, version 1 du 06/12/2026, **prête à envoyer au fournisseur**.
+Dossier `etiquette/`, version 2 du 06/12/2026, **prête à envoyer au fournisseur**.
 
 - **Format proposé** : 40 × 30 mm, coins arrondis de 1,5 mm, au dos de la caméra, entre la grille du haut-parleur et le port USB-C. Taille et emplacement à faire confirmer au fournisseur (ou à remplacer par la taille de son étiquette actuelle).
 - **Impression** : papier blanc non imprimé, textes en noir seul (K), logo DAEWOO en rouge (C0 M88 Y88 K9).
@@ -65,10 +65,11 @@ Dossier `etiquette/`, version 1 du 06/12/2026, **prête à envoyer au fournisseu
   - alimentation DC 5 V 1 A · USB-C (confirmée par le dirigeant le 06/12/2026) ;
   - lot de fabrication 2701DS (le même que l'EF503) ;
   - numéro de série : plage laissée en blanc, que l'usine imprime sur chaque caméra ;
-  - importateur (Liz Invest SAS, adresse et e-mail) ;
+  - importateur (Liz Invest SAS, adresse et e-mail), sur trois lignes ;
   - marquage CE (5 mm) et poubelle barrée avec sa barre ;
-  - « Fabriqué en Chine · Made in China ».
-- **Retirés par rapport à l'EF503, faute de place** : le QR code de l'application (il figure sur la boîte et dans le guide) et l'avertissement sur la garantie.
+  - « Fabriqué en Chine · Made in China » ;
+  - QR code de l'application, 8 × 8 mm, en bas à droite et sans légende, faute de place. Il pointe vers le même lien que la boîte. Il a été testé : il se lit même sur une image à 150 ppp.
+- **Retiré par rapport à l'EF503, faute de place** : l'avertissement sur la garantie.
 
 | Fichier | Contenu |
 |---|---|
@@ -86,6 +87,7 @@ Point à confirmer par le fournisseur : **la taille et l'emplacement** de l'éti
 
 ## Historique
 
+- **Étiquette v2 (06/12/2026)** : ajout du QR code de l'application (8 mm, en bas à droite, option `qr_position: "bas"`) ; l'importateur passe sur trois lignes.
 - **Étiquette v1 (06/12/2026)** : première version de l'étiquette produit, 40 × 30 mm, sans QR code ni avertissement ; alimentation DC 5 V 1 A, lot 2701DS.
 - **v3 (02/12/2026)** : 5 GHz retiré (Wi-Fi 2,4 GHz seul) ; « véhicule » retiré de la détection ; au dos, EAN à demi-hauteur et encart blanc de même taille pour le numéro de série (options `ean_hauteur: 0.5` et `emplacement_numero_serie: true`).
 - **v2 (01/12/2026)** : réponses du fournisseur intégrées, nouveau gabarit avec patte de collage.
