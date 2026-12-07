@@ -161,6 +161,16 @@ Tant qu'il reste des informations à confirmer (Bluetooth), la déclaration port
 python3 packaging/_moteur/declaration.py packaging/EF503
 ```
 
+## Réponses du fournisseur du 07/12/2026
+
+- **Bluetooth** : le fournisseur n'a aucun rapport d'essai Bluetooth (« utilisé seulement pour l'appairage »). Ce n'est pas une exemption : tout émetteur radio doit respecter ETSI EN 300 328 et le rapport doit figurer dans le dossier technique. Demandé : le rapport CE du module Wi-Fi / Bluetooth (fabricant du module), ou un essai Bluetooth sur l'EF503 (Anbotek). La déclaration A4 reste en PROJET.
+- **Déclaration du fournisseur** (`conformite/DoC_fournisseur_projet_2025-02-11.docx`, projet non signé) : elle cite l'EF503 avec la CS58Q-POE, ce qui sert de preuve d'équivalence. À corriger avant signature : RoHS absente ; normes différentes des rapports (EN IEC 62368-1:2020 et EN 50665:2017 citées, alors que le rapport Anbotek est en EN 62368-1:2014+A11:2017) ; phrase d'équivalence EF503 = CS58Q-POE à ajouter ; Bluetooth absent de la description radio ; phrase tronquée ; date de février 2025. Elle ne cite que le Wi-Fi 2,4 GHz (pas d'EN 301 893) : l'EF503 n'utiliserait donc pas le 5 GHz, à faire confirmer.
+- **Adaptateur 12 V 1 A** (JinHeChuan JHC-A394, modèle probable JHC-A394120100E) :
+  - sécurité : certificat GTS GTSC20250325008-1-01 du 03/06/2025, EN IEC 62368-1:2020+A11:2020 (`conformite/Adaptateur_JHC-A394_CE-LVD_GTSC20250325008-1-01.pdf`). Rapport complet de 87 pages non versionné, à garder dans le dossier technique ;
+  - CEM : aucun certificat ni rapport (EN 55032, EN 55035, EN 61000-3-2 et -3-3). À demander ;
+  - **efficacité énergétique : non conforme en l'état**. La fiche (`conformite/Adaptateur_JHC-A394_specification_12V1A.doc`) annonce le niveau V d'Energy Star : rendement moyen de 77,76 % et 0,3 W à vide. Le règlement (UE) 2019/1782 impose pour 12 W au moins 83,3 % de rendement moyen, 73,3 % à 10 % de charge et 0,10 W au plus à vide (niveau VI). Un adaptateur de niveau V ne peut pas être vendu dans l'UE : demander un adaptateur de niveau VI avec son rapport d'essai.
+- **Photos du produit** : annoncées par le fournisseur.
+
 ## Régénérer les fichiers
 
 La boîte est décrite par `produit.json`, `gabarit.json` et `images/EF503.png`. Elle se reconstruit avec le moteur commun `packaging/_moteur/` (c'est aussi l'exemple de référence de l'agent `/boite-produit`) :
