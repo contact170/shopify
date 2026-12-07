@@ -87,7 +87,7 @@ Point à confirmer par le fournisseur : **la taille et l'emplacement** de l'éti
 
 ## Guide d'installation rapide
 
-Dossier `guide/`, version 1 du 06/12/2026, **en brouillon** : la déclaration de conformité attend le certificat CE de la C690. Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais, dans le style du guide de l'EF503.
+Dossier `guide/`, version 2 du 07/12/2026, **prête à imprimer**. Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais, dans le style du guide de l'EF503.
 
 Sources : notice fournisseur de la C690 (`guide/sources/notice_fournisseur_C690.pdf`), notice du support d'angle (`guide/sources/notice_support_angle_vitre.pdf`) et fiche `C690_Specification_EN`.
 
@@ -95,9 +95,9 @@ Pages :
 1. couverture ;
 2. garantie limitée à deux ans ;
 3. précautions d'utilisation (caméra d'intérieur, −10 °C à +55 °C, respect de la vie privée à travers une vitre) et entretien ;
-4. recyclage et déclaration de conformité UE ;
+4. recyclage et déclaration de conformité UE (normes et puissances du certificat CE de la C690) ;
 5. contenu de l'emballage et caractéristiques ;
-6. présentation de la caméra (dessin du fournisseur, légendes traduites), voyant lumineux, carte microSD et bouton reset (5 secondes) ;
+6. présentation de la caméra (dessin du fournisseur, légendes traduites), voyant lumineux, carte microSD et bouton reset (5 secondes : réglages d'usine et retour en mode de configuration réseau, « network provisioning » selon le fournisseur) ;
 7. installation de l'application, puis étape 1 de la connexion (branchement) ;
 8. étapes 2 et 3 : ajout par Bluetooth avec la capture de l'application (« Caméra IF505 »), caméra non détectée, nom de la caméra. La C690 ne s'appaire que par Bluetooth : pas de méthode QR code ;
 9. interface de l'application et dépannage (5 cas, d'après la FAQ du fournisseur) ;
@@ -110,17 +110,14 @@ Les dessins viennent de la notice du fournisseur, rendus sans leur texte anglais
 | Fichier | Contenu |
 |---|---|
 | `guide/IF505_guide_installation_FR_EN.pdf` | PDF numérique (lecture à l'écran, site, relecture) |
-| `guide/IF505_guide_impression_CMJN.pdf` | PDF d'impression (fond perdu de 3 mm), généré seulement quand toutes les informations à confirmer sont renseignées |
+| `guide/IF505_guide_impression_CMJN.pdf` | PDF d'impression : CMJN, textes vectorisés, fond perdu de 3 mm (154 × 216 mm) |
 | `guide/IF505_guide_apercu.png` | Planche de toutes les pages |
 | `guide/contenu.json` | Texte de toutes les pages |
 | `guide/images/` | Dessins extraits de la notice du fournisseur, et captures « Ajouter un appareil » avec la vignette et le nom de l'IF505 |
 
-Informations encore à confirmer (en orange, à remplacer dans `contenu.json`) :
-- **déclaration de conformité** : normes appliquées et puissances Wi-Fi et Bluetooth, à reprendre du certificat CE (RED) de la C690. Il faut aussi son certificat RoHS.
+Confirmé par le fournisseur le 07/12/2026 : reset de 5 secondes (réglages d'usine, mode « network provisioning »), ajout par Bluetooth seulement (pas de QR code), carte microSD de 128 Go testée.
 
-Wi-Fi : la C690 est bi-bande, mais le 5 GHz n'est pas mentionné, ni dans le guide ni dans la déclaration (décision du 06/12/2026, comme pour la boîte).
-
-Choix faits d'après la notice du fournisseur, à valider : reset de 5 secondes, appairage par Bluetooth seulement, carte microSD de 128 Go maximum (la fiche dit 256 Go, la boîte 128 Go).
+Wi-Fi 5 GHz : il n'est pas annoncé aux clients (boîte, caractéristiques et étapes du guide ne parlent que du 2,4 GHz, décision du 06/12/2026). En revanche, le rapport N26081405704E montre que la C690 émet en 5 GHz (5 150 – 5 250 MHz) : la bande et sa puissance figurent donc dans la déclaration de conformité, qui doit couvrir toutes les fonctions radio du produit.
 
 Pour régénérer le guide :
 
@@ -129,8 +126,34 @@ python3 packaging/_moteur/guide.py packaging/IF505 --brouillon   # PDF numériqu
 python3 packaging/_moteur/guide.py packaging/IF505               # + PDF d'impression si tout est confirmé
 ```
 
+## Déclaration UE de conformité
+
+Dossier `conformite/`, référence DoC-IF505-01 du 7 décembre 2026, signée par David Haddad pour LIZ INVEST SAS. Document A4 en français et en anglais (annexe VI de la directive RED), à garder 10 ans dans le dossier technique et à fournir sur demande.
+
+- **Certificat CE-RED** : NTEK n° N26081405702E du 28/09/2026. Il couvre la famille C691, dont la **C690** (même circuit et même module radio). Rapports : N26081405701E (CEM), N26081405703E (Bluetooth), N26081405704E (Wi-Fi 5 GHz), N26081405705E (exposition), N26081405706E (Wi-Fi 2,4 GHz), N26081405709E (sécurité EN IEC 62368-1). Les rapports complets (archive du 07/12/2026, environ 30 Mo) ne sont pas versionnés : à conserver dans le dossier technique.
+- **RoHS** : certificat NTEK N26081405708E001 du 28/09/2026 (C691, C690 en modèle additionnel), EN IEC 63000 et IEC 62321.
+- **Puissances maximales (PIRE)** : Wi-Fi 2,4 GHz 16,03 dBm ; Bluetooth 5,53 dBm ; Wi-Fi 5 GHz 12,92 dBm (canaux 36 à 48, 5 150 – 5 250 MHz).
+- **Alimentation** : la caméra est donnée pour 5 V ⎓ 1 A (rapport de sécurité), ce qui confirme l'étiquette.
+- **Adaptateur** VZ-0051000U (5 V 1 A) : certificats CE-LVD ZKS23005708 et CE-EMC SSP23080053C, rapport ErP DSP23080320-1 (règlement (UE) 2019/1782, niveau VI).
+- **Restriction 5 GHz** : la bande 5 150 – 5 350 MHz est limitée à l'intérieur dans toute l'UE. La déclaration et le guide le mentionnent. La directive RED (article 10.10) demande aussi de l'indiquer sur l'emballage : à ajouter sur la boîte.
+
+| Fichier | Contenu |
+|---|---|
+| `conformite/IF505_declaration_UE_conformite.pdf` | Déclaration UE de conformité, FR et EN |
+| `conformite/IF505_declaration_UE_apercu.png` | Aperçu |
+| `conformite/declaration.json` | Contenu de la déclaration |
+| `conformite/Certificat_CE-RED_N26081405702E_C690.pdf` / `Certificat_RoHS_N26081405708E001_C690.pdf` | Certificats du laboratoire |
+| `conformite/Adaptateur_VZ-0051000U_*.pdf` | Certificats CE et rapport ErP de l'adaptateur |
+
+Pour régénérer la déclaration :
+
+```bash
+python3 packaging/_moteur/declaration.py packaging/IF505
+```
+
 ## Historique
 
+- **Guide v2 et déclaration UE (07/12/2026)** : déclaration complétée d'après les certificats CE et RoHS de la C690 (normes, puissances, Wi-Fi 5 GHz avec restriction à l'intérieur) ; reset reformulé selon le fournisseur ; PDF d'impression généré.
 - **Guide v1 (06/12/2026)** : première version du guide d'installation rapide FR/EN, en brouillon (déclaration de conformité à compléter).
 - **Étiquette v2 (06/12/2026)** : ajout du QR code de l'application (8 mm, en bas à droite, option `qr_position: "bas"`) ; l'importateur passe sur trois lignes.
 - **Étiquette v1 (06/12/2026)** : première version de l'étiquette produit, 40 × 30 mm, sans QR code ni avertissement ; alimentation DC 5 V 1 A, lot 2701DS.
