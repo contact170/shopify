@@ -148,6 +148,8 @@ Dossier `conformite/`, référence DoC-IF505-01 du 7 décembre 2026, signée par
 | `conformite/Certificat_CE-RED_N26081405702E_C690.pdf` / `Certificat_RoHS_N26081405708E001_C690.pdf` | Certificats du laboratoire |
 | `conformite/Adaptateur_VZ-0051000U_*.pdf` | Certificats CE et rapport ErP de l'adaptateur |
 
+**Publication** : le PDF est dans les Fichiers Shopify (`DAEWOO_IF505_declaration_UE_conformite.pdf`, déposé le 07/12/2026) et listé sur la page « Déclarations de conformité UE » (`daewoo-security.fr/pages/declarations-conformite`), créée en brouillon le 07/12/2026. Le guide renvoie à cette adresse : la page doit être publiée avant la mise en vente de l'IF505. Si la déclaration change, remplacer le fichier Shopify (même nom) pour garder le lien.
+
 Pour régénérer la déclaration :
 
 ```bash
