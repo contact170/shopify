@@ -110,6 +110,8 @@ Points à faire valider par le fournisseur :
 
 Déclaration dans le guide : c'est un résumé. Il renvoie donc à la déclaration complète, publiée sur daewoo-security.fr/pages/declarations-conformite (directive RED art. 10.9), ajout du 07/12/2026. Le PDF de la déclaration EF503 y sera ajouté une fois ses informations complétées.
 
+Fichier pour l'usine : `guide/EF503_guide_dossier_fournisseur.pdf` (fiche d'impression anglais / chinois et fichier d'impression), généré automatiquement dès que la puissance Bluetooth est renseignée dans `guide/contenu.json`. Demande envoyée au fournisseur : `message_fournisseur.md`.
+
 Corrections par rapport au guide de la W512MW : numéros de directives (2012/30/EU et 2015/65/EU dans la W512MW), produits cités (IP501 et EP501), bande et puissance d'émission ajoutées.
 
 | Fichier | Contenu |

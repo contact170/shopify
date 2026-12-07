@@ -2,7 +2,8 @@
 """Guide d'installation rapide Daewoo (livret A5, français + anglais), sur le modèle du guide W512MW.
 
 Usage :
-  python3 guide.py <dossier_produit>              → PDF numérique + PDF d'impression (fond perdu 3 mm, CMJN) + aperçus
+  python3 guide.py <dossier_produit>              → PDF numérique + PDF d'impression (fond perdu 3 mm, CMJN) + dossier fournisseur
+                                                   (fiche d'impression anglais / chinois suivie du PDF d'impression) + aperçus
   python3 guide.py <dossier_produit> --brouillon  → PDF numérique et aperçus seulement
 
 Le contenu est dans <dossier_produit>/guide/contenu.json : une liste de pages par langue, chaque page étant
@@ -12,7 +13,7 @@ côte à côte), photo_a_venir, legende, espace).
 Les informations à confirmer s'écrivent entre {{…}} : elles s'affichent en orange et bloquent le PDF d'impression.
 Livrables écrits dans <dossier_produit>/guide/.
 """
-import json, os, re, sys, tempfile
+import datetime, json, os, re, sys, tempfile
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -348,6 +349,103 @@ def html_langue(pages, ctx, b):
     return ''.join(out)
 
 
+MAG = '#EC008C'
+ANNO = "Poppins, 'Noto Sans SC', sans-serif"
+
+
+def gris_en_noir(src, dst):
+    """Passe les couleurs neutres (R = V = B) du PDF de Chromium en niveaux de gris : Ghostscript les convertit
+    ensuite en noir seul (K), alors que les couleurs passent par le profil ICC. Le texte noir et gris
+    s'imprime ainsi sur une seule plaque (pas de flou de repérage). Les images ne sont pas modifiées."""
+    try:
+        import pikepdf
+    except ImportError:
+        print('  ⚠ pikepdf absent (pip install pikepdf) : texte noir laissé en quadrichromie')
+        return src
+    pdf = pikepdf.open(src)
+    vus = set()
+
+    def neutres(obj):
+        ops = []
+        for operands, op in pikepdf.parse_content_stream(obj):
+            if str(op) in ('rg', 'RG') and len(operands) == 3:
+                v = [float(x) for x in operands]
+                if max(v) - min(v) < 0.002:
+                    op = pikepdf.Operator('g' if str(op) == 'rg' else 'G')
+                    operands = [round(sum(v) / 3, 4)]
+            ops.append(pikepdf.ContentStreamInstruction(operands, op))
+        return pikepdf.unparse_content_stream(ops)
+
+    def formes(res):
+        for xo in ((res or {}).get('/XObject') or {}).values():
+            if xo.get('/Subtype') == '/Form' and xo.objgen not in vus:
+                vus.add(xo.objgen)
+                xo.write(neutres(xo))
+                formes(xo.get('/Resources'))
+
+    for page in pdf.pages:
+        page.obj.Contents = pdf.make_stream(neutres(page))
+        formes(page.obj.get('/Resources'))
+    pdf.save(dst)
+    return dst
+
+
+def bat(P, contenu, tmp, vignettes):
+    """Fiche d'impression pour le fournisseur (A4 paysage, anglais / chinois) : vignettes des pages et consignes."""
+    n = len(vignettes)
+    par_ligne = (n + 1) // 2
+    x0, larg = 15.0, 267.0
+    gap = 3.0
+    vw = (larg - (par_ligne - 1) * gap) / par_ligne
+    vh = vw * H / W
+    langues = {'fr': ('French', '法语'), 'en': ('English', '英语')}
+    blocs, debut, y = [], 1, 30.0
+    for lg in contenu['langues']:
+        nb = len(contenu[lg])
+        en, cn = langues.get(lg, (lg, lg))
+        blocs.append(f'<div class="abs" style="left:{x0}mm;top:{y}mm;font-size:2.9mm;font-weight:600">{en} · {cn} — pages {debut}–{debut + nb - 1}</div>')
+        for i in range(nb):
+            k = debut - 1 + i
+            x = x0 + (i % par_ligne) * (vw + gap)
+            yy = y + 4.5 + (i // par_ligne) * (vh + 6)
+            blocs.append(f'<img class="abs" src="{u(vignettes[k])}" style="left:{x}mm;top:{yy}mm;width:{vw}mm;height:{vh}mm;outline:0.2mm solid #9AA3B2">'
+                         f'<div class="abs" style="left:{x}mm;top:{yy + vh + 0.8}mm;width:{vw}mm;text-align:center;font-size:2.4mm;color:#555">{k + 1}</div>')
+        y += 4.5 + ((nb + par_ligne - 1) // par_ligne) * (vh + 6) + 2
+        debut += nb
+    version = contenu.get('version')
+    titre = (f'<div class="abs" style="left:{x0}mm;top:9mm;font-size:5mm;font-weight:600">DAEWOO {P["modele"]} — QUICK INSTALLATION GUIDE · 快速安装指南</div>'
+             f'<div class="abs" style="left:{x0}mm;top:16.5mm;font-size:2.9mm;color:#555">'
+             + (f'Version {version} — ' if version else '') + f'{P["_date_en"]} · ' + (f'第{version}版 · ' if version else '')
+             + 'Booklet to put in each box · 每盒放入一本说明书</div>')
+    tot = sum(len(contenu[lg]) for lg in contenu['langues'])
+    fin, fin_1 = tot + 1, len(contenu[contenu['langues'][0]])
+    notes = [
+        ('Finished size · 成品尺寸：A5, 148 × 210 mm, portrait · A5竖版', 400),
+        (f'Pages · 页数：{tot} pages including cover · 共{tot}页（含封面）', 400),
+        ('Binding · 装订：saddle stitch, 2 staples · 骑马钉，2个钉', 400),
+        ('Printing · 印刷：4-colour CMYK, both sides · 四色印刷，双面', 400),
+        ('Paper · 纸张：matt coated paper 105–128 g/m², cover in the same paper · 105–128克哑粉纸，封面同纸', 400),
+        (f'Page order · 页序：page 1 = front cover, page {tot} = back cover · 第1页为封面，第{tot}页为封底', 400),
+        *([(f'One single booklet in this exact page order: page {fin_1 + 1} (English cover) is inside the booklet · '
+            f'一本说明书，严格按此页序：第{fin_1 + 1}页（英文封面）在册子中间', 600)] if len(contenu['langues']) > 1 else []),
+        ('This guide replaces your manual: do not add another manual, logo or company name · 本说明书替换原说明书：请勿另加说明书、标志或公司名称', 600),
+        ('All text converted to outlines, do not change anything · 文字已转曲，请勿修改', 400),
+        (f'Pages 2–{fin} of this PDF: print-ready file, {W + 6:g} × {H + 6:g} mm per page (A5 + 3 mm bleed) · '
+         f'本PDF第2–{fin}页：印刷文件，每页{W + 6:g} × {H + 6:g} mm（含3mm出血）', 600),
+    ]
+    ny = y + 2
+    lignes = ''.join(f'<div style="font-weight:{wt};margin-bottom:1.3mm">{t_}</div>' for t_, wt in notes)
+    cart = f'<div class="abs" style="left:{x0}mm;top:{ny}mm;width:{larg}mm;box-sizing:border-box;border:0.2mm solid #111;padding:3mm 4mm 2mm;font-size:2.75mm">{lignes}</div>'
+    css_cjk = K.cjk_css(''.join(t_ for t_, _ in notes) + '快速安装指南第版每盒放入一本说明书法语英语', tmp)
+    polices = ''.join(f"@font-face{{font-family:'Poppins';font-weight:{wt};src:url('{u(os.path.join(K.A, 'polices', f'poppins-latin-{wt}-normal.woff2'))}') format('woff2');}}"
+                      for wt in (400, 600))
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><style>{polices}{css_cjk}'
+            '@page { size:297mm 210mm; margin:0 } html,body { margin:0; padding:0; background:#fff }'
+            f'body {{ font-family:{ANNO}; color:#111; line-height:1.35; -webkit-print-color-adjust:exact; print-color-adjust:exact }}'
+            '.abs { position:absolute }</style></head><body>'
+            f'<div style="position:relative;width:297mm;height:210mm;overflow:hidden">{titre}{"".join(blocs)}{cart}</div></body></html>'), ny
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -397,14 +495,29 @@ def main():
         pdf_imp = os.path.join(out, f'{modele}_guide_impression_CMJN.pdf')
         if n_conf:
             print(f'⛔ PDF d’impression NON généré : {n_conf} information(s) encore « à confirmer » (en orange).')
-            if os.path.exists(pdf_imp):
-                os.remove(pdf_imp)
+            for f in (pdf_imp, os.path.join(out, f'{modele}_guide_dossier_fournisseur.pdf')):
+                if os.path.exists(f):
+                    os.remove(f)
         else:
             print('› Version impression (fond perdu 3 mm, CMJN)…')
             rendre(3, 'impression')
+            src = gris_en_noir(os.path.join(tmp, 'impression.pdf'), os.path.join(tmp, 'impression_gris.pdf'))
             K.run(['gs', '-q', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite', '-sColorConversionStrategy=CMYK',
                    '-sProcessColorModel=DeviceCMYK', '-dCompatibilityLevel=1.6', '-dNoOutputFonts',
-                   f'-sOutputFile={pdf_imp}', os.path.join(tmp, 'impression.pdf')])
+                   f'-sOutputFile={pdf_imp}', src])
+            print('› Dossier fournisseur (fiche d’impression anglais / chinois + fichier d’impression)…')
+            for f in os.listdir(tmp):
+                if f.startswith('vignette-'):
+                    os.remove(os.path.join(tmp, f))
+            K.run(['pdftoppm', '-r', '110', '-png', pdf_num, os.path.join(tmp, 'vignette')])
+            vignettes = sorted(os.path.join(tmp, f) for f in os.listdir(tmp) if f.startswith('vignette-'))
+            P['_date_en'] = datetime.date.today().strftime('%d %b %Y')
+            html, _ = bat(P, contenu, tmp, vignettes)
+            open(os.path.join(tmp, 'bat.html'), 'w', encoding='utf-8').write(html)
+            K.run(['node', os.path.join(K.MOTEUR, 'outils.js'), 'pdf', os.path.join(tmp, 'bat.html'), os.path.join(tmp, 'bat'), '297', '210', '1.5'])
+            K.run(['gs', '-q', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite', '-sColorConversionStrategy=CMYK',
+                   '-sProcessColorModel=DeviceCMYK', '-dCompatibilityLevel=1.6', '-dNoOutputFonts',
+                   f'-sOutputFile={os.path.join(out, f"{modele}_guide_dossier_fournisseur.pdf")}', os.path.join(tmp, 'bat.pdf'), pdf_imp])
 
     print(f'\nAperçu : {out}/{modele}_guide_apercu.png')
     if n_conf:

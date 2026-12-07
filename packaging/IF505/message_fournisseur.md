@@ -99,3 +99,30 @@ Daewoo Security (Liz Invest SAS)
 
 [姓名]
 Daewoo Security（Liz Invest SAS）
+
+---
+
+## Envoi du guide définitif (07/12/2026)
+
+**Subject: Daewoo IF505 (C690) — final quick installation guide, print-ready**
+
+Hello,
+
+Thank you for your answers. Please find attached the final quick installation guide for the IF505: `IF505_guide_dossier_fournisseur.pdf`.
+
+- Page 1: printing specifications (English and Chinese) and an overview of all pages.
+- Pages 2 to 25: the print-ready file (A5, 24 pages, CMYK, 3 mm bleed, text converted to outlines).
+
+Please note:
+
+1. It is **one single booklet of 24 pages**, saddle-stitched, printed in the exact page order of the file. Page 13 (the English cover) is inside the booklet: this is intended.
+2. Please put one booklet in each box, **instead of your own manual**. Please do not add any other manual, logo or company name.
+3. The reset text now says "network provisioning", as you suggested.
+4. Please send us a **signed letter on your company letterhead** confirming that the IF505 is identical to the C690 tested by NTEK (same hardware, same radio module, same firmware except for the branding). We need it for our EU technical file.
+5. Before mass production, please send us a photo of the printed booklet (cover and pages 12–13) for approval.
+
+Thank you,
+Best regards,
+
+[Name]
+Daewoo Security (Liz Invest SAS)

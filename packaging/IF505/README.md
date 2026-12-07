@@ -110,7 +110,8 @@ Les dessins viennent de la notice du fournisseur, rendus sans leur texte anglais
 | Fichier | Contenu |
 |---|---|
 | `guide/IF505_guide_installation_FR_EN.pdf` | PDF numérique (lecture à l'écran, site, relecture) |
-| `guide/IF505_guide_impression_CMJN.pdf` | PDF d'impression : CMJN, textes vectorisés, fond perdu de 3 mm (154 × 216 mm) |
+| `guide/IF505_guide_dossier_fournisseur.pdf` | **À envoyer à l'usine** : fiche d'impression anglais / chinois (A5, 24 pages, piqûre à cheval 2 agrafes, papier couché mat 105–128 g/m², ordre des pages), puis le fichier d'impression |
+| `guide/IF505_guide_impression_CMJN.pdf` | PDF d'impression : CMJN, textes vectorisés, texte noir en noir seul, fond perdu de 3 mm (154 × 216 mm) |
 | `guide/IF505_guide_apercu.png` | Planche de toutes les pages |
 | `guide/contenu.json` | Texte de toutes les pages |
 | `guide/images/` | Dessins extraits de la notice du fournisseur, et captures « Ajouter un appareil » avec la vignette et le nom de l'IF505 |
@@ -158,6 +159,7 @@ python3 packaging/_moteur/declaration.py packaging/IF505
 
 ## Historique
 
+- **Guide v2 définitif (07/12/2026)** : adresse de la déclaration complète ajoutée, texte noir en noir seul dans le fichier d'impression, dossier fournisseur créé. Reliure validée par le dirigeant : un seul livret de 24 pages (couverture anglaise au milieu, comme le W512MW).
 - **Déclaration UE (07/12/2026, mise à jour)** : retrait du nom de l'usine et du modèle d'origine ; seule LIZ INVEST SAS figure comme fabricant.
 - **Guide v2 et déclaration UE (07/12/2026)** : déclaration complétée d'après les certificats CE et RoHS de la C690 (normes, puissances, Wi-Fi 5 GHz avec restriction à l'intérieur) ; reset reformulé selon le fournisseur ; PDF d'impression généré.
 - **Guide v1 (06/12/2026)** : première version du guide d'installation rapide FR/EN, en brouillon (déclaration de conformité à compléter).
