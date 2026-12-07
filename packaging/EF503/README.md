@@ -108,6 +108,8 @@ Points à faire valider par le fournisseur :
 - **Bluetooth** : l'EF503 s'ajoute par Bluetooth, mais aucun des rapports CE ne teste le Bluetooth (seul le Wi-Fi 2,4 et 5 GHz l'est). Demander le rapport d'essai Bluetooth (ETSI EN 300 328) et la puissance maximale en dBm, à reporter dans le guide et dans la déclaration ;
 - emplacement du lecteur microSD : le guide parle d'une trappe vissée, d'après la photo. À vérifier sur un échantillon.
 
+Déclaration dans le guide : c'est un résumé. Il renvoie donc à la déclaration complète, publiée sur daewoo-security.fr/pages/declarations-conformite (directive RED art. 10.9), ajout du 07/12/2026. Le PDF de la déclaration EF503 y sera ajouté une fois ses informations complétées.
+
 Corrections par rapport au guide de la W512MW : numéros de directives (2012/30/EU et 2015/65/EU dans la W512MW), produits cités (IP501 et EP501), bande et puissance d'émission ajoutées.
 
 | Fichier | Contenu |

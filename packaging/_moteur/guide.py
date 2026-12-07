@@ -195,6 +195,7 @@ def ce(b, ctx):
             f'<div style="flex:1"><p style="margin:0 0 1.5mm">{t(b["texte"])}</p>{lignes}</div></div>'
             + normes_html(b['normes']) +
             f'<p class="chk">{t(b["radio"])}</p>'
+            + (f'<p class="chk">{t(b["complet"])}</p>' if b.get('complet') else '') +
             f'<p class="chk" style="margin-bottom:0">{t(b["signataire"])}</p>'
             f'<img class="chk" data-nom="signature" src="{u(sig)}" style="height:18mm;width:auto;align-self:flex-start;margin:0.5mm 0 0.5mm 2mm">'
             f'<p class="chk" style="margin-top:0">{t(b["date"])}</p>')

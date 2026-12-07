@@ -117,6 +117,8 @@ Les dessins viennent de la notice du fournisseur, rendus sans leur texte anglais
 
 Confirmé par le fournisseur le 07/12/2026 : reset de 5 secondes (réglages d'usine, mode « network provisioning »), ajout par Bluetooth seulement (pas de QR code), carte microSD de 128 Go testée.
 
+Déclaration dans le guide (pages 4 et 16) : c'est un résumé. Il renvoie donc à la déclaration complète, publiée sur daewoo-security.fr/pages/declarations-conformite (directive RED art. 10.9), ajout du 07/12/2026.
+
 Wi-Fi 5 GHz : il n'est pas annoncé aux clients (boîte, caractéristiques et étapes du guide ne parlent que du 2,4 GHz, décision du 06/12/2026). En revanche, le rapport N26081405704E montre que la C690 émet en 5 GHz (5 150 – 5 250 MHz) : la bande et sa puissance figurent donc dans la déclaration de conformité, qui doit couvrir toutes les fonctions radio du produit.
 
 Pour régénérer le guide :
