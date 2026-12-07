@@ -944,3 +944,34 @@ Copie « Configurateur Noël accueil 04122026 (Claude) » (210757714260), faite
   la remise habituelle du configurateur reste (464,60 € avec le code du palier
   700 € → −15 %). Pas de cumul entre la remise du configurateur et celle de
   Noël : c'est la remise totale qui s'applique, comme prévu.
+
+### Fin de la rupture W512MW (07/12)
+
+Réception des caméras W512MW annoncée pour le mardi 8 décembre : demande du
+dirigeant de retirer partout les informations de rupture W512MW, en gardant
+celles de la gamme Élite (WDS502Z, expédition entre le 15 et le 20 décembre).
+
+- Boutique (effet immédiat, sans publication de thème) : métachamps
+  `custom.dispo_titre` / `custom.dispo_texte` supprimés sur les 10 produits
+  W512MW (caméra, caméra du configurateur, Sécurité Intégrale, Panorama,
+  Panorama Duo, Vigilia Sécurité Renforcée, VIG506, VIG507, AM343, AM353).
+  Textes d'origine sauvegardés dans
+  `theme/rupture-w512mw-2026/metachamps-retires-07122026.md`. Les 12 produits
+  Élite et leur fenêtre de confirmation sont inchangés.
+- Thème : aucune modification nécessaire (encadré des fiches, ligne du panier
+  et pastilles des cartes lisent ces métachamps). Seule mention écrite en dur :
+  la légende par défaut des paliers dans `sections/bf-collection.liquid`, sur
+  l'ancienne page Black Friday, qui redirige désormais (non visible).
+- Configurateur Lovable (commit `ec61275`, 3 fichiers, à publier par le
+  dirigeant) : retrait de la mention de rupture de la W512MW dans le catalogue,
+  du badge et de la phrase de rupture dans le quiz, et des 3 messages de
+  l'ancienne section des packs Black Friday. Messages Élite (contacteur de
+  garage) conservés ; 12 tests réussis.
+- Fiche Notion de Franck : partie 1 bis réécrite (W512MW de nouveau en stock,
+  exception des packs Élite), mentions retirées de l'introduction et des
+  parties 1 ter, 4 et 4 bis. À resynchroniser dans Chatbase.
+- Contrôle en ligne : plus aucune mention de rupture W512MW sur Offres du
+  moment, la caméra, les 7 packs concernés, la page des packs et l'accueil ;
+  message Élite toujours présent sur PA570, Starter Élite et WDS502Z.
+- À faire à la réception : remettre le stock réel de la W512MW dans Shopify
+  (673 unités affichées depuis le 25/11).
