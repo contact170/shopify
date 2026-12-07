@@ -59,3 +59,77 @@ Amazon et achats d'accessoires ou de centrales seuls.
 
 Le 15 décembre, avant l'envoi : écarter les commandes remboursées, annulées ou
 en cours de retour, et celles livrées depuis moins de 14 jours.
+
+
+## Point au 07/12/2026 (commandes du 20/11 13h45 au 01/12 9h, fin de l'offre)
+
+Les 14 commandes des points précédents restent valables (aucune annulée,
+remboursée ni retournée au 07/12). #202221295 reste écartée (remboursée).
+Les étiquettes `bon-bf-*` n'ont pas été posées sur les nouvelles commandes.
+
+Nouvelles commandes éligibles (44) :
+
+| Commande | Date (Paris) | Pack | Référence | Bon | Expédiée |
+|---|---|---|---|---|---|
+| #202221403 | 20/11 14h04 | Panorama, Vigilia + | PK-PAN-VIGP | 50 € | 20/11 |
+| #202221407 | 20/11 18h07 | Essentiel, Vigilia + | PK-ESS-VIGP | 30 € | 23/11 |
+| #202221410 | 20/11 19h20 | Essentiel, Vigilia | PK-ESS-VIG | 30 € | 23/11 |
+| #202221419 | 21/11 06h36 | Sécurité Intégrale, Vigilia | PK-PSI-VIG | 50 € | 23/11 |
+| #202221421 | 21/11 12h06 | Vision Duo Solaire, Vigilia + | PK-VDS-VIGP | 70 € | 23/11 |
+| #202221423 | 21/11 12h42 | Sécurité Intégrale, Touch XL | PK-PSI-AM302 | 50 € | 23/11 |
+| #202221428 | 21/11 16h59 | Essentiel, Vigilia | PK-ESS-VIG | 30 € | 23/11 |
+| #202221457 | 22/11 21h16 | Panorama Duo, Vigilia + | PK-PDU-VIGP | 70 € | 23/11 |
+| #202221458 | 22/11 21h17 | Sécurité Intégrale, Vigilia + | PK-PSI-VIGP | 50 € | 23/11 |
+| #202221462 | 22/11 23h06 | Essentiel, Vigilia | PK-ESS-VIG | 30 € | 23/11 |
+| #202221484 | 23/11 19h02 | Sécurité Intégrale, Vigilia + | PK-PSI-VIGP | 50 € | 24/11 |
+| #202221486 | 23/11 19h55 | Vision Duo Solaire, Vigilia + | PK-VDS-VIGP | 70 € | 24/11 |
+| #202221496 | 24/11 10h34 | Essentiel, Vigilia + | PK-ESS-VIGP | 30 € | 24/11 |
+| #202221498 | 24/11 11h35 | Panorama, Touch | PK-PAN-AM301 | 50 € | 24/11 |
+| #202221508 | 24/11 20h18 | Panorama Duo, Vigilia + | PK-PDU-VIGP | 70 € | 25/11 |
+| #202221510 | 24/11 22h12 | Vision Duo Solaire, Vigilia | PK-VDS-VIG | 70 € | 25/11 |
+| #202221520 | 25/11 13h57 | Vision Duo Solaire, Vigilia | PK-VDS-VIG | 70 € | 25/11 |
+| #202221526 | 25/11 18h13 | Panorama, Touch | PK-PAN-AM301 | 50 € | 27/11 |
+| #202221527 | 25/11 18h44 | Essentiel, Vigilia | PK-ESS-VIG | 30 € | 26/11 |
+| #202221542 | 26/11 17h30 | Panorama, Vigilia + | PK-PAN-VIGP | 50 € | 27/11 |
+| #202221551 | 26/11 20h00 | Vision Duo, Vigilia + | PK-VDU-VIGP | 50 € | 27/11 |
+| #202221555 | 26/11 21h10 | Vision Duo Solaire, Vigilia | PK-VDS-VIG | 70 € | 27/11 |
+| #202221557 | 26/11 21h54 | Vision Duo Solaire, Vigilia + | PK-VDS-VIGP | 70 € | 27/11 |
+| #202221569 | 27/11 11h54 | Essentiel, Vigilia | PK-ESS-VIG | 30 € | 27/11 |
+| #202221577 | 27/11 14h53 | Panorama, Vigilia | PK-PAN-VIG | 50 € | 27/11 |
+| #202221630 | 28/11 18h13 | Essentiel, Vigilia + | PK-ESS-VIGP | 30 € | 30/11 |
+| #202221637 | 29/11 07h32 | Vision Duo, Vigilia + | PK-VDU-VIGP | 50 € | 30/11 |
+| #202221640 | 29/11 09h38 | Essentiel, Vigilia | PK-ESS-VIG | 30 € | 30/11 |
+| #202221650 | 29/11 12h55 | Sécurité Intégrale, Vigilia | PK-PSI-VIG | 50 € | 30/11 |
+| #202221651 | 29/11 13h00 | Panorama, Vigilia + | PK-PAN-VIGP | 50 € | 30/11 |
+| #202221657 | 29/11 16h08 | Panorama, Vigilia | PK-PAN-VIG | 50 € | 30/11 |
+| #202221660 | 29/11 17h15 | Sécurité Intégrale, Vigilia + | PK-PSI-VIGP | 50 € | 30/11 |
+| #202221661 | 29/11 17h26 | Essentiel, Vigilia | PK-ESS-VIG | 30 € | 30/11 |
+| #202221667 | 29/11 18h46 | Sécurité Intégrale, Vigilia | PK-PSI-VIG | 50 € | non |
+| #202221675 | 29/11 20h40 | Vision Duo, Vigilia | PK-VDU-VIG | 50 € | 30/11 |
+| #202221677 | 29/11 21h05 | Essentiel, Vigilia | PK-ESS-VIG | 30 € | 30/11 |
+| #202221681 | 29/11 22h08 | Sécurité Intégrale, Vigilia | PK-PSI-VIG | 50 € | 30/11 |
+| #202221683 | 29/11 23h11 | Essentiel, Vigilia | PK-ESS-VIG | 30 € | 30/11 |
+| #202221691 | 30/11 10h51 | Essentiel, Vigilia + | PK-ESS-VIGP | 30 € | 30/11 |
+| #202221713 | 30/11 19h39 | Essentiel, Vigilia + | PK-ESS-VIGP | 30 € | 01/12 |
+| #202221716 | 30/11 20h16 | Sécurité Intégrale, Vigilia | PK-PSI-VIG | 50 € | 01/12 |
+| #202221723 | 30/11 21h06 | Sécurité Intégrale, Vigilia | PK-PSI-VIG | 50 € | 01/12 |
+| #202221726 | 30/11 21h49 | Essentiel, Vigilia | PK-ESS-VIG | 30 € | 01/12 |
+| #202221727 | 30/11 21h57 | Panorama, Touch | PK-PAN-AM301 | 50 € | 01/12 |
+
+**Total au 07/12 : 58 commandes, 59 bons, 2 790 €** (18 × 30 €, 31 × 50 €,
+10 × 70 €).
+
+Non éligibles : 9 commandes du Pack Ultime (sans bon d'achat, du 27/11 au
+01/12), commandes du configurateur, Amazon, accessoires ou centrales seuls.
+
+À trancher avant l'envoi du 15/12 :
+- #202221667 (29/11, Sécurité Intégrale) n'est pas expédiée au 07/12 (caméra
+  W512MW attendue) ;
+- 19 commandes expédiées le 30/11 ou le 01/12 (et #202221667) n'auront pas
+  forcément 14 jours de livraison le 15/12 (Shopify ne connaît pas les dates
+  de livraison) : 790 € de bons. Envoi le 15/12 avec les autres ou vers le
+  18/12.
+
+Fichier d'envoi (commande, e-mail du client, montant) : CSV provisoire du
+07/12 remis au dirigeant ; version définitive programmée le 15/12 à 8h.
+Il n'est jamais enregistré dans le dépôt.
