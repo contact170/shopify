@@ -1,26 +1,28 @@
 # Message au fournisseur — EF503 (CS58Q-POE)
 
-Demande du 07/12/2026 : dernières informations avant le guide d'installation définitif.
+## Envoi du guide définitif (07/12/2026)
 
-## English
-
-**Subject: Daewoo EF503 (CS58Q-POE) — Bluetooth output power needed for the user manual**
+**Subject: Daewoo EF503 (CS58Q-POE) — final quick installation guide, print-ready**
 
 Hello,
 
-Our quick installation guide for the EF503 is ready. Before we send you the final print-ready file, we need one last piece of information, and a few documents for our EU technical file:
+Thank you for the Bluetooth specification. Please find attached the final quick installation guide for the EF503: `EF503_guide_dossier_fournisseur.pdf`.
 
-1. **Bluetooth output power.** Please give the maximum Bluetooth output power of the camera in dBm (EIRP) and its frequency range. European law (Radio Equipment Directive 2014/53/EU) requires this value in the user manual: we cannot print the manual without it.
+- Page 1: printing specifications (English and Chinese) and an overview of all pages.
+- Pages 2 to 25: the print-ready file (A5, 24 pages, CMYK, 3 mm bleed, text converted to outlines).
 
-2. **Bluetooth test report.** The CE report you sent (Anbotek AT18220WC300101) only tests the Wi-Fi radio. Please send the Bluetooth test report (ETSI EN 300 328), or the CE certificate of the Bluetooth module used in the camera.
+Please note:
 
-3. **Equivalence letter.** The name EF503 is not on the CE and RoHS certificates. Please send a signed letter on your company letterhead confirming that the EF503 is identical to the CS58Q-POE (same hardware, same radio modules, same firmware except for the branding).
+1. It is **one single booklet of 24 pages**, saddle-stitched, printed in the exact page order of the file. Page 13 (the English cover) is inside the booklet: this is intended.
+2. Please put one booklet in each box, **instead of your own manual**. Please do not add any other manual, logo or company name.
+3. Before mass production, please send us a photo of the printed booklet (cover and pages 12–13) for approval.
 
-4. **5 GHz Wi-Fi.** The certificate also covers 5 GHz Wi-Fi. Please confirm whether the EF503 can use 5 GHz Wi-Fi. If it can, please give the 5 GHz frequency bands and the maximum output power (dBm, EIRP).
+We still need the following documents for our EU technical file:
 
-5. **microSD card slot.** Please confirm where the microSD card slot is (behind a screwed cover?) and send a photo.
-
-As soon as we receive the Bluetooth output power, we will send you the final manual as a print-ready file. Please put our manual in each box instead of your own manual.
+4. **Bluetooth test report.** The CE report you sent (Anbotek AT18220WC300101) only tests the Wi-Fi radio. Please send the Bluetooth test report (ETSI EN 300 328), or the CE certificate of the Bluetooth module used in the camera. The specification sheet gives the output power, but it does not replace a test report.
+5. **Equivalence letter.** The name EF503 is not on the CE and RoHS certificates. Please send a signed letter on your company letterhead confirming that the EF503 is identical to the CS58Q-POE (same hardware, same radio modules, same firmware except for the branding).
+6. **5 GHz Wi-Fi.** The certificate also covers 5 GHz Wi-Fi. Please confirm whether the EF503 can use 5 GHz Wi-Fi. If it can, please give the 5 GHz frequency bands and the maximum output power (dBm, EIRP).
+7. **microSD card slot.** The guide shows the microSD card slot behind a screwed cover. Please confirm it, with a photo.
 
 Thank you,
 Best regards,

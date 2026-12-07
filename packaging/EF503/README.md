@@ -78,7 +78,7 @@ Historique de l'étiquette :
 
 ## Guide d'installation rapide
 
-Dossier `guide/`, version 4 du 06/12/2026. Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais. La structure et le style (bleu marine) reprennent le guide de la W512MW.
+Dossier `guide/`, version 5 du 07/12/2026, **prête à imprimer**. Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais. La structure et le style (bleu marine) reprennent le guide de la W512MW.
 
 Pages :
 1. couverture ;
@@ -99,24 +99,25 @@ Déclaration de conformité UE (page 4) :
 - **RoHS** : certificat Anbotek AT18300RC300272 (10/04/2023, rapport 18300RC30027201), même famille CS58Q dont CS58Q-POE, copié dans `conformite/`.
 - **Directives** : 2014/53/UE (RED) et RoHS 2011/65/UE modifiée par (UE) 2015/863. La sécurité et la compatibilité électromagnétique d'un équipement radio relèvent des articles 3.1 a et 3.1 b de la RED : les directives 2014/35/UE et 2014/30/UE ne sont donc plus citées à part.
 - **Normes** : celles du certificat, classées par article. Les normes Wi-Fi 5 GHz (EN 301 893, EN 300 440) ne sont pas citées, car l'EF503 est vendue en Wi-Fi 2,4 GHz seulement.
-- **Radio** : 2 400 – 2 483,5 MHz. Wi-Fi : 18,53 dBm PIRE au maximum (annexe du certificat). Bluetooth : puissance à obtenir du fournisseur.
+- **Radio** : 2 400 – 2 483,5 MHz. Wi-Fi : 18,53 dBm PIRE au maximum (annexe du certificat). Bluetooth 5.2 : 10 dBm au maximum, d'après la fiche du module radio envoyée par le fournisseur le 07/12/2026 (`conformite/Fiche_module_Bluetooth_EF503.png`, valeur typique 5 dBm). C'est la puissance de sortie du module, pas une PIRE mesurée par un laboratoire.
 - **Signature** : David Haddad, pour LIZ INVEST SAS, datée du 4 décembre 2026.
 
 Points à faire valider par le fournisseur :
 - le nom EF503 ne figure pas sur le certificat. Demander l'ajout d'EF503 à la liste des modèles, ou une attestation d'équivalence EF503 = CS58Q-POE, à garder dans le dossier technique ;
 - le certificat couvre aussi le Wi-Fi 5 GHz. Si l'EF503 peut s'en servir, il faut ajouter ses bandes et ses puissances au guide ;
-- **Bluetooth** : l'EF503 s'ajoute par Bluetooth, mais aucun des rapports CE ne teste le Bluetooth (seul le Wi-Fi 2,4 et 5 GHz l'est). Demander le rapport d'essai Bluetooth (ETSI EN 300 328) et la puissance maximale en dBm, à reporter dans le guide et dans la déclaration ;
+- **Bluetooth** : la puissance est connue (fiche du module, 07/12/2026), mais aucun des rapports CE ne teste le Bluetooth (seul le Wi-Fi 2,4 et 5 GHz l'est). Le rapport d'essai Bluetooth (ETSI EN 300 328) reste à obtenir : la fiche du module ne remplace pas un essai. Tant que sa référence manque, la déclaration A4 porte la mention PROJET et ne doit pas être signée ni publiée ;
 - emplacement du lecteur microSD : le guide parle d'une trappe vissée, d'après la photo. À vérifier sur un échantillon.
 
 Déclaration dans le guide : c'est un résumé. Il renvoie donc à la déclaration complète, publiée sur daewoo-security.fr/pages/declarations-conformite (directive RED art. 10.9), ajout du 07/12/2026. Le PDF de la déclaration EF503 y sera ajouté une fois ses informations complétées.
 
-Fichier pour l'usine : `guide/EF503_guide_dossier_fournisseur.pdf` (fiche d'impression anglais / chinois et fichier d'impression), généré automatiquement dès que la puissance Bluetooth est renseignée dans `guide/contenu.json`. Demande envoyée au fournisseur : `message_fournisseur.md`.
+Fichier pour l'usine : `guide/EF503_guide_dossier_fournisseur.pdf` (fiche d'impression anglais / chinois, puis le fichier d'impression), un seul livret de 24 pages comme l'IF505. Message d'envoi et demandes restantes : `message_fournisseur.md`.
 
 Corrections par rapport au guide de la W512MW : numéros de directives (2012/30/EU et 2015/65/EU dans la W512MW), produits cités (IP501 et EP501), bande et puissance d'émission ajoutées.
 
 | Fichier | Contenu |
 |---|---|
 | `guide/EF503_guide_installation_FR_EN.pdf` | PDF numérique (lecture à l'écran, site, relecture) |
+| `guide/EF503_guide_dossier_fournisseur.pdf` | **À envoyer à l'usine** : fiche d'impression anglais / chinois, puis le fichier d'impression |
 | `guide/EF503_guide_impression_CMJN.pdf` | PDF d'impression : CMJN, textes vectorisés, fond perdu de 3 mm (154 × 216 mm). Il n'est généré que lorsque toutes les informations à confirmer sont renseignées |
 | `guide/EF503_guide_apercu.png` | Planche de toutes les pages |
 | `guide/contenu.json` | Texte de toutes les pages |
