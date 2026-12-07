@@ -136,6 +136,7 @@ Dossier `conformite/`, référence DoC-IF505-01 du 7 décembre 2026, signée par
 - **Alimentation** : la caméra est donnée pour 5 V ⎓ 1 A (rapport de sécurité), ce qui confirme l'étiquette.
 - **Adaptateur** VZ-0051000U (5 V 1 A) : certificats CE-LVD ZKS23005708 et CE-EMC SSP23080053C, rapport ErP DSP23080320-1 (règlement (UE) 2019/1782, niveau VI).
 - **Restriction 5 GHz** : la bande 5 150 – 5 350 MHz est limitée à l'intérieur dans toute l'UE. La déclaration et le guide le mentionnent. La directive RED (article 10.10) demande aussi de l'indiquer sur l'emballage : à ajouter sur la boîte.
+- **Fabricant** : LIZ INVEST SAS met le produit sur le marché sous la marque DAEWOO et est donc considérée comme fabricant (RED art. 14, GPSR art. 13). La déclaration ne cite ni l'usine ni le modèle d'origine (choix du 07/12/2026). Le lien IF505 = C690 reste dans le dossier technique : certificats et rapports NTEK, et attestation d'équivalence du fournisseur, à lui demander si elle n'a pas été fournie.
 
 | Fichier | Contenu |
 |---|---|
@@ -153,6 +154,7 @@ python3 packaging/_moteur/declaration.py packaging/IF505
 
 ## Historique
 
+- **Déclaration UE (07/12/2026, mise à jour)** : retrait du nom de l'usine et du modèle d'origine ; seule LIZ INVEST SAS figure comme fabricant.
 - **Guide v2 et déclaration UE (07/12/2026)** : déclaration complétée d'après les certificats CE et RoHS de la C690 (normes, puissances, Wi-Fi 5 GHz avec restriction à l'intérieur) ; reset reformulé selon le fournisseur ; PDF d'impression généré.
 - **Guide v1 (06/12/2026)** : première version du guide d'installation rapide FR/EN, en brouillon (déclaration de conformité à compléter).
 - **Étiquette v2 (06/12/2026)** : ajout du QR code de l'application (8 mm, en bas à droite, option `qr_position: "bas"`) ; l'importateur passe sur trois lignes.
