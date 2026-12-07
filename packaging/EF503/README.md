@@ -124,8 +124,7 @@ Corrections par rapport au guide de la W512MW : numéros de directives (2012/30/
 | `guide/images/EF503_presentation.jpg` | Photo du fournisseur utilisée en page 7 (légendes anglaises masquées et remplacées) |
 | `guide/images/app_fr_ajout_bluetooth.jpg` / `app_en_ajout_bluetooth.jpg` | Capture « Ajouter un appareil » de la page 9 : « AI Smart Camera » remplacé par « Caméra EF503 », textes traduits dans la version anglaise. Capture d'origine : `capture_ajout_bluetooth_source.jpg` |
 
-Informations encore à confirmer (en orange dans le PDF, à remplacer dans `contenu.json`) :
-- puissance d'émission maximale du Bluetooth en dBm.
+Plus aucune information à confirmer dans le guide : la puissance Bluetooth (10 dBm) a été reçue le 07/12/2026.
 
 Confirmé le 04/12/2026 : kit de fixation fourni, appui de 8 secondes sur le bouton reset, ajout automatique par Bluetooth après un reset.
 Confirmé le 06/12/2026 : une caméra raccordée en RJ45 ou en PoE s'ajoute aussi par Bluetooth (détection automatique, installation en quelques secondes).
