@@ -102,7 +102,7 @@ Pages :
 8. étapes 2 et 3 : ajout par Bluetooth avec la capture de l'application (« Caméra IF505 »), caméra non détectée, nom de la caméra. La C690 ne s'appaire que par Bluetooth : pas de méthode QR code ;
 9. interface de l'application et dépannage (5 cas, d'après la FAQ du fournisseur) ;
 10. installation sur une vitre en 4 étapes illustrées, et remarque sur le double vitrage ;
-11. installation sur une table ou une surface métallique, puis **support d'angle pour vitre en option** (20°, vendu séparément) ;
+11. installation sur une table ou une surface métallique, puis **support d'angle pour vitre en option** (20°, vendu séparément) : sa propre notice (70 × 85 mm) est dans `packaging/DASUPIF505/` ;
 12. dos de couverture.
 
 Les dessins viennent de la notice du fournisseur, rendus sans leur texte anglais (`gs -dFILTERTEXT`), puis légendés en français et en anglais.
@@ -159,6 +159,7 @@ python3 packaging/_moteur/declaration.py packaging/IF505
 
 ## Historique
 
+- **Support d’angle (08/12/2026)** : notice de l’accessoire créée dans `packaging/DASUPIF505/` (70 × 85 mm, 8 pages, prête à imprimer).
 - **Guide v2 définitif (07/12/2026)** : adresse de la déclaration complète ajoutée, texte noir en noir seul dans le fichier d'impression, dossier fournisseur créé. Reliure validée par le dirigeant : un seul livret de 24 pages (couverture anglaise au milieu, comme le W512MW).
 - **Déclaration UE (07/12/2026, mise à jour)** : retrait du nom de l'usine et du modèle d'origine ; seule LIZ INVEST SAS figure comme fabricant.
 - **Guide v2 et déclaration UE (07/12/2026)** : déclaration complétée d'après les certificats CE et RoHS de la C690 (normes, puissances, Wi-Fi 5 GHz avec restriction à l'intérieur) ; reset reformulé selon le fournisseur ; PDF d'impression généré.
