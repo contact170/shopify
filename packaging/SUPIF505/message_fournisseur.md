@@ -1,6 +1,6 @@
 # Message au fournisseur : notice du support d'angle IF505
 
-À envoyer avec `guide/DASUPIF505_notice_dossier_fournisseur.pdf`.
+À envoyer avec `guide/SUPIF505_notice_dossier_fournisseur.pdf`.
 
 ---
 
@@ -8,7 +8,7 @@
 
 Hello,
 
-Please find attached our manual for the angled window mount of the IF505 (C690) camera: `DASUPIF505_notice_dossier_fournisseur.pdf`.
+Please find attached our manual for the angled window mount of the IF505 (C690) camera: `SUPIF505_notice_dossier_fournisseur.pdf`.
 
 - Page 1 is the print specification (English / Chinese). Pages 2–9 are the print-ready file (CMYK, text converted to outlines, 3 mm bleed).
 - Same size as your current manual F92000000010480: 70 × 85 mm, 8 pages. Same binding and paper as your current manual are fine.
