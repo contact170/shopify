@@ -107,7 +107,7 @@ The existing RoHS certificate (AT18300RC300272, April 2023) can stay as it is, o
 
 Thank you for the updated test report of the adapter. We are checking it and will come back to you if needed.
 
-About energy efficiency: please note that a document cannot make a Level V adapter compliant. Your specification refers to Level V (77.76 % average efficiency, 0.3 W no-load). For a 12 W adapter, Regulation (EU) 2019/1782 requires measured values of at least 83.3 % average efficiency, at least 73.3 % at 10 % load, and 0.10 W maximum at no load. If the adapter does not reach these values, please replace it with a Level VI model and send all its documents: safety, EMC, RoHS and energy efficiency test report, with the exact model number. Please also send the RoHS test report of the adapter.
+About energy efficiency: please note that a document cannot make a Level V adapter compliant. Your specification refers to Level V (77.76 % average efficiency, 0.3 W no-load). For a 12 W adapter, Regulation (EU) 2019/1782 requires measured values of at least 83.3 % average efficiency, at least 73.3 % at 10 % load, and 0.10 W maximum at no load. If the adapter does not reach these values, please replace it with a Level VI model and send all its documents: safety, EMC, RoHS and energy efficiency test report, with the exact model number. In any case, please also send the RoHS test report of the current adapter.
 
 **4. microSD card slot**
 
