@@ -76,3 +76,56 @@ Best regards,
 
 [Name]
 Daewoo Security (Liz Invest SAS)
+
+## Réponse du fournisseur du 08/12/2026 (points 1 et 2)
+
+À envoyer après avoir lu le rapport d'essai de l'adaptateur joint par le fournisseur (point 3).
+
+**Subject: Daewoo EF503 — test reports, power adapter and EU cybersecurity**
+
+Hello,
+
+Thank you for your update and for the photo of the microSD slot. Here are our answers.
+
+**1. New EN 300 328 test report: yes**
+
+A new test report that includes the EF503 model number is the best solution. Please make sure that:
+
+- a. **Bluetooth** is tested to ETSI EN 300 328 V2.2.2. The current report AT18220WC300101 covers Wi-Fi only. The report must give the Bluetooth frequency range and maximum output power (EIRP).
+- b. The **EMC** test (ETSI EN 301 489-1 and EN 301 489-17) and the **RF exposure** assessment (EN IEC 62311 or EN 50665) also cover Bluetooth.
+- c. The tests are made on a **production sample of the EF503** (final hardware and firmware) by an ISO/IEC 17025 accredited laboratory, for example Anbotek.
+- d. If possible, the **safety** report is updated to EN IEC 62368-1:2020+A11:2020. The current report uses EN 62368-1:2014+A11:2017, which has been superseded.
+- e. The **cybersecurity** assessment (point 5 below) is included in the same application.
+
+Before you start, please tell us the cost (if any) and the lead time. When it is done, please send the new CE-RED certificate and the full test reports (PDF).
+
+**2. RoHS certificate: yes, it can stay unchanged**
+
+The existing RoHS certificate (AT18300RC300272, April 2023) can stay as it is, on one condition: the EF503 must be exactly the same product as the CS58Q-POE tested (same PCB and components, same housing materials, same cables). Please confirm this in writing. The equivalence sentence of your signed DoC (point 2c of our previous email) is enough. If any part or material has changed since 2023, please send RoHS test data for the changed parts.
+
+**3. EU power adapter**
+
+Thank you for the updated test report of the adapter. We are checking it and will come back to you if needed.
+
+About energy efficiency: please note that a document cannot make a Level V adapter compliant. Your specification refers to Level V (77.76 % average efficiency, 0.3 W no-load). For a 12 W adapter, Regulation (EU) 2019/1782 requires measured values of at least 83.3 % average efficiency, at least 73.3 % at 10 % load, and 0.10 W maximum at no load. If the adapter does not reach these values, please replace it with a Level VI model and send all its documents: safety, EMC, RoHS and energy efficiency test report, with the exact model number. Please also send the RoHS test report of the adapter.
+
+**4. microSD card slot**
+
+Thank you, the photo is clear: the slot is under the camera, behind a cover fixed by 4 screws, and the speaker is attached to the cover. This matches our installation guide.
+
+**5. EU cybersecurity (EN 18031): new requirement**
+
+Since 1 August 2025, Delegated Regulation (EU) 2022/30 makes Article 3.3 (d) and (e) of the Radio Equipment Directive mandatory for radio equipment that connects to the internet. The EF503 is concerned: it uses Wi-Fi, connects to the cloud through the app, and records video (personal data). The harmonised standards are **EN 18031-1:2024** (network protection) and **EN 18031-2:2024** (personal data and privacy). Without this assessment, the EF503 cannot be sold in the EU.
+
+- a. Do you, or the app platform (Tuya), already have an EN 18031-1 / EN 18031-2 report for the CS58Q-POE? If yes, please send it.
+- b. If not, please include EN 18031-1 and EN 18031-2 in the new test application (point 1).
+- c. Your specification lists RTSP. Please tell us every local access of the camera (RTSP, ONVIF, web page, Telnet, other open ports) and how it is protected. Default passwords must be unique for each camera, or changed by the user at first use.
+- d. The EU listing of these standards has restrictions (for example when the user can choose not to set a password). If one applies to the EF503, a notified body must be involved. Please ask the laboratory.
+
+Please also answer the open points of our previous email: DoC changes (point 2), 2.4 GHz Wi-Fi only, and the exact model number of the adapter.
+
+Thank you,
+Best regards,
+
+[Name]
+Daewoo Security (Liz Invest SAS)

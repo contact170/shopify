@@ -43,6 +43,7 @@
 1. **Visuel produit en haute définition.** Le fournisseur dit avoir envoyé des photos de 3000 à 5000 px. Celles reçues ici faisaient 2000 px : elles ont sans doute été compressées par la messagerie. Le détourage actuel fait 655 px de haut, ce qui reste juste mais suffisant. Avec les originaux, il faut refaire le détourage (`images/IF505_pied.png`) puis relancer le build.
 2. **Pelliculage mat (option).** Il n'est pas prévu par le gabarit. Il donnerait un rendu plus haut de gamme, comme sur l'EF503 : à demander au fournisseur si vous le souhaitez.
 3. **Application.** Le fournisseur n'accepte que Tuya ou une application basée sur Tuya. Daewoo Home Connect doit donc en être une : c'est ce qu'indique son lien de téléchargement, sur un domaine Tuya.
+4. **Cybersécurité (bloquant pour la mise en vente).** Depuis le 1er août 2025, le règlement délégué (UE) 2022/30 rend obligatoires les exigences de l'article 3.3 d et e de la RED (protection du réseau, données personnelles et vie privée) pour les équipements radio connectés à internet. Les normes harmonisées sont EN 18031-1:2024 et EN 18031-2:2024. Le certificat NTEK ne couvre que les articles 3.1 a, 3.1 b et 3.2, et la déclaration DoC-IF505-01 ne cite pas ce règlement. Demande au fournisseur du 08/12/2026 dans `message_fournisseur.md` : le rapport N26081405707E, absent des fichiers reçus, est peut-être ce rapport. À réception : déclaration DoC-IF505-02 avec le règlement et les normes, puis remplacement du PDF dans les Fichiers Shopify (même nom). D'ici là, ne pas publier la page des déclarations ni mettre l'IF505 en vente.
 
 Réponses du fournisseur intégrées :
 - **Vitre** : adhésifs magnétiques fournis (×2).
@@ -159,6 +160,7 @@ python3 packaging/_moteur/declaration.py packaging/IF505
 
 ## Historique
 
+- **Cybersécurité (08/12/2026)** : exigence EN 18031 (règlement délégué (UE) 2022/30) identifiée comme manquante ; rapport demandé au fournisseur. La déclaration DoC-IF505-01 sera remplacée à réception.
 - **Support d’angle (08/12/2026)** : notice de l’accessoire créée dans `packaging/SUPIF505/` (70 × 85 mm, 8 pages, prête à imprimer).
 - **Guide v2 définitif (07/12/2026)** : adresse de la déclaration complète ajoutée, texte noir en noir seul dans le fichier d'impression, dossier fournisseur créé. Reliure validée par le dirigeant : un seul livret de 24 pages (couverture anglaise au milieu, comme le W512MW).
 - **Déclaration UE (07/12/2026, mise à jour)** : retrait du nom de l'usine et du modèle d'origine ; seule LIZ INVEST SAS figure comme fabricant.

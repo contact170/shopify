@@ -106,7 +106,8 @@ Points à faire valider par le fournisseur :
 - le nom EF503 ne figure pas sur le certificat. Demander l'ajout d'EF503 à la liste des modèles, ou une attestation d'équivalence EF503 = CS58Q-POE, à garder dans le dossier technique ;
 - le certificat couvre aussi le Wi-Fi 5 GHz. Si l'EF503 peut s'en servir, il faut ajouter ses bandes et ses puissances au guide ;
 - **Bluetooth** : la puissance est connue (fiche du module, 07/12/2026), mais aucun des rapports CE ne teste le Bluetooth (seul le Wi-Fi 2,4 et 5 GHz l'est). Le rapport d'essai Bluetooth (ETSI EN 300 328) reste à obtenir : la fiche du module ne remplace pas un essai. Tant que sa référence manque, la déclaration A4 porte la mention PROJET et ne doit pas être signée ni publiée ;
-- emplacement du lecteur microSD : le guide parle d'une trappe vissée, d'après la photo. À vérifier sur un échantillon.
+- **cybersécurité** (règlement délégué (UE) 2022/30, RED art. 3.3 d et e, obligatoire depuis le 1er août 2025) : aucun rapport EN 18031-1 / EN 18031-2. Demandé le 08/12/2026, voir plus bas ;
+- emplacement du lecteur microSD : confirmé par la photo du fournisseur du 08/12/2026 (`guide/images/fournisseur_trappe_microSD.png`). La trappe est sous la caméra, fixée par 4 vis, et le haut-parleur est fixé dessus.
 
 Déclaration dans le guide : c'est un résumé. Il renvoie donc à la déclaration complète, publiée sur daewoo-security.fr/pages/declarations-conformite (directive RED art. 10.9), ajout du 07/12/2026. Le PDF de la déclaration EF503 y sera ajouté une fois ses informations complétées.
 
@@ -154,7 +155,7 @@ Dossier `conformite/`. Le fournisseur n'en fournit pas : les certificats Anbotek
 | `conformite/Certificat_CE-RED_AT18220WC300101_CS58Q.pdf` | Certificat CE-RED du laboratoire (Wi-Fi) |
 | `conformite/Certificat_RoHS_AT18300RC300272_CS58Q.pdf` | Certificat RoHS du laboratoire |
 
-Tant qu'il reste des informations à confirmer (Bluetooth), la déclaration porte la mention « PROJET » et ne doit pas être signée ni diffusée. Elle se conserve 10 ans avec le dossier technique, et se fournit sur demande aux autorités et aux places de marché.
+Tant qu'il reste des informations à confirmer (Bluetooth, cybersécurité), la déclaration porte la mention « PROJET » et ne doit pas être signée ni diffusée. Elle se conserve 10 ans avec le dossier technique, et se fournit sur demande aux autorités et aux places de marché.
 
 ```bash
 python3 packaging/_moteur/declaration.py packaging/EF503
@@ -169,6 +170,16 @@ python3 packaging/_moteur/declaration.py packaging/EF503
   - CEM : aucun certificat ni rapport (EN 55032, EN 55035, EN 61000-3-2 et -3-3). À demander ;
   - **efficacité énergétique : non conforme en l'état**. La fiche (`conformite/Adaptateur_JHC-A394_specification_12V1A.doc`) annonce le niveau V d'Energy Star : rendement moyen de 77,76 % et 0,3 W à vide. Le règlement (UE) 2019/1782 impose pour 12 W au moins 83,3 % de rendement moyen, 73,3 % à 10 % de charge et 0,10 W au plus à vide (niveau VI). Un adaptateur de niveau V ne peut pas être vendu dans l'UE : demander un adaptateur de niveau VI avec son rapport d'essai.
 - **Photos du produit** : annoncées par le fournisseur.
+
+## Réponses du fournisseur du 08/12/2026
+
+Réponse proposée : `message_fournisseur.md`, dernière section.
+
+1. **Nouveau rapport EN 300 328 au nom de l'EF503** : le fournisseur le propose. Accepté, à condition que le Bluetooth soit testé (EN 300 328 V2.2.2), que les essais CEM (EN 301 489-1 et -17) et d'exposition (EN IEC 62311) couvrent aussi le Bluetooth, et que l'essai se fasse sur un échantillon de série par un laboratoire accrédité. Mise à jour de la sécurité vers EN IEC 62368-1:2020 demandée si possible. Coût et délai demandés avant lancement.
+2. **Certificat RoHS inchangé** : accepté si l'EF503 est identique à la CS58Q-POE testée en avril 2023 (même carte, mêmes composants, mêmes matériaux), confirmé par écrit (phrase d'équivalence dans la déclaration signée du fournisseur).
+3. **Adaptateur** : le fournisseur dit joindre un rapport d'essai mis à jour. **Il n'a pas été reçu ici** : à transmettre pour vérification avant d'envoyer la réponse. Le document d'efficacité énergétique (règlement (UE) 2019/1782) est attendu sous quelques jours. Rappel : la fiche cite le niveau V (77,76 % et 0,3 W, qui sont les seuils du niveau V). Seules des valeurs mesurées d'au moins 83,3 % de rendement moyen, 73,3 % à 10 % de charge et 0,10 W au plus à vide rendent l'adaptateur conforme. Sinon, il faut un adaptateur de niveau VI. RoHS de l'adaptateur également demandé.
+4. **Lecteur microSD** : photo reçue (`guide/images/fournisseur_trappe_microSD.png`). Elle confirme le guide : trappe sous la caméra, 4 vis, joint d'étanchéité, haut-parleur fixé sur la trappe et relié par deux fils. Précision possible au guide (v6) : « sous la caméra, trappe fixée par 4 vis ; le haut-parleur est fixé sur la trappe, ne tirez pas sur ses fils ».
+5. **Cybersécurité (non soulevé par le fournisseur)** : depuis le 1er août 2025, le règlement délégué (UE) 2022/30 rend obligatoires les exigences de l'article 3.3 d (protection du réseau) et e (données personnelles et vie privée) de la RED pour les équipements radio connectés à internet. Les normes harmonisées sont EN 18031-1:2024 et EN 18031-2:2024. Elles sont citées au JOUE avec des restrictions : si l'une s'applique (par exemple un mot de passe que l'utilisateur peut choisir de ne pas définir), un organisme notifié doit intervenir. L'EF503 annonce le protocole RTSP : demander comment l'accès local est protégé (mot de passe par défaut). Les références sont déjà dans la déclaration, avec un champ à compléter. Sans ce rapport, l'EF503 ne peut pas être mise sur le marché.
 
 ## Régénérer les fichiers
 

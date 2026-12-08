@@ -55,13 +55,14 @@ def page(L, D, dossier, projet):
 </section>'''
 
 
-def css():
+def css(taille=2.75):
+    """taille : corps du texte en mm (clé « taille » de declaration.json, pour une déclaration longue)."""
     polices = ''.join(f"@font-face{{font-family:'Poppins';font-weight:{wt};src:url('{K.uri(os.path.join(K.A, 'polices', f'poppins-latin-{wt}-normal.woff2'))}') format('woff2');}}"
                       for wt in (400, 500, 600, 700))
     return f'''{polices}
 @page {{ size:{W}mm {H}mm; margin:0 }}
 html,body {{ margin:0; padding:0; background:#fff }}
-body {{ font-family:'Poppins',sans-serif; color:{TXT}; font-size:2.75mm; line-height:1.42; -webkit-print-color-adjust:exact; print-color-adjust:exact }}
+body {{ font-family:'Poppins',sans-serif; color:{TXT}; font-size:{taille}mm; line-height:1.42; -webkit-print-color-adjust:exact; print-color-adjust:exact }}
 .page {{ position:relative; width:{W}mm; height:{H}mm; overflow:hidden; break-after:page; box-sizing:border-box; padding:{MT}mm {MX}mm 12mm;
         display:flex; flex-direction:column }}
 .tete {{ display:flex; justify-content:space-between; align-items:center; padding-bottom:3mm; border-bottom:0.35mm solid {NAVY} }}
@@ -95,7 +96,7 @@ def main():
     os.makedirs(tmp, exist_ok=True)
     out = os.path.join(dossier, 'conformite')
     corps = ''.join(page(dict(D[lg], code=lg.upper()), D, dossier, n_conf > 0) for lg in D['langues'])
-    html = f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>{css()}</style></head><body>{corps}</body></html>'
+    html = f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>{css(D.get("taille", 2.75))}</style></head><body>{corps}</body></html>'
     src = os.path.join(tmp, 'declaration.html')
     open(src, 'w', encoding='utf-8').write(html)
     print(f'› Déclaration UE de conformité {D["modele"]}…')

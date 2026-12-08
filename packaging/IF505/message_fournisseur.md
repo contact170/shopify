@@ -126,3 +126,28 @@ Best regards,
 
 [Name]
 Daewoo Security (Liz Invest SAS)
+
+## Cybersécurité EN 18031 (08/12/2026)
+
+**Subject: Daewoo IF505 — EU cybersecurity (EN 18031)**
+
+Hello,
+
+Thank you again for the NTEK certificates. One EU requirement is still missing from our technical file.
+
+Since 1 August 2025, Delegated Regulation (EU) 2022/30 makes Article 3.3 (d) and (e) of the Radio Equipment Directive mandatory for radio equipment that connects to the internet. The IF505 (C690) is concerned: it uses Wi-Fi, connects to the cloud through the app, and records video (personal data). The harmonised standards are **EN 18031-1:2024** (network protection) and **EN 18031-2:2024** (personal data and privacy). The NTEK certificate N26081405702E covers Articles 3.1 (a), 3.1 (b) and 3.2 only.
+
+Please:
+
+1. Send the EN 18031-1 / EN 18031-2 report for the C690 / C691 if NTEK made one. We note that report N26081405707E is not in the files you sent: is it this report?
+2. If there is no such report, tell us the cost and the lead time to have it done by NTEK, on the C690 with the production firmware.
+3. Tell us every local access of the camera (RTSP, ONVIF, web page, Telnet, other open ports) and how it is protected. Default passwords must be unique for each camera, or changed by the user at first use.
+4. The EU listing of these standards has restrictions (for example when the user can choose not to set a password). If one applies to the C690, a notified body must be involved. Please ask NTEK.
+
+We need this report before the IF505 goes on sale.
+
+Thank you,
+Best regards,
+
+[Name]
+Daewoo Security (Liz Invest SAS)
