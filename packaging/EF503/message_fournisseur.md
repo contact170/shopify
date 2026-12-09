@@ -129,3 +129,48 @@ Best regards,
 
 [Name]
 Daewoo Security (Liz Invest SAS)
+
+## Réponse du fournisseur du 09/12/2026
+
+**Subject: Re: Daewoo EF503 — lab tests, EN 18031 and power adapter**
+
+Hello,
+
+Thank you for your quick answers and for the documents.
+
+**1. Lab testing**
+
+We agree with the cost of USD 700 and the lead time of about 3 weeks. Please send us the proforma invoice. Please also confirm that the new test report and the CE-RED certificate will list the model EF503, and will cover Bluetooth (ETSI EN 300 328), EMC (ETSI EN 301 489-1 and EN 301 489-17) and RF exposure (EN IEC 62311), all including Bluetooth.
+
+**2. RoHS report (2023)**
+
+Thank you. Please confirm in writing when your check is finished.
+
+**3. Power adapter**
+
+Thank you for the RoHS (DH2025020033) and REACH (DH2025020033-1) reports. They are fine: the JHC-A394 is listed and the results pass. Two documents are still missing for the JHC-A394120100E:
+
+- a. the energy efficiency test report to Regulation (EU) 2019/1782, with the measured values (average efficiency, efficiency at 10 % load, no-load power);
+- b. the EMC test report or certificate (EN 55032, EN 55035, EN 61000-3-2, EN 61000-3-3), if it was not in the report you sent on 8 December.
+
+**5. EN 18031-1 / EN 18031-2**
+
+Thank you, this is good news. We received the Test Verification of Conformity BCTC2510328054C of 11 November 2025 (model CB54-Y and the models of its annex). Please:
+
+- a. **Confirm the base model of the EF503.** Our CE-RED and RoHS certificates (Anbotek) are for the CS58Q-POE, and you now mention the CS58-Y. Which exact model is the EF503? If it is the CS58-Y, please make sure that the new RED test report (point 1) and your RoHS check (point 2) also cover it.
+- b. Ask BCTC to add **both "EF503" and its base model** to the verification and to the two test reports. Adding a model is valid only if it has the same firmware, security functions, app and cloud as the tested model. Please ask BCTC to state this in the reports.
+- c. Send us the **full test reports** BCTC2510328054-1E (EN 18031-1) and BCTC2510328054-2E (EN 18031-2), not only the verification.
+- d. Ask BCTC to confirm in writing that **none of the restrictions** published in the EU Official Journal for EN 18031-1 and EN 18031-2 applies to the product. If one applies, a notified body is required.
+- e. Tell us the lead time and the cost (if any) of this update.
+
+**6. Model number and RTSP**
+
+Thank you for confirming the adapter model JHC-A394120100E. We are waiting for the RTSP screenshots. Please also tell us how the RTSP password works: is it the same for all cameras (factory default), unique for each camera, or set by the user in the app? Must the user change it at first use?
+
+Still open from our previous emails: your signed DoC with our changes, and confirmation that the EF503 uses 2.4 GHz Wi-Fi only.
+
+Thank you,
+Best regards,
+
+[Name]
+Daewoo Security (Liz Invest SAS)

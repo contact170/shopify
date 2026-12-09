@@ -154,6 +154,7 @@ Dossier `conformite/`. Le fournisseur n'en fournit pas : les certificats Anbotek
 | `conformite/declaration.json` | Texte de la déclaration |
 | `conformite/Certificat_CE-RED_AT18220WC300101_CS58Q.pdf` | Certificat CE-RED du laboratoire (Wi-Fi) |
 | `conformite/Certificat_RoHS_AT18300RC300272_CS58Q.pdf` | Certificat RoHS du laboratoire |
+| `conformite/Attestation_EN18031_BCTC2510328054C_CB54-Y.pdf` | Attestation cybersécurité BCTC (EN 18031-1 et -2) du 11/11/2025. Elle ne cite pas encore l'EF503 : extension demandée |
 
 Tant qu'il reste des informations à confirmer (Bluetooth, cybersécurité), la déclaration porte la mention « PROJET » et ne doit pas être signée ni diffusée. Elle se conserve 10 ans avec le dossier technique, et se fournit sur demande aux autorités et aux places de marché.
 
@@ -180,6 +181,24 @@ Réponse proposée : `message_fournisseur.md`, dernière section.
 3. **Adaptateur** : le fournisseur dit joindre un rapport d'essai mis à jour. **Il n'a pas été reçu ici** : à transmettre pour vérification avant d'envoyer la réponse. Le document d'efficacité énergétique (règlement (UE) 2019/1782) est attendu sous quelques jours. Rappel : la fiche cite le niveau V (77,76 % et 0,3 W, qui sont les seuils du niveau V). Seules des valeurs mesurées d'au moins 83,3 % de rendement moyen, 73,3 % à 10 % de charge et 0,10 W au plus à vide rendent l'adaptateur conforme. Sinon, il faut un adaptateur de niveau VI. RoHS de l'adaptateur également demandé.
 4. **Lecteur microSD** : photo reçue (`guide/images/fournisseur_trappe_microSD.png`). Elle confirme le guide : trappe sous la caméra, 4 vis, joint d'étanchéité, haut-parleur fixé sur la trappe et relié par deux fils. Précision possible au guide (v6) : « sous la caméra, trappe fixée par 4 vis ; le haut-parleur est fixé sur la trappe, ne tirez pas sur ses fils ».
 5. **Cybersécurité (non soulevé par le fournisseur)** : depuis le 1er août 2025, le règlement délégué (UE) 2022/30 rend obligatoires les exigences de l'article 3.3 d (protection du réseau) et e (données personnelles et vie privée) de la RED pour les équipements radio connectés à internet. Les normes harmonisées sont EN 18031-1:2024 et EN 18031-2:2024. Elles sont citées au JOUE avec des restrictions : si l'une s'applique (par exemple un mot de passe que l'utilisateur peut choisir de ne pas définir), un organisme notifié doit intervenir. L'EF503 annonce le protocole RTSP : demander comment l'accès local est protégé (mot de passe par défaut). Les références sont déjà dans la déclaration, avec un champ à compléter. Sans ce rapport, l'EF503 ne peut pas être mise sur le marché.
+
+## Réponses du fournisseur du 09/12/2026
+
+Réponse proposée : `message_fournisseur.md`, dernière section.
+
+1. **Essais en laboratoire** (Bluetooth, CEM, exposition) : lancés selon nos demandes, environ 3 semaines, **700 USD**.
+2. **RoHS de 2023** : le fournisseur vérifie s'il y a eu des changements de composants ou de conception. Sans changement, le certificat AT18300RC300272 reste valable : confirmation écrite attendue.
+3. **Adaptateur JHC-A394** : rapports reçus, non versionnés (13 et 15 pages, à garder dans le dossier technique) :
+   - RoHS : rapport Ding Hua DH2025020033 du 28/03/2025, laboratoire accrédité CNAS L16762. Il couvre le JHC-A394 et les 10 substances. Résultat : conforme ;
+   - REACH : rapport DH2025020033-1 du 28/03/2025, SVHC ≤ 0,1 %. Résultat : conforme.
+
+   Restent à recevoir : le rapport d'efficacité énergétique (règlement (UE) 2019/1782) et le rapport CEM. Le CEM est peut-être le « rapport mis à jour » annoncé le 08/12, qui n'a pas été transmis ici.
+4. **Lecteur microSD** : noté.
+5. **Cybersécurité EN 18031** : le fournisseur a une attestation BCTC (Shenzhen BCTC Testing) n° BCTC2510328054C du 11/11/2025, demandée par Shenzhen Vstarcam (`conformite/Attestation_EN18031_BCTC2510328054C_CB54-Y.pdf`, un seul document pour les deux normes, reçu en double). Rapports cités : BCTC2510328054-1E (EN 18031-1, art. 3.3 d) et BCTC2510328054-2E (EN 18031-2, art. 3.3 e). Modèle testé : CB54-Y, avec 65 modèles en annexe. **Ni l'EF503, ni la CS58Q-POE, ni la CS58-Y n'y figurent.** Le fournisseur va faire ajouter la « CS58-Y ».
+   - **Incohérence de modèle à lever** : les certificats CE et RoHS (Anbotek) portent sur la CS58Q-POE, et le fournisseur parle maintenant de la CS58-Y. Il faut savoir quel modèle est l'EF503, et faire figurer l'EF503 et ce modèle dans tous les rapports.
+   - L'ajout d'un modèle n'est valable que si le logiciel, les fonctions de sécurité, l'application et le cloud sont les mêmes que ceux du modèle testé. À faire écrire par le laboratoire.
+   - À recevoir : les deux rapports complets (pas seulement l'attestation), et la confirmation écrite qu'aucune restriction de publication des normes au JOUE ne s'applique, sinon il faut un organisme notifié.
+6. **Adaptateur** : modèle exact confirmé, **JHC-A394120100E**. Captures de l'accès RTSP local annoncées.
 
 ## Régénérer les fichiers
 
