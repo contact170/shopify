@@ -140,7 +140,11 @@ Thank you for your quick answers and for the documents.
 
 **1. Lab testing**
 
-We agree with the cost of USD 700 and the lead time of about 3 weeks. Please send us the proforma invoice. Please also confirm that the new test report and the CE-RED certificate will list the model EF503, and will cover Bluetooth (ETSI EN 300 328), EMC (ETSI EN 301 489-1 and EN 301 489-17) and RF exposure (EN IEC 62311), all including Bluetooth.
+Thank you for organising the tests. Before we confirm, please check one point: you now mention the CS58-Y. If Vstarcam already has a recent CE-RED test report for the CS58-Y, or for another model with the same Wi-Fi / Bluetooth module, that includes Bluetooth (ETSI EN 300 328), please send it. Adding the EF503 to an existing report should be enough.
+
+If a new test is really needed, we believe the cost should be on your side: your DoC states compliance with ETSI EN 300 328, but Bluetooth was never tested, and a complete CE file is part of a compliant product. Could you cover this cost, or deduct it from our order?
+
+In any case, the new report and the CE-RED certificate must list the model EF503, and cover Bluetooth (ETSI EN 300 328), EMC (ETSI EN 301 489-1 and EN 301 489-17) and RF exposure (EN IEC 62311), all including Bluetooth.
 
 **2. RoHS report (2023)**
 

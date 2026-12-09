@@ -186,7 +186,7 @@ Réponse proposée : `message_fournisseur.md`, dernière section.
 
 Réponse proposée : `message_fournisseur.md`, dernière section.
 
-1. **Essais en laboratoire** (Bluetooth, CEM, exposition) : lancés selon nos demandes, environ 3 semaines, **700 USD**.
+1. **Essais en laboratoire** (Bluetooth, CEM, exposition) : lancés selon nos demandes, environ 3 semaines, **700 USD**. Réponse : demander d'abord si un rapport radio récent (CS58-Y ou même module) inclut déjà le Bluetooth. Sinon, demander au fournisseur de prendre le coût en charge, puisque sa déclaration annonçait l'EN 300 328 sans essai Bluetooth.
 2. **RoHS de 2023** : le fournisseur vérifie s'il y a eu des changements de composants ou de conception. Sans changement, le certificat AT18300RC300272 reste valable : confirmation écrite attendue.
 3. **Adaptateur JHC-A394** : rapports reçus, non versionnés (13 et 15 pages, à garder dans le dossier technique) :
    - RoHS : rapport Ding Hua DH2025020033 du 28/03/2025, laboratoire accrédité CNAS L16762. Il couvre le JHC-A394 et les 10 substances. Résultat : conforme ;
