@@ -975,3 +975,32 @@ celles de la gamme Élite (WDS502Z, expédition entre le 15 et le 20 décembre).
   message Élite toujours présent sur PA570, Starter Élite et WDS502Z.
 - À faire à la réception : remettre le stock réel de la W512MW dans Shopify
   (673 unités affichées depuis le 25/11).
+
+### Fin du réassort WDS502Z et WDG501 (10/12)
+
+Le dirigeant confirme que le contacteur WDS502Z et le contacteur de garage
+WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
+
+- Boutique (effet immédiat) : métachamps `custom.dispo_titre`,
+  `custom.dispo_texte` et `custom.dispo_popup` supprimés sur les 12 produits
+  (3 WDS502Z, Starter Élite et sa version configurateur, 2 offres exclusives
+  Élite, PA570 à PA574). Textes sauvegardés dans
+  `theme/precommande-elite-2026/metachamps-retires-10122026.md`. Aucun produit
+  n'a plus de message de disponibilité.
+- Thème : aucune modification (encadré, fenêtre et ligne du panier ne
+  s'affichent que si les métachamps sont renseignés).
+- Configurateur Lovable (commit `933852b`, à publier par le dirigeant) :
+  mention de rupture du WDG501 retirée du catalogue et du quiz (badge
+  « Livraison ~2 semaines »), test du devis adapté.
+- Fiche Notion de Franck : partie 1 ter réécrite (WDS502Z, WDG501 et packs
+  Élite de nouveau en stock), exception Élite retirée de la partie 1 bis,
+  introduction et tableau de la Finale mis à jour. À resynchroniser.
+- Contrôle en ligne : plus de message ni de fenêtre sur PA570, PA574, Starter
+  Élite, offre exclusive Élite et WDS502Z ; bouton « Ajouter au panier »
+  actif.
+- Stocks à remettre au réel par le dirigeant : quantités ouvertes à la vente
+  encore limitées depuis le 30/11 (au 10/12 : WDS502Z 24, configurateur
+  WDS502Z 116, lot de 3 : 5, Starter 15, Starter configurateur 36, offres
+  exclusives 3 et 5, PA570 1, PA571 3, PA572 3, PA573 2, PA574 97) ; WDG501
+  vendu seul (DAWDG501) à 0, affiché « Épuisé » (version configurateur
+  DAWDG501C : 176).
