@@ -1017,3 +1017,4 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   Noël bien appliquée en ligne : 12 commandes du configurateur avec un code de
   palier Noël du 04/12 18h au 10/12 13h30 (aucune avant la publication du
   04/12), soit environ 2 par jour, tous paliers représentés.
+- Fiche de Franck resynchronisée dans Chatbase par le dirigeant (10/12).
