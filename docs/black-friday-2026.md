@@ -1011,3 +1011,4 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   Inchangés depuis le matin : Starter Élite du configurateur 36 et PA574 97.
   Caméra W512MW 638 et version configurateur 413 : jamais recalés depuis la
   rupture du 25/11 (673 affichées alors). Tous les articles sont en vente.
+- Chiffres confirmés par le dirigeant (10/12) : aucun ajustement de stock.
