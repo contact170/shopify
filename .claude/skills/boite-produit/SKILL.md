@@ -31,6 +31,8 @@ dirigeant au lieu de bricoler.
 
 # Étape 1 — Poser les questions
 
+**Nouveau produit commandé** : propose d'abord au dirigeant la demande complète à envoyer au fournisseur (gabarit, photos HD, caractéristiques, contenu, guide, étiquette, dossier CE dont Bluetooth, EN 18031 et adaptateur de niveau VI). Modèle : `packaging/IP507P/message_fournisseur.md`, à adapter au produit.
+
 Envoie **un seul message** qui demande tout ce qui manque. Ne redemande pas ce
 qui est déjà dans la conversation ou dans les fichiers fournis.
 
