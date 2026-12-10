@@ -1018,3 +1018,19 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   palier Noël du 04/12 18h au 10/12 13h30 (aucune avant la publication du
   04/12), soit environ 2 par jour, tous paliers représentés.
 - Fiche de Franck resynchronisée dans Chatbase par le dirigeant (10/12).
+
+### Pack Sécurité Intégrale sur l'accueil (10/12)
+
+- Demande : mettre en avant le Pack Sécurité Intégrale sous l'Offre de Noël et
+  relancer les ventes maintenant que tout est en stock. Constat : depuis le
+  01/12, Offre de Noël 12 packs, Essentiel 6, Sécurité Intégrale 3, Panorama 2,
+  Panorama Duo 2, Vision Duo 1, Vision Duo Solaire 1.
+- Copie « Sécurité Intégrale accueil 10122026 (Claude) » (211259097428) :
+  nouvelle section « Pack mis en avant » en 3e position (argument : caméra
+  solaire rotative qui ne se recharge jamais, choix de la centrale, économie en
+  euros, encadré « Lequel choisir ? » vers l'Offre de Noël) et ligne « En stock
+  · expédié aujourd'hui / demain » + « Livré avant Noël : commandez avant le
+  vendredi 18 décembre à midi » sur ce pack et sur l'Offre de Noël. Détails :
+  `theme/psi-accueil-2026/README.md`.
+- Aperçu vérifié (mobile et ordinateur), aucune erreur. Date limite de Noël à
+  confirmer par le dirigeant avant publication.

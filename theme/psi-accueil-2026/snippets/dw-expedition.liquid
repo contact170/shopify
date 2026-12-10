@@ -1,0 +1,89 @@
+{%- comment -%}
+  Ligne « En stock » et délai d'expédition (10/12/2026, fin des ruptures W512MW, WDS502Z et WDG501).
+  - Délai calculé dans le navigateur à l'heure de Paris : commande avant l'heure limite un jour ouvré
+    = expédiée le jour même ; sinon expédiée le prochain jour ouvré (ni samedi, ni dimanche, ni jours fériés listés).
+  - Ligne « Livraison avant Noël » jusqu'à la date limite, puis elle disparaît seule (contrôle serveur et navigateur).
+  Paramètres : produit (rien n'est affiché s'il est épuisé), ton ('clair' ou 'sombre'), heure (12 par défaut),
+  feries (dates AAAA-MM-JJ séparées par des virgules), noel_fin (date ISO), noel_texte.
+{%- endcomment -%}
+{%- liquid
+  assign de_heure = heure | default: 12
+  assign de_feries = feries | default: '2026-12-25,2027-01-01'
+  assign de_noel_fin = noel_fin | default: '2026-12-18T12:00:00+01:00'
+  assign de_noel_txt = noel_texte | default: 'Livré avant Noël : commandez avant le vendredi 18 décembre à midi'
+  assign de_ok = true
+  if produit != blank and produit.available == false
+    assign de_ok = false
+  endif
+  assign de_noel = true
+  assign de_now = 'now' | date: '%s' | plus: 0
+  assign de_fin = de_noel_fin | date: '%s' | plus: 0
+  if de_now > de_fin
+    assign de_noel = false
+  endif
+-%}
+{%- if de_ok -%}
+<div class="dw-exp dw-exp--{{ ton | default: 'clair' }}" data-dw-exp data-heure="{{ de_heure }}" data-feries="{{ de_feries | escape }}" data-noel-fin="{{ de_noel_fin | escape }}">
+  <p class="dw-exp__ligne"><span class="dw-exp__point" aria-hidden="true"></span><span><b>En stock</b><span data-dw-exp-delai> · commandé avant {{ de_heure }} h un jour ouvré, expédié le jour même</span></span></p>
+  {%- if de_noel -%}
+    <p class="dw-exp__ligne dw-exp__noel" data-dw-exp-noel><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.2C7 7 9.5 7 12 7zm0 0c1.5-3 5-3.5 5-1.2C17 7 14.5 7 12 7z"/></svg><span>{{ de_noel_txt | escape }}</span></p>
+  {%- endif -%}
+</div>
+<style>
+  .dw-exp{display:grid;gap:6px;margin-top:14px;font-size:14px;line-height:1.4;font-weight:500;}
+  .dw-exp .dw-exp__ligne{display:flex;align-items:flex-start;gap:9px;margin:0;}
+  .dw-exp .dw-exp__point{flex:0 0 8px;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#16a765;box-shadow:0 0 0 4px rgba(22,167,101,.18);}
+  .dw-exp b{font-weight:700;}
+  .dw-exp svg{flex:0 0 16px;margin-top:1px;}
+  .dw-exp--clair{color:#0c1e4a;}
+  .dw-exp--clair b{color:#0f7a49;}
+  .dw-exp--clair .dw-exp__noel svg{color:#c8102e;}
+  .dw-exp--sombre{color:#eef2fb;}
+  .dw-exp--sombre b{color:#4fd79a;}
+  .dw-exp--sombre .dw-exp__point{background:#4fd79a;box-shadow:0 0 0 4px rgba(79,215,154,.2);}
+  .dw-exp--sombre .dw-exp__noel svg{color:#ffd84d;}
+</style>
+<script>
+  (function () {
+    if (window.dwExpInit) return;
+    window.dwExpInit = true;
+    var jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    var mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    function paris(d) {
+      var o = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+      return { a: +o.year, m: +o.month, j: +o.day, h: +o.hour, mi: +o.minute };
+    }
+    function ouvre(d, feries) {
+      var w = d.getUTCDay();
+      return w !== 0 && w !== 6 && feries.indexOf(d.toISOString().slice(0, 10)) === -1;
+    }
+    function maj(el) {
+      var heure = parseInt(el.getAttribute('data-heure'), 10);
+      var f = el.getAttribute('data-feries');
+      var feries = f ? f.split(',').map(function (x) { return x.trim(); }) : [];
+      var p = paris(new Date());
+      var auj = new Date(Date.UTC(p.a, p.m - 1, p.j));
+      var txt;
+      if (ouvre(auj, feries) && p.h < heure) {
+        var reste = heure * 60 - (p.h * 60 + p.mi);
+        var hh = Math.floor(reste / 60), mm = reste % 60;
+        txt = ' · commandez dans ' + (hh > 0 ? hh + ' h ' + (mm < 10 ? '0' : '') + mm : mm + ' min') + ', expédié aujourd’hui';
+      } else {
+        var d = new Date(auj.getTime()), n = 0;
+        do { d.setUTCDate(d.getUTCDate() + 1); n++; } while (!ouvre(d, feries) && n < 10);
+        txt = ' · expédié ' + (n === 1 ? 'demain' : jours[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + mois[d.getUTCMonth()]);
+      }
+      var c = el.querySelector('[data-dw-exp-delai]');
+      if (c) c.textContent = txt;
+      var fin = Date.parse(el.getAttribute('data-noel-fin'));
+      var noel = el.querySelector('[data-dw-exp-noel]');
+      if (noel && fin && Date.now() > fin) noel.remove();
+    }
+    function tout() { document.querySelectorAll('[data-dw-exp]').forEach(maj); }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', tout); } else { tout(); }
+    setInterval(tout, 60000);
+  })();
+</script>
+{%- endif -%}
