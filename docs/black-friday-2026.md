@@ -1034,3 +1034,14 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   `theme/psi-accueil-2026/README.md`.
 - Aperçu vérifié (mobile et ordinateur), aucune erreur. Date limite de Noël à
   confirmer par le dirigeant avant publication.
+- Copie publiée par le dirigeant (10/12, vers 16 h 40), date limite « livré
+  avant Noël » du vendredi 18 décembre à midi acceptée. Contrôle en ligne :
+  accueil (Offre de Noël, encart configurateur, Pack Sécurité Intégrale à
+  1 507 px sur ordinateur, hero) ; choix Touch : 469,90 € au lieu de 543,49 €,
+  bouton vers la fiche avec la bonne variante ; lignes « En stock · expédié
+  demain » et « Livré avant Noël » sur l'accueil (2) et Offres du moment (1) ;
+  15 pages vérifiées sur mobile (Offres du moment 9 cartes, fiches avec vidéos,
+  pack de 3 prises, PA570, WDS502Z, WDG501, packs, configurateur, contact
+  natif, panier) : plus aucune mention de rupture, aucune erreur JavaScript ni
+  Liquid, pas de défilement horizontal. Prix au calcul de commande : Touch
+  469,90 €, Vigilia 369,90 €, aucune remise automatique ajoutée.
