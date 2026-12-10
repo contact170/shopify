@@ -1004,3 +1004,10 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   exclusives 3 et 5, PA570 1, PA571 3, PA572 3, PA573 2, PA574 97) ; WDG501
   vendu seul (DAWDG501) à 0, affiché « Épuisé » (version configurateur
   DAWDG501C : 176).
+- Stocks vérifiés le 10/12 après la mise à jour du dirigeant (disponible,
+  entrepôt 6 rue Léon Morane) : WDG501 149 (commandable de nouveau), WDG501
+  configurateur 176, WDS502Z 600, WDS502Z configurateur 600, lot de 3 : 50,
+  Starter Élite 30, offres exclusives Élite 30 et 30, PA570 à PA573 30 chacun.
+  Inchangés depuis le matin : Starter Élite du configurateur 36 et PA574 97.
+  Caméra W512MW 638 et version configurateur 413 : jamais recalés depuis la
+  rupture du 25/11 (673 affichées alors). Tous les articles sont en vente.
