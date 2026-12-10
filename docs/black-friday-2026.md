@@ -1012,3 +1012,8 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   Caméra W512MW 638 et version configurateur 413 : jamais recalés depuis la
   rupture du 25/11 (673 affichées alors). Tous les articles sont en vente.
 - Chiffres confirmés par le dirigeant (10/12) : aucun ajustement de stock.
+- Configurateur publié par le dirigeant (10/12) avec les retraits W512MW et
+  WDG501 (non vérifiable d'ici : domaine du configurateur bloqué). Remise de
+  Noël bien appliquée en ligne : 12 commandes du configurateur avec un code de
+  palier Noël du 04/12 18h au 10/12 13h30 (aucune avant la publication du
+  04/12), soit environ 2 par jour, tous paliers représentés.
