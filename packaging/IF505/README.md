@@ -160,6 +160,7 @@ python3 packaging/_moteur/declaration.py packaging/IF505
 
 ## Historique
 
+- **Boîte v4 (11/12/2026)** : fiche technique au dos, cadence corrigée à 15 i/s au lieu de 25 i/s. Le guide ne cite pas de cadence : il ne change pas.
 - **Cybersécurité (08/12/2026)** : exigence EN 18031 (règlement délégué (UE) 2022/30) identifiée comme manquante ; rapport demandé au fournisseur. La déclaration DoC-IF505-01 sera remplacée à réception.
 - **Support d’angle (08/12/2026)** : notice de l’accessoire créée dans `packaging/SUPIF505/` (70 × 85 mm, 8 pages, prête à imprimer).
 - **Guide v2 définitif (07/12/2026)** : adresse de la déclaration complète ajoutée, texte noir en noir seul dans le fichier d'impression, dossier fournisseur créé. Reliure validée par le dirigeant : un seul livret de 24 pages (couverture anglaise au milieu, comme le W512MW).
