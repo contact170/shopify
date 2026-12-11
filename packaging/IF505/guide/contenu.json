@@ -1,129 +1,45 @@
 {
- "_note": "Contenu du guide d'installation rapide IF505 (moteur : packaging/_moteur/guide.py). Sources : notice fournisseur TC690 (C690) et notice du support d'angle (Angled Window Mount). Les informations à confirmer sont entre {{…}} : elles s'affichent en orange et bloquent le PDF d'impression. Modèle de départ : guide EF503.",
- "version": "2",
+ "_note": "Livret d'installation rapide IF505, format du fournisseur (manuel TC690) : 74 × 85 mm, 32 pages, livret agrafé, français puis anglais (couverture anglaise au milieu). Version condensée du guide A5 (dossier guide_complet/, en ligne sur daewoo-security.fr/guide-if505, vers lequel renvoie le QR code). Moteur : packaging/_moteur/guide.py.",
+ "version": "3",
+ "fichier": "guide",
+ "format": {
+  "largeur": 74,
+  "hauteur": 85,
+  "echelle": 0.75,
+  "marges": [
+   6.5,
+   6.5,
+   6.5
+  ],
+  "securite": 3
+ },
+ "css": ".bar { min-height:9.2mm; font-size:3.9mm; margin-bottom:3.4mm } * + .bar { margin-top:4mm } p { margin-bottom:2.2mm } li { margin-bottom:1.1mm } ul, ol { padding-left:5mm; margin-bottom:2.2mm } .etape { margin-bottom:2.2mm } .encadre { padding:2.2mm 2.6mm; margin:1.5mm 0 2mm; font-size:3.05mm } .leg { font-size:3.05mm } p, li { text-align:left; hyphens:manual }",
+ "impression": {
+  "titre": "QUICK INSTALLATION GUIDE · 快速安装指南",
+  "consigne": "Booklet to put in each box · 每盒放入一本说明书",
+  "format": "74 × 85 mm, portrait, same size as your manual TC690 · 74 × 85 mm竖版，与贵司TC690说明书尺寸相同",
+  "format_court": "74 × 85 mm",
+  "reliure": "saddle stitch, 2 staples (or the same binding as your manual TC690) · 骑马钉，2个钉（或与TC690说明书装订相同）",
+  "papier": "matt coated paper 105–128 g/m² (or the same paper as your manual TC690) · 105–128克哑粉纸（或与TC690说明书纸张相同）",
+  "remplace": "This guide replaces your manual TC690 and our previous A5 guide (version 2): do not add another manual, logo or company name · 本说明书替换贵司TC690说明书及我司之前的A5说明书（第2版）：请勿另加说明书、标志或公司名称"
+ },
  "langues": [
   "fr",
   "en"
  ],
  "fr": [
   {
-   "type": "couverture",
-   "titre": "GUIDE<br>D'INSTALLATION<br>RAPIDE",
-   "sous_titre": "CAMÉRA INTÉRIEURE WI-FI · IF505",
-   "produit_hauteur": 76,
-   "produit_haut": 17,
-   "produit_droite": 16
-  },
-  {
-   "blocs": [
-    {
-     "t": "barre",
-     "texte": "Garantie limitée à deux ans"
-    },
-    {
-     "t": "p",
-     "texte": "LIZ INVEST (la société) garantit les caméras de sécurité DAEWOO contre les défauts du matériel ou de fabrication, dans le cadre d'une utilisation normale, pendant une période de deux ans à compter de la date d'achat par l'acheteur d'origine."
-    },
-    {
-     "t": "puces",
-     "items": [
-      "Lorsqu'un produit est échangé, le produit qui vous est retourné devient votre propriété et le produit défectueux devient la propriété de la société.",
-      "Lorsque le produit est échangé, la durée de garantie n'est pas prolongée. Celle-ci dure deux ans à compter de la date d'achat du produit d'origine.",
-      "Tous les produits achetés auprès de distributeurs, de magasins de détail ou de boutiques en ligne doivent être retournés au magasin d'origine pendant la période de garantie. Veuillez contacter votre revendeur.",
-      "Il est de votre responsabilité de contacter le revendeur lorsqu'une panne est constatée. LIZ INVEST ne sera pas responsable en cas de dommages ou de pertes.",
-      "Pour toute question technique, rendez-vous sur www.daewoo-security.fr : vous pourrez y télécharger le manuel d'installation complet, visionner nos vidéos ou consulter notre FAQ.",
-      "Vous pouvez nous contacter par e-mail à contact@daewoo-security.fr"
-     ]
-    },
-    {
-     "t": "garantie",
-     "texte": "2 ANS*",
-     "note": "*à compter de la date d'achat par l'acheteur d'origine."
-    }
-   ]
-  },
-  {
-   "blocs": [
-    {
-     "t": "barre",
-     "texte": "Précautions d'utilisation"
-    },
-    {
-     "t": "p",
-     "texte": "La caméra est conçue pour une utilisation en intérieur. Installez-la dans un lieu sec, à l'abri de la pluie, des projections d'eau et des sources de chaleur."
-    },
-    {
-     "t": "puces",
-     "items": [
-      "Ne dirigez pas l'objectif vers le soleil ou vers une source de lumière intense.",
-      "Pour limiter les interférences, éloignez la caméra d'au moins 1 mètre des autres appareils sans fil.",
-      "Utilisez uniquement l'adaptateur secteur et le câble USB-C fournis. Fixez le câble avec les clips pour qu'il ne puisse pas être arraché.",
-      "N'installez pas la caméra près de produits chimiques acides, d'ammoniac ou d'une source de gaz toxiques.",
-      "Température de fonctionnement : −10 °C à +55 °C, humidité inférieure à 95 % (sans condensation).",
-      "Installez et utilisez la caméra dans le respect de la législation : informez les personnes filmées et ne filmez ni la voie publique ni la propriété de vos voisins, y compris à travers une vitre."
-     ]
-    },
-    {
-     "t": "barre",
-     "texte": "Entretien"
-    },
-    {
-     "t": "p",
-     "texte": "Pour votre sécurité, débranchez toujours le câble d'alimentation de la caméra avant de la nettoyer."
-    },
-    {
-     "t": "puces",
-     "items": [
-      "N'utilisez pas de produits abrasifs ou corrosifs pour nettoyer l'appareil.",
-      "N'utilisez pas d'aérosol : il pourrait endommager l'appareil.",
-      "Utilisez un chiffon doux et légèrement humide."
-     ]
-    },
-    {
-     "t": "entretien"
-    }
-   ]
-  },
-  {
-   "blocs": [
-    {
-     "t": "barre",
-     "texte": "Recyclage"
-    },
-    {
-     "t": "deee",
-     "texte": "Ce logo indique que les produits qui ne sont plus utilisés ne doivent pas être jetés avec les déchets ménagers. Ils sont susceptibles de contenir des substances dangereuses pour la santé et pour l'environnement. Déposez-les dans un point de collecte adapté."
-    },
-    {
-     "t": "barre",
-     "texte": "Déclaration de conformité UE"
-    },
-    {
-     "t": "ce",
-     "texte": "LIZ INVEST SAS, Mérignac, France, déclare sous sa seule responsabilité que la caméra DAEWOO IF505 portant le marquage CE est conforme aux directives européennes suivantes :",
-     "directives": [
-      [
-       "Équipements radioélectriques (RED)",
-       "2014/53/UE"
-      ],
-      [
-       "RoHS",
-       "2011/65/UE · (UE) 2015/863"
-      ]
-     ],
-     "normes": [
-      "Normes harmonisées appliquées :",
-      "Sécurité et santé (art. 3.1 a) : EN IEC 62368-1:2024+A11:2024 ; EN IEC 62311:2020",
-      "Compatibilité électromagnétique (art. 3.1 b) : ETSI EN 301 489-1 V2.2.3 ; ETSI EN 301 489-17 V3.3.1 ; EN 55032:2015+A1:2020 ; EN 55035:2017+A11:2020 ; EN IEC 61000-3-2:2019+A2:2024 ; EN 61000-3-3:2013+A2:2021",
-      "Spectre radioélectrique (art. 3.2) : ETSI EN 300 328 V2.2.2 ; ETSI EN 301 893 V2.2.1",
-      "RoHS : EN IEC 63000:2018 ; méthodes d'essai de la série IEC 62321"
-     ],
-     "radio": "Bandes de fréquences et puissance d'émission maximale (PIRE) : 2 400 – 2 483,5 MHz, Wi-Fi 16,03 dBm et Bluetooth 5,53 dBm ; 5 150 – 5 250 MHz, Wi-Fi 12,92 dBm (utilisation limitée à l'intérieur dans tous les États membres de l'UE).",
-     "complet": "Le texte complet de la déclaration UE de conformité est disponible à l'adresse internet suivante : <b>daewoo-security.fr/pages/declarations-conformite</b>",
-     "signataire": "Signé pour et au nom de LIZ INVEST SAS : David Haddad, Président.",
-     "date": "Mérignac, le 7 décembre 2026"
-    }
-   ]
+   "type": "couverture_simple",
+   "titre": "Guide d'installation<br>rapide",
+   "sous_titres": [
+    "Caméra intérieure Wi-Fi · IF505",
+    "ENGLISH VERSION INSIDE"
+   ],
+   "bandeau": 21,
+   "hauteur_image": 44,
+   "produit_hauteur": 38,
+   "titre_haut": 5,
+   "logo": 38
   },
   {
    "blocs": [
@@ -132,37 +48,23 @@
      "texte": "Dans l'emballage"
     },
     {
-     "t": "emballage",
-     "legende": "Caméra IF505",
-     "hauteur": 40,
-     "items": [
-      "Caméra intérieure IF505 ×1",
-      "Support de table ×1",
-      "Adhésifs magnétiques pour vitre ×2",
-      "Adaptateur secteur 5 V 1 A ×1",
-      "Câble USB-C de 3 m ×1",
-      "Clips de câble ×4",
-      "Guide d'installation rapide ×1"
-     ]
-    },
-    {
-     "t": "barre",
-     "texte": "Caractéristiques"
-    },
-    {
      "t": "puces",
      "items": [
-      "3 MP (2304 × 1296), capteur CMOS 1/3\", objectif 2,8 mm F1.0, angle de vue horizontal de 100°",
-      "Vision nocturne en couleur dès 0,01 lux, sans éclairage infrarouge (un minimum de lumière ambiante est nécessaire)",
-      "Détection de personne et de mouvement jusqu'à 5 m, même à travers une vitre, avec notifications push",
-      "Audio bidirectionnel : micro et haut-parleur intégrés",
-      "Emplacement pour carte microSD jusqu'à 128 Go (non fournie)",
-      "Wi-Fi 2,4 GHz, ajout rapide par Bluetooth",
-      "Mode vie privée : la caméra se coupe et n'enregistre plus",
-      "Alimentation 5 V 1 A par USB-C (adaptateur et câble de 3 m fournis)",
-      "56 × 56 × 42 mm, 60 g",
-      "Visionnage à distance depuis l'application mobile gratuite DAEWOO HOME CONNECT"
+      "Caméra intérieure IF505",
+      "Support de table",
+      "Adhésifs magnétiques pour vitre ×2",
+      "Adaptateur secteur 5 V 1 A",
+      "Câble USB-C de 3 m",
+      "Clips de câble ×4",
+      "Guide d'installation rapide"
      ]
+    },
+    {
+     "t": "qr",
+     "url": "https://daewoo-security.fr/guide-if505",
+     "taille": 19,
+     "titre": "Guide complet en ligne",
+     "texte": "Toutes les explications et les captures de l'application :<br><b>daewoo-security.fr/guide-if505</b>"
     }
    ]
   },
@@ -175,12 +77,12 @@
     {
      "t": "figure",
      "src": "guide/images/IF505_presentation.png",
-     "taille": 37,
-     "largeur": 93,
-     "marge": "0 0 2mm",
+     "taille": 50,
+     "largeur": 100,
+     "marge": "0 0 1mm",
      "labels": [
       [
-       182,
+       240,
        172,
        "Voyant lumineux",
        "middle"
@@ -188,7 +90,7 @@
       [
        634,
        362,
-       "Carte microSD",
+       "microSD",
        "start"
       ],
       [
@@ -236,20 +138,8 @@
     {
      "t": "puces",
      "items": [
-      "<b>Bleu clignotant :</b> la caméra attend d'être connectée, ou la connexion au réseau est en cours.",
+      "<b>Bleu clignotant :</b> la caméra attend d'être connectée, ou la connexion est en cours.",
       "<b>Bleu fixe :</b> la caméra est connectée au réseau."
-     ]
-    },
-    {
-     "t": "barre",
-     "texte": "Carte microSD et bouton reset"
-    },
-    {
-     "t": "puces",
-     "items": [
-      "Le lecteur de carte microSD se trouve sur le côté de la caméra. Débranchez la caméra, puis insérez la carte dans le bon sens, sans forcer, jusqu'au déclic.",
-      "Compatible avec une carte microSD de 128 Go maximum, classe 10 ou supérieure (non fournie). Formatez-la depuis les paramètres de la caméra dans l'application.",
-      "Le bouton reset se trouve à côté du lecteur. Maintenez-le enfoncé 5 secondes pour rétablir les réglages d'usine : la caméra repasse en mode de configuration réseau."
      ]
     }
    ]
@@ -258,18 +148,63 @@
    "blocs": [
     {
      "t": "barre",
-     "texte": "Installation de l'application"
+     "texte": "Carte microSD"
+    },
+    {
+     "t": "puces",
+     "items": [
+      "Le lecteur se trouve sur le côté de la caméra. Débranchez la caméra, puis insérez la carte dans le bon sens, sans forcer, jusqu'au déclic.",
+      "Carte de 128 Go maximum, classe 10 ou supérieure (non fournie). Formatez-la depuis les paramètres de la caméra dans l'application."
+     ]
+    },
+    {
+     "t": "barre",
+     "texte": "Bouton reset"
     },
     {
      "t": "p",
-     "texte": "Avant de commencer, assurez-vous que votre téléphone est connecté à un réseau Wi-Fi 2,4 GHz, que votre mot de passe Wi-Fi ne dépasse pas 20 caractères et qu'il utilise au minimum une sécurité WPA/WPA2. Activez aussi le Bluetooth de votre téléphone : il permet à l'application de détecter la caméra."
+     "texte": "Il se trouve à côté du lecteur de carte. Maintenez-le enfoncé 5 secondes pour rétablir les réglages d'usine : la caméra repasse en mode de configuration réseau."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Caractéristiques"
+    },
+    {
+     "t": "puces",
+     "items": [
+      "3 MP (2304 × 1296), objectif 2,8 mm F1.0, angle de vue de 100°",
+      "Vision nocturne en couleur dès 0,01 lux, sans infrarouge : un peu de lumière ambiante est nécessaire",
+      "Détection de personne et de mouvement jusqu'à 5 m, même derrière une vitre",
+      "Audio bidirectionnel : micro et haut-parleur intégrés",
+      "Carte microSD jusqu'à 128 Go (non fournie)",
+      "Wi-Fi 2,4 GHz, ajout rapide par Bluetooth",
+      "Mode vie privée : la caméra se coupe",
+      "Alimentation 5 V 1 A par USB-C",
+      "56 × 56 × 42 mm, 60 g",
+      "Application gratuite DAEWOO HOME CONNECT, sans abonnement"
+     ]
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Installer l'application"
+    },
+    {
+     "t": "p",
+     "texte": "Avant de commencer, vérifiez que votre téléphone est connecté au Wi-Fi 2,4 GHz, que votre mot de passe Wi-Fi fait 20 caractères au plus (sécurité WPA/WPA2 au minimum) et que le Bluetooth est activé."
     },
     {
      "t": "num",
      "items": [
-      "Depuis votre téléphone, téléchargez gratuitement l'application DAEWOO HOME CONNECT sur l'App Store ou Google Play.",
-      "Ouvrez l'application.",
-      "Créez un compte."
+      "Téléchargez gratuitement l'application DAEWOO HOME CONNECT sur l'App Store ou Google Play.",
+      "Ouvrez l'application et créez un compte."
      ]
     },
     {
@@ -279,46 +214,55 @@
       "accueil",
       "menu_ajout"
      ],
-     "largeur": 31,
-     "ecart": 6
-    },
-    {
-     "t": "barre",
-     "texte": "Connecter la caméra à l'application"
-    },
-    {
-     "t": "etape",
-     "titre": "Étape 1 - Brancher la caméra",
-     "puces": [
-      "Branchez le câble USB-C sur la caméra et l'adaptateur sur une prise secteur, puis patientez environ une minute : le voyant clignote en bleu.",
-      "Si la caméra a déjà été configurée, maintenez le bouton reset enfoncé 5 secondes, puis patientez une minute."
-     ]
+     "largeur": 19,
+     "ecart": 5,
+     "marge": "1mm 0 0"
     }
    ]
   },
   {
    "blocs": [
     {
+     "t": "barre",
+     "texte": "Connecter la caméra"
+    },
+    {
+     "t": "etape",
+     "titre": "Étape 1 - Brancher la caméra",
+     "puces": [
+      "Branchez le câble USB-C sur la caméra et l'adaptateur sur une prise, puis patientez environ une minute : le voyant clignote en bleu.",
+      "Caméra déjà configurée : maintenez le bouton reset enfoncé 5 secondes, puis patientez une minute."
+     ]
+    },
+    {
      "t": "etape",
      "titre": "Étape 2 - Ajouter la caméra par Bluetooth",
      "texte": "Gardez votre téléphone près de la caméra pendant toute l'installation."
-    },
+    }
+   ]
+  },
+  {
+   "blocs": [
     {
      "t": "tel_texte",
      "image": "guide/images/app_{langue}_ajout_bluetooth.jpg",
-     "largeur": 22,
+     "largeur": 24,
      "blocs": [
       {
        "t": "puces",
        "items": [
-        "Activez le Bluetooth de votre téléphone.",
-        "Dans l'application, appuyez sur « + » puis sur « Ajouter un appareil » : la caméra est détectée automatiquement.",
-        "Appuyez sur la caméra détectée, choisissez votre réseau Wi-Fi 2,4 GHz, entrez son mot de passe puis appuyez sur « Suivant ».",
-        "Patientez jusqu'au son de confirmation : le voyant passe au bleu fixe."
+        "Activez le Bluetooth du téléphone.",
+        "Dans l'application, appuyez sur « + » puis « Ajouter un appareil » : la caméra est détectée.",
+        "Appuyez sur la caméra, choisissez votre Wi-Fi 2,4 GHz, entrez son mot de passe, puis « Suivant ».",
+        "Attendez le son de confirmation : le voyant passe au bleu fixe."
        ]
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "blocs": [
     {
      "t": "telephones",
      "images": [
@@ -326,20 +270,20 @@
       "recherche",
       "termine"
      ],
-     "largeur": 22,
-     "ecart": 7,
-     "marge": "1mm 0 3mm"
+     "largeur": 21,
+     "ecart": 5,
+     "marge": "0 0 3mm"
     },
     {
      "t": "encadre",
      "icone": "bluetooth",
      "titre": "Caméra non détectée ?",
-     "texte": "vérifiez que le Bluetooth est activé, rapprochez le téléphone de la caméra, maintenez le bouton reset enfoncé 5 secondes, puis recommencez."
+     "texte": "vérifiez le Bluetooth, rapprochez le téléphone, maintenez le bouton reset 5 secondes, puis recommencez."
     },
     {
      "t": "etape",
-     "titre": "Étape 3 - Nommer votre caméra",
-     "texte": "Nous vous conseillons de choisir un nom facilement reconnaissable, par exemple la pièce ou la fenêtre qu'elle surveille."
+     "titre": "Étape 3 - Nommer la caméra :",
+     "texte": "choisissez un nom facile à reconnaître, par exemple la pièce surveillée."
     }
    ]
   },
@@ -347,120 +291,68 @@
    "blocs": [
     {
      "t": "barre",
-     "texte": "Interface de l'application"
-    },
-    {
-     "t": "telephones",
-     "images": [
-      "page_principale",
-      "direct"
-     ],
-     "legendes": [
-      "Page principale",
-      "Visionnage en direct"
-     ],
-     "largeur": 25,
-     "ecart": 14,
-     "marge": "0 0 1mm"
-    },
-    {
-     "t": "legende",
-     "texte": "Les informations indiquées peuvent varier suivant les modèles de caméras.",
-     "style": "margin-top:1mm"
-    },
-    {
-     "t": "barre",
-     "texte": "En cas de problème"
-    },
-    {
-     "t": "etape",
-     "titre": "La configuration réseau échoue, le voyant clignote longtemps :",
-     "texte": "vérifiez le mot de passe Wi-Fi (majuscules, caractères spéciaux), rapprochez la caméra de votre box, puis réinitialisez-la (bouton reset, 5 secondes) et recommencez."
-    },
-    {
-     "t": "etape",
-     "titre": "Image floue ou à contre-jour :",
-     "texte": "nettoyez l'objectif et la vitre avec un chiffon doux, et évitez que le soleil frappe directement l'objectif."
-    },
-    {
-     "t": "etape",
-     "titre": "Pas de son en interphonie :",
-     "texte": "autorisez le micro et le haut-parleur pour l'application dans les réglages du téléphone, puis montez le volume."
-    },
-    {
-     "t": "etape",
-     "titre": "Les vidéos ne s'enregistrent pas sur la carte :",
-     "texte": "utilisez une carte de classe 10 ou supérieure, formatez-la depuis l'application et activez l'enregistrement en boucle."
-    },
-    {
-     "t": "etape",
-     "titre": "La caméra se décroche de la vitre :",
-     "texte": "nettoyez la vitre et la base magnétique, appuyez fermement sur l'adhésif et fixez le câble avec les clips."
-    }
-   ]
-  },
-  {
-   "blocs": [
-    {
-     "t": "barre",
-     "texte": "Installation sur une vitre"
+     "texte": "Pose sur une vitre"
     },
     {
      "t": "p",
-     "texte": "La caméra se fixe à l'intérieur, contre la vitre, grâce à un adhésif magnétique (deux sont fournis). Elle filme à travers le verre et détecte jusqu'à 5 m."
+     "texte": "La caméra se fixe à l'intérieur, contre la vitre, avec un adhésif magnétique (deux sont fournis). Elle filme à travers le verre."
     },
     {
      "t": "encadre",
      "icone": "smartphone",
      "titre": "Avant de coller :",
-     "texte": "ajoutez la caméra à l'application, puis vérifiez l'image et la connexion Wi-Fi à l'emplacement choisi."
+     "texte": "ajoutez la caméra à l'application, puis vérifiez l'image et le Wi-Fi à l'emplacement choisi."
     },
     {
      "t": "image_texte",
      "src": "guide/images/pose_nettoyer.png",
-     "largeur": 25,
+     "largeur": 22,
      "blocs": [
       {
        "t": "etape",
        "titre": "Étape 1 :",
-       "texte": "nettoyez la vitre des deux côtés, pour une image nette et une bonne adhérence."
+       "texte": "nettoyez la vitre des deux côtés."
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "blocs": [
     {
      "t": "image_texte",
      "src": "guide/images/pose_adhesif.png",
-     "largeur": 27,
+     "largeur": 24,
      "blocs": [
       {
        "t": "etape",
        "titre": "Étape 2 :",
-       "texte": "retirez le film de protection d'un adhésif magnétique et collez-le fermement sur la face intérieure de la vitre."
+       "texte": "retirez le film d'un adhésif magnétique et collez-le fermement à l'intérieur de la vitre."
       }
      ]
     },
     {
      "t": "image_texte",
      "src": "guide/images/pose_aimant.png",
-     "largeur": 34,
+     "largeur": 28,
      "blocs": [
       {
        "t": "etape",
        "titre": "Étape 3 :",
-       "texte": "approchez la caméra de l'adhésif : elle se fixe par aimantation. Orientez l'objectif vers l'extérieur et ajustez l'angle."
+       "texte": "approchez la caméra : elle se fixe par aimantation. Orientez l'objectif vers l'extérieur."
       }
      ]
     },
     {
      "t": "etape",
      "titre": "Étape 4 :",
-     "texte": "rangez le câble avec les clips fournis."
+     "texte": "rangez le câble avec les clips."
     },
     {
      "t": "encadre",
      "icone": "sun",
      "titre": "Double vitrage :",
-     "texte": "avec certains vitrages isolants, des reflets peuvent apparaître sur l'image. Un double vitrage clair standard ne pose généralement pas ce problème."
+     "texte": "certains vitrages isolants peuvent créer des reflets sur l'image."
     }
    ]
   },
@@ -468,184 +360,167 @@
    "blocs": [
     {
      "t": "barre",
-     "texte": "Installation sur une table"
+     "texte": "Pose sur une table"
     },
     {
      "t": "p",
-     "texte": "Vissez le support de table sous la caméra, puis posez-la sur un meuble, une table ou une étagère. Sa base magnétique permet aussi de la fixer sur une surface métallique."
+     "texte": "Vissez le support sous la caméra et posez-la sur un meuble. Sa base magnétique tient aussi sur une surface métallique."
     },
     {
      "t": "images",
      "items": [
       {
        "src": "guide/images/pose_table.png",
-       "hauteur": 36,
+       "hauteur": 27,
        "legende": "Sur une table"
       },
       {
        "src": "guide/images/pose_metal.png",
-       "hauteur": 36,
-       "legende": "Sur une surface métallique"
+       "hauteur": 27,
+       "legende": "Sur du métal"
       }
      ],
-     "ecart": 16,
-     "marge": "1mm 0 3mm"
-    },
-    {
-     "t": "barre",
-     "texte": "En option : support d'angle pour vitre"
+     "ecart": 10,
+     "marge": "0 0 2mm"
     },
     {
      "t": "image_texte",
      "src": "guide/images/support_angle.png",
-     "largeur": 30,
+     "largeur": 20,
      "blocs": [
       {
        "t": "p",
-       "texte": "Ce support adhésif incline la caméra de 20° sur la vitre, vers le haut, le bas, la gauche ou la droite selon le sens dans lequel vous le collez."
-      },
-      {
-       "t": "p",
-       "texte": "Exemple : collé en bas d'une baie vitrée, il oriente la caméra vers le haut pour couvrir une zone plus haute."
-      },
-      {
-       "t": "legende",
-       "texte": "Vendu séparément sur www.daewoo-security.fr",
-       "style": "text-align:left"
+       "texte": "<b>En option :</b> le support d'angle incline la caméra de 20° sur la vitre. Vendu sur daewoo-security.fr."
       }
      ]
-    },
-    {
-     "t": "etape",
-     "titre": "Pose :",
-     "texte": "ajoutez d'abord la caméra à l'application et nettoyez la vitre. Retirez le film de protection du support, collez-le dans le sens voulu et appuyez fermement, puis fixez l'avant de la caméra sur le support. Manipulez-le avec douceur pour régler l'angle."
     }
    ]
-  },
-  {
-   "type": "dos",
-   "chevrons": true
-  }
- ],
- "en": [
-  {
-   "type": "couverture",
-   "titre": "QUICK<br>INSTALLATION<br>GUIDE",
-   "sous_titre": "INDOOR WI-FI CAMERA · IF505",
-   "produit_hauteur": 76,
-   "produit_haut": 17,
-   "produit_droite": 16
   },
   {
    "blocs": [
     {
      "t": "barre",
-     "texte": "Two-year limited warranty"
+     "texte": "En cas de problème"
     },
     {
-     "t": "p",
-     "texte": "LIZ INVEST (the company) warrants DAEWOO security cameras against defects in materials or workmanship, under normal use, for a period of two years from the date of purchase by the original buyer."
+     "t": "etape",
+     "titre": "Le voyant clignote longtemps :",
+     "texte": "vérifiez le mot de passe Wi-Fi, rapprochez la caméra de la box, faites un reset (5 secondes) et recommencez."
+    },
+    {
+     "t": "etape",
+     "titre": "Image floue :",
+     "texte": "nettoyez l'objectif et la vitre ; évitez le soleil direct sur l'objectif."
+    },
+    {
+     "t": "etape",
+     "titre": "Pas de son :",
+     "texte": "autorisez le micro et le haut-parleur pour l'application, puis montez le volume."
+    },
+    {
+     "t": "etape",
+     "titre": "Pas d'enregistrement :",
+     "texte": "utilisez une carte de classe 10, formatez-la dans l'application et activez l'enregistrement en boucle."
+    },
+    {
+     "t": "etape",
+     "titre": "La caméra se décroche :",
+     "texte": "nettoyez la vitre et la base magnétique, puis appuyez fermement sur l'adhésif."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Précautions"
     },
     {
      "t": "puces",
      "items": [
-      "When a product is exchanged, the product returned to you becomes your property and the defective product becomes the property of the company.",
-      "When the product is exchanged, the warranty period is not extended. It runs for two years from the date of purchase of the original product.",
-      "All products purchased from distributors, retail stores or online shops must be returned to the original store during the warranty period. Please contact your retailer.",
-      "It is your responsibility to contact the retailer when a fault is found. LIZ INVEST shall not be liable for any damage or loss.",
-      "For any technical question, visit www.daewoo-security.fr: you can download the full installation manual, watch our videos or read our FAQ.",
-      "You can contact us by e-mail at contact@daewoo-security.fr"
+      "Usage en intérieur, dans un lieu sec, loin de l'eau et des sources de chaleur.",
+      "Ne dirigez pas l'objectif vers le soleil ou une lumière intense.",
+      "Utilisez uniquement l'adaptateur et le câble fournis.",
+      "Éloignez la caméra d'au moins 1 m des autres appareils sans fil.",
+      "Fonctionnement : −10 °C à +55 °C, humidité < 95 %.",
+      "Respectez la vie privée : informez les personnes filmées et ne filmez ni la voie publique ni vos voisins."
+     ]
+    },
+    {
+     "t": "barre",
+     "texte": "Entretien"
+    },
+    {
+     "t": "p",
+     "texte": "Débranchez la caméra avant de la nettoyer. Utilisez un chiffon doux légèrement humide, sans produit abrasif ni aérosol."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Déclaration UE de conformité"
+    },
+    {
+     "t": "ce_simple",
+     "logo": 11,
+     "textes": [
+      "Le soussigné, LIZ INVEST SAS, déclare que l'équipement radioélectrique du type DAEWOO IF505 est conforme à la directive 2014/53/UE. Le texte complet de la déclaration UE de conformité est disponible à l'adresse internet suivante : <b>daewoo-security.fr/pages/declarations-conformite</b>",
+      "Bandes de fréquences et puissance maximale (PIRE) : 2 400 – 2 483,5 MHz, Wi-Fi 16,03 dBm, Bluetooth 5,53 dBm ; 5 150 – 5 250 MHz, Wi-Fi 12,92 dBm, usage limité à l'intérieur dans tous les États membres de l'UE."
+     ]
+    },
+    {
+     "t": "deee",
+     "logo": 12,
+     "largeur": 16,
+     "ecart": 5,
+     "marge": "1mm 0 0",
+     "texte": "<b>Recyclage :</b> ne jetez pas ce produit avec les ordures ménagères : déposez-le dans un point de collecte adapté."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Garantie 2 ans"
+    },
+    {
+     "t": "p",
+     "texte": "LIZ INVEST garantit cette caméra DAEWOO contre les défauts de matériel et de fabrication pendant deux ans à compter de l'achat, dans le cadre d'une utilisation normale."
+    },
+    {
+     "t": "puces",
+     "items": [
+      "En cas de panne, contactez votre revendeur.",
+      "Un échange ne prolonge pas la garantie.",
+      "Questions : contact@daewoo-security.fr"
      ]
     },
     {
      "t": "garantie",
-     "texte": "2 YEARS*",
-     "note": "*from the date of purchase by the original buyer."
+     "texte": "2 ANS*",
+     "note": "*à compter de la date d'achat.",
+     "icone": 18,
+     "taille": 10
     }
    ]
-  },
+  }
+ ],
+ "en": [
   {
-   "blocs": [
-    {
-     "t": "barre",
-     "texte": "Safety precautions"
-    },
-    {
-     "t": "p",
-     "texte": "The camera is designed for indoor use. Install it in a dry place, away from rain, splashing water and heat sources."
-    },
-    {
-     "t": "puces",
-     "items": [
-      "Do not point the lens at the sun or at a strong light source.",
-      "To limit interference, keep the camera at least 1 metre away from other wireless devices.",
-      "Only use the supplied power adapter and USB-C cable. Secure the cable with the clips so that it cannot be pulled out.",
-      "Do not install the camera near acidic chemicals, ammonia or a source of toxic gas.",
-      "Operating temperature: −10 °C to +55 °C, humidity below 95% (non-condensing).",
-      "Install and use the camera in compliance with the law: inform the people being filmed and do not film public roads or your neighbours' property, including through a window."
-     ]
-    },
-    {
-     "t": "barre",
-     "texte": "Maintenance"
-    },
-    {
-     "t": "p",
-     "texte": "For your safety, always unplug the camera's power cable before cleaning it."
-    },
-    {
-     "t": "puces",
-     "items": [
-      "Do not use abrasive or corrosive products to clean the device.",
-      "Do not use aerosols: they could damage the device.",
-      "Use a soft, slightly damp cloth."
-     ]
-    },
-    {
-     "t": "entretien"
-    }
-   ]
-  },
-  {
-   "blocs": [
-    {
-     "t": "barre",
-     "texte": "Recycling"
-    },
-    {
-     "t": "deee",
-     "texte": "This logo indicates that products that are no longer in use must not be disposed of with household waste. They may contain substances that are hazardous to health and the environment. Take them to a suitable collection point."
-    },
-    {
-     "t": "barre",
-     "texte": "EU declaration of conformity"
-    },
-    {
-     "t": "ce",
-     "texte": "LIZ INVEST SAS, Mérignac, France, declares under its sole responsibility that the DAEWOO IF505 camera bearing the CE marking complies with the following European directives:",
-     "directives": [
-      [
-       "Radio equipment (RED)",
-       "2014/53/EU"
-      ],
-      [
-       "RoHS",
-       "2011/65/EU · (EU) 2015/863"
-      ]
-     ],
-     "normes": [
-      "Harmonised standards applied:",
-      "Health and safety (art. 3.1 a): EN IEC 62368-1:2024+A11:2024; EN IEC 62311:2020",
-      "Electromagnetic compatibility (art. 3.1 b): ETSI EN 301 489-1 V2.2.3; ETSI EN 301 489-17 V3.3.1; EN 55032:2015+A1:2020; EN 55035:2017+A11:2020; EN IEC 61000-3-2:2019+A2:2024; EN 61000-3-3:2013+A2:2021",
-      "Radio spectrum (art. 3.2): ETSI EN 300 328 V2.2.2; ETSI EN 301 893 V2.2.1",
-      "RoHS: EN IEC 63000:2018; IEC 62321 series test methods"
-     ],
-     "radio": "Frequency bands and maximum transmit power (EIRP): 2,400 – 2,483.5 MHz, Wi-Fi 16.03 dBm and Bluetooth 5.53 dBm; 5,150 – 5,250 MHz, Wi-Fi 12.92 dBm (use restricted to indoors in all EU Member States).",
-     "complet": "The full text of the EU declaration of conformity is available at the following internet address: <b>daewoo-security.fr/pages/declarations-conformite</b>",
-     "signataire": "Signed for and on behalf of LIZ INVEST SAS: David Haddad, President.",
-     "date": "Mérignac, 7 December 2026"
-    }
-   ]
+   "type": "couverture_simple",
+   "titre": "Quick installation<br>guide",
+   "sous_titres": [
+    "Wi-Fi indoor camera · IF505",
+    "VERSION FRANÇAISE AU DÉBUT"
+   ],
+   "bandeau": 21,
+   "hauteur_image": 44,
+   "produit_hauteur": 38,
+   "titre_haut": 5,
+   "logo": 38
   },
   {
    "blocs": [
@@ -654,37 +529,23 @@
      "texte": "In the box"
     },
     {
-     "t": "emballage",
-     "legende": "IF505 camera",
-     "hauteur": 40,
-     "items": [
-      "IF505 indoor camera ×1",
-      "Desk stand ×1",
-      "Magnetic window stickers ×2",
-      "5 V 1 A power adapter ×1",
-      "3 m USB-C cable ×1",
-      "Cable clips ×4",
-      "Quick installation guide ×1"
-     ]
-    },
-    {
-     "t": "barre",
-     "texte": "Features"
-    },
-    {
      "t": "puces",
      "items": [
-      "3 MP (2304 × 1296), 1/3\" CMOS sensor, 2.8 mm F1.0 lens, 100° horizontal field of view",
-      "Colour night vision from 0.01 lux, without infrared lighting (a minimum of ambient light is required)",
-      "Person and motion detection up to 5 m, even through a window, with push notifications",
-      "Two-way audio: built-in microphone and speaker",
-      "microSD card slot up to 128 GB (card not included)",
-      "2.4 GHz Wi-Fi, quick setup via Bluetooth",
-      "Privacy mode: the camera turns off and stops recording",
-      "5 V 1 A USB-C power supply (adapter and 3 m cable included)",
-      "56 × 56 × 42 mm, 60 g",
-      "Remote viewing with the free DAEWOO HOME CONNECT mobile app"
+      "IF505 indoor camera",
+      "Desk stand",
+      "Magnetic window stickers ×2",
+      "5 V 1 A power adapter",
+      "3 m USB-C cable",
+      "Cable clips ×4",
+      "Quick installation guide"
      ]
+    },
+    {
+     "t": "qr",
+     "url": "https://daewoo-security.fr/guide-if505",
+     "taille": 19,
+     "titre": "Full guide online",
+     "texte": "All the explanations and app screenshots:<br><b>daewoo-security.fr/guide-if505</b>"
     }
    ]
   },
@@ -697,12 +558,12 @@
     {
      "t": "figure",
      "src": "guide/images/IF505_presentation.png",
-     "taille": 37,
-     "largeur": 93,
-     "marge": "0 0 2mm",
+     "taille": 50,
+     "largeur": 100,
+     "marge": "0 0 1mm",
      "labels": [
       [
-       182,
+       240,
        172,
        "Status light",
        "middle"
@@ -710,7 +571,7 @@
       [
        634,
        362,
-       "microSD card slot",
+       "microSD",
        "start"
       ],
       [
@@ -740,7 +601,7 @@
       [
        52,
        952,
-       "Microphone",
+       "Mic",
        "start"
       ],
       [
@@ -761,17 +622,51 @@
       "<b>Flashing blue:</b> the camera is waiting to be connected, or is connecting to the network.",
       "<b>Solid blue:</b> the camera is connected to the network."
      ]
-    },
+    }
+   ]
+  },
+  {
+   "blocs": [
     {
      "t": "barre",
-     "texte": "microSD card and reset button"
+     "texte": "microSD card"
     },
     {
      "t": "puces",
      "items": [
-      "The microSD card slot is on the side of the camera. Unplug the camera, then insert the card the right way round, without forcing, until it clicks.",
-      "Compatible with microSD cards up to 128 GB, class 10 or higher (not included). Format the card from the camera settings in the app.",
-      "The reset button is next to the card slot. Hold it down for 5 seconds to restore the factory settings: the camera returns to network provisioning mode."
+      "The card slot is on the side of the camera. Unplug the camera, then insert the card the right way round, without forcing, until it clicks.",
+      "Card up to 128 GB, class 10 or higher (not included). Format it from the camera settings in the app."
+     ]
+    },
+    {
+     "t": "barre",
+     "texte": "Reset button"
+    },
+    {
+     "t": "p",
+     "texte": "It is next to the card slot. Hold it down for 5 seconds to restore the factory settings: the camera returns to network setup mode."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Features"
+    },
+    {
+     "t": "puces",
+     "items": [
+      "3 MP (2304 × 1296), 2.8 mm F1.0 lens, 100° field of view",
+      "Colour night vision from 0.01 lux, without infrared: some ambient light is required",
+      "Person and motion detection up to 5 m, even behind a window",
+      "Two-way audio: built-in microphone and speaker",
+      "microSD card up to 128 GB (not included)",
+      "2.4 GHz Wi-Fi, quick pairing via Bluetooth",
+      "Privacy mode: the camera turns off",
+      "5 V 1 A power supply via USB-C",
+      "56 × 56 × 42 mm, 60 g",
+      "Free DAEWOO HOME CONNECT app, no subscription"
      ]
     }
    ]
@@ -784,14 +679,13 @@
     },
     {
      "t": "p",
-     "texte": "Before you start, make sure your phone is connected to a 2.4 GHz Wi-Fi network, that your Wi-Fi password is no longer than 20 characters and that it uses at least WPA/WPA2 security. Also turn on your phone's Bluetooth: it lets the app detect the camera."
+     "texte": "Before you start, make sure your phone is connected to 2.4 GHz Wi-Fi, that your Wi-Fi password is 20 characters or fewer (WPA/WPA2 security at least) and that Bluetooth is on."
     },
     {
      "t": "num",
      "items": [
-      "On your phone, download the free DAEWOO HOME CONNECT app from the App Store or Google Play.",
-      "Open the app.",
-      "Create an account."
+      "Download the free DAEWOO HOME CONNECT app from the App Store or Google Play.",
+      "Open the app and create an account."
      ]
     },
     {
@@ -801,46 +695,52 @@
       "accueil",
       "menu_ajout"
      ],
-     "largeur": 31,
-     "ecart": 6
-    },
-    {
-     "t": "barre",
-     "texte": "Connecting the camera to the app"
-    },
-    {
-     "t": "etape",
-     "titre": "Step 1 - Power the camera",
-     "puces": [
-      "Plug the USB-C cable into the camera and the adapter into a mains socket, then wait about one minute: the light flashes blue.",
-      "If the camera has already been set up, hold the reset button down for 5 seconds, then wait one minute."
-     ]
+     "largeur": 19,
+     "ecart": 5,
+     "marge": "1mm 0 0"
     }
    ]
   },
   {
    "blocs": [
     {
+     "t": "barre",
+     "texte": "Connecting the camera"
+    },
+    {
      "t": "etape",
-     "titre": "Step 2 - Add the camera via Bluetooth",
-     "texte": "Keep your phone close to the camera throughout the setup."
+     "titre": "Step 1 - Power the camera",
+     "puces": [
+      "Plug the USB-C cable into the camera and the adapter into a socket, then wait about one minute: the light flashes blue.",
+      "Already set up? Hold the reset button for 5 seconds, then wait one minute."
+     ]
+    },
+    {
+     "t": "etape",
+     "titre": "Step 2 - Add the camera via Bluetooth:",
+     "texte": "keep your phone close to the camera."
     },
     {
      "t": "tel_texte",
      "image": "guide/images/app_{langue}_ajout_bluetooth.jpg",
-     "largeur": 22,
+     "largeur": 17,
+     "marge": "0",
      "blocs": [
       {
        "t": "puces",
        "items": [
-        "Turn on your phone's Bluetooth.",
-        "In the app, tap “+” then “Add device”: the camera is detected automatically.",
-        "Tap the detected camera, choose your 2.4 GHz Wi-Fi network, enter its password and tap “Next”.",
+        "Turn on Bluetooth.",
+        "In the app, tap “+” then “Add device”: the camera is detected.",
+        "Tap the camera, choose your 2.4 GHz Wi-Fi, enter its password, then tap “Next”.",
         "Wait for the confirmation sound: the light turns solid blue."
        ]
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "blocs": [
     {
      "t": "telephones",
      "images": [
@@ -848,76 +748,20 @@
       "recherche",
       "termine"
      ],
-     "largeur": 22,
-     "ecart": 7,
-     "marge": "1mm 0 3mm"
+     "largeur": 21,
+     "ecart": 5,
+     "marge": "0 0 3mm"
     },
     {
      "t": "encadre",
      "icone": "bluetooth",
      "titre": "Camera not detected?",
-     "texte": "check that Bluetooth is on, move the phone closer to the camera, hold the reset button down for 5 seconds, then try again."
+     "texte": "check Bluetooth, move the phone closer, hold the reset button for 5 seconds, then try again."
     },
     {
      "t": "etape",
-     "titre": "Step 3 - Name your camera",
-     "texte": "We recommend choosing an easily recognisable name, for example the room or window it monitors."
-    }
-   ]
-  },
-  {
-   "blocs": [
-    {
-     "t": "barre",
-     "texte": "App interface"
-    },
-    {
-     "t": "telephones",
-     "images": [
-      "page_principale",
-      "direct"
-     ],
-     "legendes": [
-      "Home page",
-      "Live view"
-     ],
-     "largeur": 25,
-     "ecart": 14,
-     "marge": "0 0 1mm"
-    },
-    {
-     "t": "legende",
-     "texte": "The information shown may vary depending on the camera model.",
-     "style": "margin-top:1mm"
-    },
-    {
-     "t": "barre",
-     "texte": "Troubleshooting"
-    },
-    {
-     "t": "etape",
-     "titre": "Network provisioning fails, the light keeps flashing:",
-     "texte": "check the Wi-Fi password (upper case, special characters), move the camera closer to your router, then reset it (reset button, 5 seconds) and try again."
-    },
-    {
-     "t": "etape",
-     "titre": "Blurred or backlit image:",
-     "texte": "clean the lens and the window with a soft cloth, and avoid direct sunlight on the lens."
-    },
-    {
-     "t": "etape",
-     "titre": "No sound during two-way talk:",
-     "texte": "allow microphone and speaker access for the app in your phone settings, then turn the volume up."
-    },
-    {
-     "t": "etape",
-     "titre": "Videos are not saved to the card:",
-     "texte": "use a class 10 card or higher, format it from the app and turn on loop recording."
-    },
-    {
-     "t": "etape",
-     "titre": "The camera comes off the window:",
-     "texte": "clean the window and the magnetic base, press the sticker firmly and secure the cable with the clips."
+     "titre": "Step 3 - Name the camera:",
+     "texte": "choose an easily recognisable name, for example the room it monitors."
     }
    ]
   },
@@ -929,60 +773,64 @@
     },
     {
      "t": "p",
-     "texte": "The camera is mounted indoors, against the window, with a magnetic sticker (two are supplied). It films through the glass and detects up to 5 m."
+     "texte": "The camera is mounted indoors, against the window, with a magnetic sticker (two are supplied). It films through the glass."
     },
     {
      "t": "encadre",
      "icone": "smartphone",
      "titre": "Before sticking:",
-     "texte": "add the camera to the app, then check the image and the Wi-Fi connection at the chosen spot."
+     "texte": "add the camera to the app, then check the image and the Wi-Fi at the chosen spot."
     },
     {
      "t": "image_texte",
      "src": "guide/images/pose_nettoyer.png",
-     "largeur": 25,
+     "largeur": 22,
      "blocs": [
       {
        "t": "etape",
        "titre": "Step 1:",
-       "texte": "clean both sides of the window, for a clear image and a secure hold."
+       "texte": "clean both sides of the window."
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "blocs": [
     {
      "t": "image_texte",
      "src": "guide/images/pose_adhesif.png",
-     "largeur": 27,
+     "largeur": 24,
      "blocs": [
       {
        "t": "etape",
        "titre": "Step 2:",
-       "texte": "peel the protective film off a magnetic sticker and press it firmly onto the inside of the window."
+       "texte": "peel the film off a magnetic sticker and press it firmly onto the inside of the window."
       }
      ]
     },
     {
      "t": "image_texte",
      "src": "guide/images/pose_aimant.png",
-     "largeur": 34,
+     "largeur": 28,
      "blocs": [
       {
        "t": "etape",
        "titre": "Step 3:",
-       "texte": "bring the camera to the sticker: it snaps into place magnetically. Point the lens outwards and adjust the angle."
+       "texte": "bring the camera to the sticker: it snaps into place. Point the lens outwards."
       }
      ]
     },
     {
      "t": "etape",
      "titre": "Step 4:",
-     "texte": "tidy the cable with the supplied clips."
+     "texte": "tidy the cable with the clips."
     },
     {
      "t": "encadre",
      "icone": "sun",
      "titre": "Double glazing:",
-     "texte": "with some insulated glazing, reflections may appear in the image. Standard clear double glazing does not usually cause this problem."
+     "texte": "some insulated glazing may cause reflections in the image."
     }
    ]
   },
@@ -994,59 +842,175 @@
     },
     {
      "t": "p",
-     "texte": "Screw the desk stand under the camera, then place it on a piece of furniture, a table or a shelf. Its magnetic base also lets you attach it to a metal surface."
+     "texte": "Screw the stand under the camera and place it on a piece of furniture. Its magnetic base also holds on a metal surface."
     },
     {
      "t": "images",
      "items": [
       {
        "src": "guide/images/pose_table.png",
-       "hauteur": 36,
+       "hauteur": 27,
        "legende": "On a table"
       },
       {
        "src": "guide/images/pose_metal.png",
-       "hauteur": 36,
-       "legende": "On a metal surface"
+       "hauteur": 27,
+       "legende": "On metal"
       }
      ],
-     "ecart": 16,
-     "marge": "1mm 0 3mm"
-    },
-    {
-     "t": "barre",
-     "texte": "Optional: angled window mount"
+     "ecart": 10,
+     "marge": "0 0 2mm"
     },
     {
      "t": "image_texte",
      "src": "guide/images/support_angle.png",
-     "largeur": 30,
+     "largeur": 20,
      "blocs": [
       {
        "t": "p",
-       "texte": "This adhesive mount tilts the camera by 20° on the window, upwards, downwards, left or right depending on how you stick it."
-      },
-      {
-       "t": "p",
-       "texte": "Example: stuck at the bottom of a bay window, it points the camera upwards to cover a higher area."
-      },
-      {
-       "t": "legende",
-       "texte": "Sold separately at www.daewoo-security.fr",
-       "style": "text-align:left"
+       "texte": "<b>Optional:</b> the angled mount tilts the camera by 20° on the window. Sold at daewoo-security.fr."
       }
      ]
-    },
-    {
-     "t": "etape",
-     "titre": "Fitting:",
-     "texte": "first add the camera to the app and clean the window. Peel the protective film off the mount, stick it in the desired direction and press firmly, then attach the front of the camera to the mount. Handle it gently when adjusting the angle."
     }
    ]
   },
   {
-   "type": "dos",
-   "chevrons": true
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Troubleshooting"
+    },
+    {
+     "t": "etape",
+     "titre": "The light keeps flashing:",
+     "texte": "check the Wi-Fi password, move the camera closer to the router, reset it (5 seconds) and try again."
+    },
+    {
+     "t": "etape",
+     "titre": "Blurred image:",
+     "texte": "clean the lens and the window; avoid direct sunlight on the lens."
+    },
+    {
+     "t": "etape",
+     "titre": "No sound:",
+     "texte": "allow microphone and speaker access for the app, then turn the volume up."
+    },
+    {
+     "t": "etape",
+     "titre": "No recording:",
+     "texte": "use a class 10 card, format it in the app and turn on loop recording."
+    },
+    {
+     "t": "etape",
+     "titre": "The camera comes off:",
+     "texte": "clean the window and the magnetic base, then press the sticker firmly."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Safety precautions"
+    },
+    {
+     "t": "puces",
+     "items": [
+      "Indoor use only, in a dry place, away from water and heat sources.",
+      "Do not point the lens at the sun or a strong light.",
+      "Only use the supplied adapter and cable.",
+      "Keep the camera at least 1 m away from other wireless devices.",
+      "Operating conditions: −10 °C to +55 °C, humidity < 95 %.",
+      "Respect privacy: inform the people filmed and do not film public roads or your neighbours."
+     ]
+    },
+    {
+     "t": "barre",
+     "texte": "Maintenance"
+    },
+    {
+     "t": "p",
+     "texte": "Unplug the camera before cleaning it. Use a soft, slightly damp cloth, with no abrasive product or aerosol."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "EU declaration of conformity"
+    },
+    {
+     "t": "ce_simple",
+     "logo": 11,
+     "textes": [
+      "Hereby, LIZ INVEST SAS declares that the radio equipment type DAEWOO IF505 is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: <b>daewoo-security.fr/pages/declarations-conformite</b>",
+      "Frequency bands and maximum power (EIRP): 2,400 – 2,483.5 MHz, Wi-Fi 16.03 dBm, Bluetooth 5.53 dBm; 5,150 – 5,250 MHz, Wi-Fi 12.92 dBm, use restricted to indoors in all EU Member States."
+     ]
+    },
+    {
+     "t": "deee",
+     "logo": 12,
+     "largeur": 16,
+     "ecart": 5,
+     "marge": "1mm 0 0",
+     "texte": "<b>Recycling:</b> do not dispose of this product with household waste: take it to a suitable collection point."
+    }
+   ]
+  },
+  {
+   "blocs": [
+    {
+     "t": "barre",
+     "texte": "Two-year warranty"
+    },
+    {
+     "t": "p",
+     "texte": "LIZ INVEST warrants this DAEWOO camera against defects in materials and workmanship for two years from the date of purchase, under normal use."
+    },
+    {
+     "t": "puces",
+     "items": [
+      "If the camera fails, contact your retailer.",
+      "An exchange does not extend the warranty.",
+      "Questions: contact@daewoo-security.fr"
+     ]
+    },
+    {
+     "t": "garantie",
+     "texte": "2 YEARS*",
+     "note": "*from the date of purchase.",
+     "icone": 18,
+     "taille": 10
+    }
+   ]
+  },
+  {
+   "type": "dos_infos",
+   "logo": 30,
+   "logo_haut": 4,
+   "taille": 2.9,
+   "lignes": [
+    [
+     "Caméra intérieure Wi-Fi · Wi-Fi indoor camera",
+     "font-weight:600;color:#fff"
+    ],
+    "Réf. IF505",
+    "",
+    [
+     "Guide complet · Full guide",
+     "font-weight:600;color:#fff"
+    ],
+    "daewoo-security.fr/guide-if505",
+    "",
+    [
+     "Importé par · Imported by",
+     "font-weight:600;color:#fff"
+    ],
+    "@importateur",
+    "",
+    "Fabriqué en Chine · Made in China"
+   ]
   }
  ]
 }

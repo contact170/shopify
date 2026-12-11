@@ -13,7 +13,7 @@
   - 2 adhésifs magnétiques pour vitre ;
   - un adaptateur secteur CE et un câble USB-C de 3 m ;
   - 4 clips de câble ;
-  - le guide FR/EN.
+  - le guide FR/EN (livret 74 × 85 mm).
 
   La carte microSD n'est pas incluse.
 
@@ -88,46 +88,52 @@ Point à confirmer par le fournisseur : **la taille et l'emplacement** de l'éti
 
 ## Guide d'installation rapide
 
-Dossier `guide/`, version 2 du 07/12/2026, **prête à imprimer**. Livret A5 de 24 pages : 12 pages en français, puis les 12 mêmes pages en anglais, dans le style du guide de l'EF503.
+Dossier `guide/`, **version 3 du 11/12/2026, prête à imprimer**. Livret de **74 × 85 mm** (format du manuel TC690 du fournisseur, à sa demande), **32 pages** agrafées : 16 pages en français, puis 16 pages en anglais (couverture anglaise page 17). Texte courant d'environ 6,5 pt. Il remplace le guide A5 v2 et le manuel TC690 du fournisseur.
 
-Sources : notice fournisseur de la C690 (`guide/sources/notice_fournisseur_C690.pdf`), notice du support d'angle (`guide/sources/notice_support_angle_vitre.pdf`) et fiche `C690_Specification_EN`.
+C'est une version condensée du guide A5 : un **QR code « Guide complet en ligne »** (page 2 et page 18) renvoie au guide A5 complet (voir plus bas).
 
-Pages :
+Pages en français (l'anglais suit le même ordre, la connexion tient sur 2 pages au lieu de 3, et la page 32 est le dos de couverture) :
 1. couverture ;
-2. garantie limitée à deux ans ;
-3. précautions d'utilisation (caméra d'intérieur, −10 °C à +55 °C, respect de la vie privée à travers une vitre) et entretien ;
-4. recyclage et déclaration de conformité UE (normes et puissances du certificat CE de la C690) ;
-5. contenu de l'emballage et caractéristiques ;
-6. présentation de la caméra (dessin du fournisseur, légendes traduites), voyant lumineux, carte microSD et bouton reset (5 secondes : réglages d'usine et retour en mode de configuration réseau, « network provisioning » selon le fournisseur) ;
-7. installation de l'application, puis étape 1 de la connexion (branchement) ;
-8. étapes 2 et 3 : ajout par Bluetooth avec la capture de l'application (« Caméra IF505 »), caméra non détectée, nom de la caméra. La C690 ne s'appaire que par Bluetooth : pas de méthode QR code ;
-9. interface de l'application et dépannage (5 cas, d'après la FAQ du fournisseur) ;
-10. installation sur une vitre en 4 étapes illustrées, et remarque sur le double vitrage ;
-11. installation sur une table ou une surface métallique, puis **support d'angle pour vitre en option** (20°, vendu séparément) : sa propre notice (70 × 85 mm) est dans `packaging/SUPIF505/` ;
-12. dos de couverture.
-
-Les dessins viennent de la notice du fournisseur, rendus sans leur texte anglais (`gs -dFILTERTEXT`), puis légendés en français et en anglais.
+2. contenu de l'emballage et QR code du guide complet ;
+3. présentation de la caméra (dessin du fournisseur, légendes traduites) et voyant lumineux ;
+4. carte microSD et bouton reset (5 secondes) ;
+5. caractéristiques ;
+6. installation de l'application (3 captures) ;
+7 à 9. connexion de la caméra en 3 étapes, par Bluetooth (capture « Ajouter un appareil »), et caméra non détectée ;
+10 et 11. pose sur une vitre en 4 étapes illustrées, double vitrage ;
+12. pose sur une table ou une surface métallique, support d'angle en option (sa notice est dans `packaging/SUPIF505/`) ;
+13. en cas de problème (5 cas) ;
+14. précautions (−10 °C à +55 °C, vie privée) et entretien ;
+15. déclaration UE de conformité simplifiée (texte de l'annexe VII de la RED, adresse de la déclaration complète, bandes de fréquences et puissances, restriction 5 GHz à l'intérieur) et recyclage ;
+16. garantie de deux ans.
 
 | Fichier | Contenu |
 |---|---|
-| `guide/IF505_guide_installation_FR_EN.pdf` | PDF numérique (lecture à l'écran, site, relecture) |
-| `guide/IF505_guide_dossier_fournisseur.pdf` | **À envoyer à l'usine** : fiche d'impression anglais / chinois (A5, 24 pages, piqûre à cheval 2 agrafes, papier couché mat 105–128 g/m², ordre des pages), puis le fichier d'impression |
-| `guide/IF505_guide_impression_CMJN.pdf` | PDF d'impression : CMJN, textes vectorisés, texte noir en noir seul, fond perdu de 3 mm (154 × 216 mm) |
+| `guide/IF505_guide_dossier_fournisseur.pdf` | **À envoyer à l'usine** : fiche d'impression anglais / chinois (74 × 85 mm, 32 pages, piqûre à cheval 2 agrafes, papier du TC690, ordre des pages), puis le fichier d'impression |
+| `guide/IF505_guide_impression_CMJN.pdf` | PDF d'impression : CMJN, textes vectorisés, texte noir en noir seul, fond perdu de 3 mm (80 × 91 mm) |
+| `guide/IF505_guide_installation_FR_EN.pdf` | PDF numérique (relecture) |
 | `guide/IF505_guide_apercu.png` | Planche de toutes les pages |
 | `guide/contenu.json` | Texte de toutes les pages |
 | `guide/images/` | Dessins extraits de la notice du fournisseur, et captures « Ajouter un appareil » avec la vignette et le nom de l'IF505 |
 
 Confirmé par le fournisseur le 07/12/2026 : reset de 5 secondes (réglages d'usine, mode « network provisioning »), ajout par Bluetooth seulement (pas de QR code), carte microSD de 128 Go testée.
 
-Déclaration dans le guide (pages 4 et 16) : c'est un résumé. Il renvoie donc à la déclaration complète, publiée sur daewoo-security.fr/pages/declarations-conformite (directive RED art. 10.9), ajout du 07/12/2026.
+Wi-Fi 5 GHz : il n'est pas annoncé aux clients (boîte, caractéristiques et étapes du guide ne parlent que du 2,4 GHz, décision du 06/12/2026). En revanche, le rapport N26081405704E montre que la C690 émet en 5 GHz (5 150 – 5 250 MHz) : la bande et sa puissance figurent donc dans la déclaration du guide et dans la déclaration complète, qui doivent couvrir toutes les fonctions radio du produit.
 
-Wi-Fi 5 GHz : il n'est pas annoncé aux clients (boîte, caractéristiques et étapes du guide ne parlent que du 2,4 GHz, décision du 06/12/2026). En revanche, le rapport N26081405704E montre que la C690 émet en 5 GHz (5 150 – 5 250 MHz) : la bande et sa puissance figurent donc dans la déclaration de conformité, qui doit couvrir toutes les fonctions radio du produit.
+### Guide complet en ligne
 
-Pour régénérer le guide :
+Dossier `guide_complet/` : l'ancien guide A5 de 24 pages (version 2 du 07/12/2026), conservé tel quel. Il n'est plus imprimé.
+
+- Fichier Shopify `DAEWOO_IF505_guide_complet_FR_EN.pdf` (déposé le 11/12/2026) : https://cdn.shopify.com/s/files/1/0326/3132/4811/files/DAEWOO_IF505_guide_complet_FR_EN.pdf
+- Adresse courte du QR code : **daewoo-security.fr/guide-if505**, redirection Shopify (Boutique en ligne > Navigation > Redirections d'URL) vers ce fichier.
+- Si le guide complet change : remplacer le fichier Shopify. Si Shopify lui donne un autre nom, modifier la redirection : le QR code imprimé ne change pas.
+
+Pour régénérer les guides :
 
 ```bash
-python3 packaging/_moteur/guide.py packaging/IF505 --brouillon   # PDF numérique et aperçu
-python3 packaging/_moteur/guide.py packaging/IF505               # + PDF d'impression si tout est confirmé
+python3 packaging/_moteur/guide.py packaging/IF505 --brouillon                          # livret : PDF numérique et aperçu
+python3 packaging/_moteur/guide.py packaging/IF505                                      # livret : + PDF d'impression et dossier fournisseur
+python3 packaging/_moteur/guide.py packaging/IF505 --source guide_complet --brouillon    # guide complet A5
 ```
 
 ## Déclaration UE de conformité
@@ -160,6 +166,7 @@ python3 packaging/_moteur/declaration.py packaging/IF505
 
 ## Historique
 
+- **Guide v3 (11/12/2026)** : à la demande du fournisseur, le guide passe au format de son manuel TC690 (74 × 85 mm au lieu de A5), en livret de 32 pages condensé (16 FR + 16 EN), avec un QR code vers le guide A5 complet, mis en ligne (`guide_complet/`, daewoo-security.fr/guide-if505).
 - **Boîte v4 (11/12/2026)** : fiche technique au dos, cadence corrigée à 15 i/s au lieu de 25 i/s. Le guide ne cite pas de cadence : il ne change pas.
 - **Cybersécurité (08/12/2026)** : exigence EN 18031 (règlement délégué (UE) 2022/30) identifiée comme manquante ; rapport demandé au fournisseur. La déclaration DoC-IF505-01 sera remplacée à réception.
 - **Support d’angle (08/12/2026)** : notice de l’accessoire créée dans `packaging/SUPIF505/` (70 × 85 mm, 8 pages, prête à imprimer).

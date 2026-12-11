@@ -5,11 +5,13 @@ Usage :
   python3 guide.py <dossier_produit>              → PDF numérique + PDF d'impression (fond perdu 3 mm, CMJN) + dossier fournisseur
                                                    (fiche d'impression anglais / chinois suivie du PDF d'impression) + aperçus
   python3 guide.py <dossier_produit> --brouillon  → PDF numérique et aperçus seulement
+  python3 guide.py <dossier_produit> --source guide_complet  → contenu et livrables dans <dossier_produit>/guide_complet/
+                                                   (deuxième version du guide, par exemple le guide complet mis en ligne)
 
 Le contenu est dans <dossier_produit>/guide/contenu.json : une liste de pages par langue, chaque page étant
 « couverture », « dos » ou une suite de blocs (barre, p, puces, num, etape, telephones, image, encadre,
 emballage, entretien, garantie, deee, ce, raccordement, perçage, figure (photo annotée), tel_texte (capture + texte), image_texte (illustration + texte), images (illustrations
-côte à côte), photo_a_venir, legende, svg (schéma intégré), espace).
+côte à côte), photo_a_venir, legende, svg (schéma intégré), ce_simple (déclaration UE simplifiée), qr (QR code et texte), espace).
 Les informations à confirmer s'écrivent entre {{…}} : elles s'affichent en orange et bloquent le PDF d'impression.
 Livrables écrits dans <dossier_produit>/guide/.
 
@@ -200,15 +202,37 @@ def entretien(b, ctx):
 
 def garantie(b, ctx):
     return (f'<div class="chk" data-nom="badge garantie" style="display:flex;justify-content:center;align-items:center;gap:3mm;margin-top:auto">'
-            f'<img src="{u(os.path.join(GA, "bouclier.png"))}" style="height:30mm">'
-            f'<div style="font-size:15mm;font-weight:300;letter-spacing:-0.02em;line-height:1">{t(b["texte"])}</div></div>'
+            f'<img src="{u(os.path.join(GA, "bouclier.png"))}" style="height:{b.get("icone", 30)}mm">'
+            f'<div style="font-size:{b.get("taille", 15)}mm;font-weight:300;letter-spacing:-0.02em;line-height:1">{t(b["texte"])}</div></div>'
             f'<div class="chk" style="text-align:right;font-size:2.3mm;margin-top:3mm">{t(b["note"])}</div>')
 
 
 def deee(b, ctx):
-    return (f'<div class="chk" data-nom="DEEE" style="display:flex;gap:8mm;align-items:center;margin:4mm 0 2mm">'
-            f'<div style="width:30mm;display:flex;justify-content:center;flex:none">{K.trace_svg("weee", 22, "#000")[0]}</div>'
+    return (f'<div class="chk" data-nom="DEEE" style="display:flex;gap:{b.get("ecart", 8)}mm;align-items:center;margin:{b.get("marge", "4mm 0 2mm")}">'
+            f'<div style="width:{b.get("largeur", 30)}mm;display:flex;justify-content:center;flex:none">{K.trace_svg("weee", b.get("logo", 22), "#000")[0]}</div>'
             f'<p style="margin:0">{t(b["texte"])}</p></div>')
+
+
+def ce_simple(b, ctx):
+    """Déclaration UE simplifiée (RED, annexe VII) : logo CE à gauche, paragraphes à droite."""
+    corps = ''.join(f'<p style="margin:0 0 1.6mm">{t(x)}</p>' for x in b['textes'])
+    return (f'<div class="chk" data-nom="CE" style="display:flex;gap:{b.get("ecart", 5)}mm;align-items:flex-start;margin:{b.get("marge", "1mm 0 2mm")}">'
+            f'<div style="flex:none;padding-top:0.8mm">{K.trace_svg("ce", b.get("logo", 12), "#000")[0]}</div>'
+            f'<div class="tt" style="flex:1;min-width:0">{corps}</div></div>')
+
+
+def qr(b, ctx):
+    """QR code (vectoriel) à gauche, titre et texte à droite (ex. lien vers le guide complet en ligne)."""
+    import segno
+    m = [list(r) for r in segno.make(b['url'], error='m', micro=False).matrix]
+    n, s = len(m), b.get('taille', 20)
+    d = ''.join(f'M{x} {y}h1v1h-1z' for y, row in enumerate(m) for x, v in enumerate(row) if v)
+    code = (f'<svg viewBox="-3 -3 {n + 6} {n + 6}" shape-rendering="crispEdges" style="width:{s}mm;height:{s}mm;display:block;background:#fff">'
+            f'<path d="{d}" fill="#000"/></svg>')   # zone de silence de 3 modules, fond blanc
+    tit = f'<b style="color:{BLEU};display:block;margin-bottom:0.8mm">{t(b["titre"])}</b>' if b.get('titre') else ''
+    return (f'<div class="chk encadre" data-nom="QR code" style="align-items:center;gap:{b.get("ecart", 4)}mm;margin:{b.get("marge", "1mm 0 2mm")}">'
+            f'<div style="flex:none">{code}</div>'
+            f'<div style="flex:1;min-width:0">{tit}{t(b.get("texte", ""))}</div></div>')
 
 
 def normes_html(n):
@@ -290,7 +314,7 @@ def photo_a_venir(b, ctx):
 BLOCS = {'barre': barre, 'p': p, 'puces': puces, 'num': num, 'etape': etape, 'telephones': telephones, 'image': image,
          'encadre': encadre, 'espace': espace, 'emballage': emballage, 'entretien': entretien, 'garantie': garantie,
          'deee': deee, 'ce': ce, 'raccordement': raccordement, 'percage': percage, 'photo_a_venir': photo_a_venir, 'figure': figure, 'tel_texte': tel_texte,
-         'legende': legende, 'image_texte': image_texte, 'images': images, 'svg': svg}
+         'legende': legende, 'image_texte': image_texte, 'images': images, 'svg': svg, 'ce_simple': ce_simple, 'qr': qr}
 
 
 # ======================================================================== pages
@@ -544,13 +568,14 @@ def main():
     marque = json.load(open(os.path.join(K.MOTEUR, 'marque.json'), encoding='utf-8'))
     produit = json.load(open(os.path.join(dossier, 'produit.json'), encoding='utf-8'))
     P = K.deep_merge({k: v for k, v in marque.items() if not k.startswith('_')}, produit)
-    contenu = json.load(open(os.path.join(dossier, 'guide', 'contenu.json'), encoding='utf-8'))
+    source = sys.argv[sys.argv.index('--source') + 1] if '--source' in sys.argv else 'guide'
+    contenu = json.load(open(os.path.join(dossier, source, 'contenu.json'), encoding='utf-8'))
     configurer(contenu)
     modele = re.sub(r'[^A-Za-z0-9_-]', '', P['modele'])
     prefixe = contenu.get('fichier', 'guide')
-    tmp = os.path.join(tempfile.gettempdir(), f'guide_{modele}')
+    tmp = os.path.join(tempfile.gettempdir(), f'guide_{modele}' + ('' if source == 'guide' else f'_{source}'))
     os.makedirs(tmp, exist_ok=True)
-    out = os.path.join(dossier, 'guide')
+    out = os.path.join(dossier, source)
     n_conf = len(re.findall(r'\{\{.*?\}\}', json.dumps([contenu[lg] for lg in contenu['langues']], ensure_ascii=False)))
     pages_total = sum(len(contenu[lg]) for lg in contenu['langues'])
 

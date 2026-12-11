@@ -151,3 +151,28 @@ Best regards,
 
 [Name]
 Daewoo Security (Liz Invest SAS)
+
+## Envoi du guide v3 au format TC690 (11/12/2026)
+
+**Subject: Daewoo IF505 (C690) — quick guide resized to your TC690 format, print-ready**
+
+Hello,
+
+As you asked, we have resized our quick installation guide to the size of your manual TC690. Please find attached the new file: `IF505_guide_dossier_fournisseur.pdf` (version 3).
+
+- Page 1: printing specifications (English and Chinese) and an overview of all pages.
+- Pages 2 to 33: the print-ready file (74 × 85 mm, 32 pages, CMYK, 3 mm bleed, text converted to outlines).
+
+Please note:
+
+1. It is **one single booklet of 32 pages**, 74 × 85 mm, saddle-stitched, with the same paper and binding as your TC690, printed in the exact page order of the file. Page 17 (the English cover) is inside the booklet: this is intended.
+2. This version **replaces our previous A5 guide (version 2)** and your manual TC690. Please put one booklet in each box and do not add any other manual, logo or company name.
+3. Please confirm that 32 pages is fine for you and fits in the box, and tell us if the price changes compared with your TC690.
+4. Before mass production, please send us a photo of the printed booklet (cover and pages 16–17) for approval.
+5. Reminder: we still need the **signed letter on your company letterhead** confirming that the IF505 is identical to the C690 tested by NTEK, and the **EN 18031-1 / EN 18031-2 report** (see our message of 8 December).
+
+Thank you,
+Best regards,
+
+[Name]
+Daewoo Security (Liz Invest SAS)
