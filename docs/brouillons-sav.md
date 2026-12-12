@@ -68,9 +68,21 @@ quand un ticket passe en priorité haute.
   sa note.
 - Défaut trouvé : les demandes du formulaire du site arrivent depuis
   `noreply@notify.daewoo-security.fr`, et l'app répondait à cette adresse
-  technique. Correction demandée à Lovable le 12/12 (extraction du vrai
-  client, garde-fou à l'envoi, recalcul des tickets existants). En attendant,
-  la routine signale ces tickets dans la note.
+  technique. Corrigé par Lovable le 12/12 : le vrai client est extrait du
+  bloc « De » (70 tickets recalculés), badge « Formulaire du site », envoi
+  refusé vers toute adresse noreply / notify.daewoo-security.fr. Les tickets
+  « Votre devis… » venant de `contact@notify.daewoo-security.fr` ne sont pas
+  recalculés : y répondre depuis Outlook.
+- Synchro bloquée après la première publication : un mail de 16,9 Mo
+  dépassait la limite de calcul du serveur à chaque passage. Corrigé le
+  12/12 : seuls les 400 premiers Ko d'un mail sont importés (mention « Mail
+  volumineux… à consulter dans Outlook »), progression enregistrée après
+  chaque mail, boîtes traitées indépendamment, dernière erreur enregistrée
+  dans `mailbox_sync.last_error` et signalée par un triangle orange dans
+  l'app. Les deux boîtes se synchronisent de nouveau (vérifié à 11:17 UTC).
+- Second passage manuel le 12/12 vers 11 h UTC : 7 tickets, dont 4
+  brouillons prêts (2 en priorité haute) et 3 « pas de réponse nécessaire »
+  (2 notifications Chronopost, 1 relais du standard A3COM).
 
 ## Règles
 
