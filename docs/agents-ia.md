@@ -13,6 +13,7 @@ respecter. Dernières évolutions dans « Historique ».
 | Analyste ventes | `analyste-ventes.md` | Actif, testé, fusionné dans `main` |
 | Rédacteur SEO (blog) | `redacteur-seo.md` | Actif, testé sur données réelles le 29/10/2026 (GSC Wizard) |
 | Optimisation du site | `optimisation-site.md` + `scripts/audit-site.js` | Actif, testé sur données réelles le 29/10/2026 |
+| Brouillons SAV | consigne dans `docs/brouillons-sav.md` | Actif depuis le 12/12/2026 (remplace l'agent Chatbase « Franck » pour les réponses aux mails) |
 
 L'agent « Optimisation du site » remplace l'agent proposé « Audit fiches
 produits / SEO » (fusion décidée par le dirigeant le 29/10/2026).
@@ -83,6 +84,13 @@ Wizard) ») n'a plus de tâche.
 | Article SEO hebdo | `trig_01SwJUzM3793Tso6WRRn6Wbv` | mercredi 6h44 | actif |
 | Audit du site hebdo | `trig_01Qs6W29kZhAavyhtwjPZxdG` | vendredi 6h47 | actif à partir du 6/11/2026 (mis en pause pour sauter le 30/10, réactivation automatique le 30/10 à 7h30) |
 
+Exception : la tâche « Brouillons SAV – app tickets »
+(`trig_016gaXnRj32dBipKPhTqg2FJ`, lundi au vendredi, toutes les heures de
+8h07 à 18h07) lance une nouvelle session à chaque exécution, pour ne pas
+alourdir une session partagée. Ses connecteurs (Lovable, Shopify, Notion)
+s'ajoutent à la main sur https://claude.ai/code/routines/trig_016gaXnRj32dBipKPhTqg2FJ.
+Voir `docs/brouillons-sav.md`.
+
 Le paramètre `connectors` de `create_trigger` n'est pas disponible pour
 cette organisation. Une tâche lancée dans une nouvelle session à chaque fois
 n'aurait donc ni Shopify, ni Notion, ni la recherche Google. Il faut
@@ -130,6 +138,14 @@ disparaît :
    section « Tâches planifiées » de cette note.
 
 ## Historique
+
+### Brouillons SAV par Claude (12/12/2026)
+
+L'application Lovable « Gestionticketsdaewoo » devient la boîte de
+réception du SAV (contact@ et support@, synchro serveur, nouveau design,
+bibliothèque de documents). Claude y prépare les brouillons de réponse à la
+place de l'agent Chatbase. Détails, garde-fous et consigne :
+`docs/brouillons-sav.md`.
 
 ### Bascule du rédacteur SEO vers GSC Wizard (29/10/2026)
 
