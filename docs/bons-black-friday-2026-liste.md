@@ -133,3 +133,25 @@ Non éligibles : 9 commandes du Pack Ultime (sans bon d'achat, du 27/11 au
 Fichier d'envoi (commande, e-mail du client, montant) : CSV provisoire du
 07/12 remis au dirigeant ; version définitive programmée le 15/12 à 8h.
 Il n'est jamais enregistré dans le dépôt.
+
+
+## Point définitif au 15/12/2026, 8h
+
+Requête refaite sur toutes les commandes du 13/11 00h au 01/12 9h contenant un
+pack (SKU `PK-`) : aucune nouvelle annulation, aucun remboursement, aucun
+retour depuis le 07/12. #202221295 reste écartée (remboursée). Les 9 commandes
+du Pack Ultime restent hors bon. #202221667 a été expédiée le 09/12.
+
+**Total : 58 commandes, 59 bons, 2 790 €** (18 × 30 €, 31 × 50 €, 10 × 70 €),
+inchangé depuis le 07/12.
+
+- **Envoi le 15/12 : 39 commandes, 40 bons, 2 000 €** (10 × 30 €, 20 × 50 €,
+  10 × 70 €), toutes expédiées au plus tard le 27/11.
+- **À décider : 19 commandes, 19 bons, 790 €** (8 × 30 €, 11 × 50 €) :
+  13 expédiées le 30/11, 5 le 01/12 et #202221667 le 09/12. Le délai de
+  14 jours après livraison n'est pas forcément écoulé le 15/12 (Shopify ne
+  connaît pas les dates de livraison).
+
+Fichiers d'envoi (commande, e-mail du client, montant) remis au dirigeant le
+15/12 : envoi du jour, à décider, liste complète. Ils ne sont pas enregistrés
+dans le dépôt. Aucun code de réduction créé.
