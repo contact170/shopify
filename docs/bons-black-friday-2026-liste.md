@@ -155,3 +155,23 @@ inchangé depuis le 07/12.
 Fichiers d'envoi (commande, e-mail du client, montant) remis au dirigeant le
 15/12 : envoi du jour, à décider, liste complète. Ils ne sont pas enregistrés
 dans le dépôt. Aucun code de réduction créé.
+
+## Bons créés le 16/12/2026
+
+Décision du dirigeant (16/12) : bons créés et envoyés pour les 58 commandes,
+y compris les 19 « à décider ».
+
+- 59 codes de réduction créés dans Shopify (un par bon), étiquette
+  `bon-black-friday-2026`, titre « Bon Black Friday 30/50/70 € · n° de
+  commande » (« · 1/2 » et « · 2/2 » pour la commande à 2 packs).
+- Réglages : montant fixe sur toute la commande, utilisable par tout détenteur
+  du code, une seule utilisation, valable du 16/12/2026 au 31/03/2027 23h59
+  (heure de Paris), sans minimum d'achat, non cumulable (ni avec un autre
+  code, ni avec une remise automatique).
+- Format du code : BF + montant + 6 caractères aléatoires. Les codes ne sont
+  pas recopiés ici.
+- Contrôle : premier bon relu (statut actif, réglages conformes) et testé au
+  calcul de commande (50 € déduits) ; les 58 autres créés sans erreur.
+- Envoi : aucune messagerie connectée à la session. Le dirigeant envoie lui-même
+  les 58 e-mails (un par commande, prénom, montant et code) à partir de la page
+  et du fichier Excel remis le 16/12, qui restent hors du dépôt.
