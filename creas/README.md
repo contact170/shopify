@@ -10,7 +10,7 @@ puis rendus en images et en vidéos par Chromium (Playwright).
 |---|---|
 | `export/meta-noel/` | 10 visuels « Offre de Noël », en 1080×1350 (fil, 4:5) et 1080×1920 (Stories/Reels, 9:16) |
 | `export/meta-alma/` | 10 visuels « paiement en plusieurs fois avec Alma », mêmes formats |
-| `export/youtube/` | 10 vidéos MP4 1920×1080, 30 i/s, H.264 (piste audio silencieuse) |
+| `export/youtube/` | 10 vidéos MP4 1920×1080, 30 i/s, H.264, avec musique (AAC 48 kHz stéréo, −14 LUFS) |
 | `export/youtube/miniatures/` | 10 miniatures YouTube 1280×720 (JPEG) |
 
 ## Sources
@@ -47,21 +47,21 @@ node tools/render-miniatures.js export/youtube/miniatures
 
 Prérequis : Node 18+, Playwright avec Chromium, Python 3 avec Pillow, ffmpeg.
 
-## Musique (à faire)
+## Musique
 
-Les vidéos sortent avec une piste audio muette. Une musique instrumentale par vidéo
-est prévue dans `tools/musique-prompts.json` (consigne, durée), à générer avec
-ElevenLabs Music v2.5 sur Higgsfield (environ 50 crédits pour les 10 pistes).
-Une fois les fichiers posés dans `musique/` (ex. `musique/V01-offre-noel.mp3`) :
+Chaque vidéo a sa musique instrumentale, générée sur Higgsfield (ElevenLabs Music v2.5).
+Les consignes sont dans `tools/musique-prompts.json` et les fichiers d'origine dans `musique/`.
+Pour refaire le mixage (par exemple après avoir regénéré une vidéo, qui ressort muette) :
 
 ```bash
-for v in export/youtube/V*.mp4; do n=$(basename "$v" .mp4); bash tools/ajout-musique.sh "$v" "musique/$n.mp3"; done
+python3 tools/ajout-musique.py export/youtube/V09-dissuasion.mp4 musique/V09-dissuasion.mp3
 ```
 
-Le script coupe la musique à la durée de la vidéo, ajoute un fondu d'entrée et de
-sortie, normalise le volume à −14 LUFS (niveau de lecture YouTube) et ne réencode
-pas l'image. Avant diffusion, vérifier que l'offre Higgsfield utilisée autorise
-l'usage commercial des musiques générées.
+Le script retire le silence de tête et ajuste très légèrement le tempo (moins de 8 %,
+hauteur conservée) pour que l'accord final tombe sur le logo de fin. Si l'écart est
+plus grand (V03), il coupe la musique avec un fondu. Il normalise le volume à −14 LUFS,
+le niveau de lecture YouTube, et limite les crêtes. L'image n'est pas réencodée.
+Prérequis supplémentaire : ffmpeg compilé avec Rubber Band.
 
 ## Règles suivies
 
@@ -69,9 +69,11 @@ l'usage commercial des musiques générées.
   (dernières échéances arrondies au centime inférieur, première échéance qui absorbe l'écart).
   Le 10× est toujours accompagné de « Un crédit vous engage et doit être remboursé.
   Vérifiez vos capacités de remboursement avant de vous engager. » et n'affiche aucun
-  montant tant que le TAEG n'est pas connu.
+  montant tant que le TAEG n'est pas connu (les 7,34 % de frais client Alma ne sont pas
+  un TAEG).
 - Prix barrés : prix du même équipement composé avec le configurateur du site
   (métachamp `custom.prix_reference`), mention présente sur chaque création concernée.
-- Chiffres repris du site et des fiches produits uniquement. Pas de chiffre de décibels
-  dans les vidéos : la page d'accueil annonce 110 dB alors que les fiches sirènes indiquent
-  100 à 105 dB, à trancher avant de l'ajouter.
+- Chiffres repris du site et des fiches produits uniquement. Sirènes : 110 dB, chiffre
+  confirmé par Daewoo le 20/12/2026 (V09, N03). Batterie de secours : formulation vague
+  volontaire (« selon le modèle »), l'autonomie dépend de la centrale.
+- Offre de Noël : prolongée jusqu'au jeudi 31 décembre 2026, 23 h 59 (N09).
