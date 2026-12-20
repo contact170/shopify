@@ -1,0 +1,106 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>V03 – Installée en 30 minutes</title>
+<link rel="stylesheet" href="../shared/daewoo.css"><link rel="stylesheet" href="../shared/motion.css">
+<style>
+.s1 .cadre{display:grid;grid-template-columns:1fr 600px;gap:80px;align-items:center}
+.s1 h1{font-size:128px;margin-top:30px}
+.s1 .lead{margin-top:40px}
+.chrono{position:relative;width:560px;height:560px}
+.chrono svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.chrono .fondc{stroke:rgba(255,255,255,.1)}
+.chrono .arc{stroke:var(--jaune);stroke-dasharray:1571;stroke-dashoffset:1571;animation:arc 3.2s var(--e-io) calc(var(--t0) + .9s) both;filter:drop-shadow(0 0 18px rgba(255,216,77,.45))}
+@keyframes arc{to{stroke-dashoffset:0}}
+.chrono .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.chrono .val b{font-family:var(--titre);font-weight:700;font-size:200px;letter-spacing:-.05em;line-height:.9}
+.chrono .val span{font-size:34px;color:var(--gris);margin-top:6px}
+.s2 .cadre{padding-top:160px}
+.s2 h2{font-size:88px}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:60px;position:relative}
+.etape .carte{height:330px;border-radius:32px;padding:26px}
+.etape .num{display:flex;align-items:center;gap:18px;margin-top:32px}
+.etape .num b{width:60px;height:60px;border-radius:50%;background:var(--jaune);color:var(--marine);font-family:var(--titre);font-size:32px;display:flex;align-items:center;justify-content:center;flex:none}
+.etape .num span{font-family:var(--titre);font-weight:700;font-size:42px;letter-spacing:-.02em}
+.etape p{font-size:27px;color:var(--gris);margin-top:12px;line-height:1.4}
+.appli{height:100%;border-radius:20px;background:linear-gradient(160deg,#142a61,#09112c);display:flex;align-items:center;justify-content:center;gap:26px;color:#fff}
+.appli .ico-app{width:120px;height:120px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.appli .ico-app img{width:96px}
+.appli .nm{font-family:var(--titre);font-weight:700;font-size:34px;line-height:1.1;text-align:left}
+.appli .nm small{display:block;font-family:var(--texte);font-weight:400;font-size:22px;color:var(--gris);margin-top:6px}
+.s3 .cadre{display:grid;grid-template-columns:780px 1fr;gap:40px;align-items:center}
+.s3 h2{font-size:96px;margin-top:24px}
+.s3 .lead{margin-top:34px}
+.orbite{position:relative;height:760px}
+.orbite .acc{position:absolute;width:210px;height:210px;border-radius:40px;background:#fff;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.orbite .acc img{width:100%;height:100%;object-fit:contain}
+.orbite .pos{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:360px}
+.orbite .compteur b{display:block;font-family:var(--titre);font-weight:700;font-size:230px;color:var(--jaune);letter-spacing:-.05em;line-height:.9}
+.orbite .compteur>span{font-size:32px;color:var(--gris)}
+.s4 h2{font-size:100px}
+.s4 .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:64px}
+.s4 .tuile{flex-direction:column;align-items:flex-start;padding:44px 42px}
+.s4 .cadre{display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+</style></head>
+<body data-f="169" data-dur="30">
+<div class="fond-nuit"></div><div class="aurore"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<img class="logo-fixe" src="../assets/img/logo-daewoo-blanc.png" alt="" style="animation:fade 1s var(--e-out) .2s both,sortie .6s var(--e-in) 25.4s forwards">
+
+<section class="sc s1" data-t="0-5.6"><div class="cadre">
+  <div>
+    <div class="oeil-v up" style="--d:.2s">Sans technicien</div>
+    <h1 class="titre"><span class="mask"><span style="--d:.35s">Votre alarme,</span></span><span class="mask"><span style="--d:.5s"><em>installée en</em></span></span><span class="mask"><span style="--d:.65s"><em>30 minutes.</em></span></span></h1>
+    <p class="lead up" style="--d:1.2s">Par vous-même, dès réception.<br><b>Les accessoires sont sans fil.</b></p>
+  </div>
+  <div class="chrono pop" style="--d:.4s">
+    <svg viewBox="0 0 560 560"><circle class="fondc" cx="280" cy="280" r="250" fill="none" stroke-width="14"/><circle class="arc" cx="280" cy="280" r="250" fill="none" stroke-width="14" stroke-linecap="round"/></svg>
+    <div class="val"><b data-compte="30" data-at=".9" data-duree="3.2">0</b><span>minutes</span></div>
+  </div>
+</div></section>
+
+<section class="sc s2" data-t="5.6-13.6"><div class="cadre">
+  <h2 class="titre"><span class="mask"><span style="--d:.2s">3 étapes, <em>c'est tout.</em></span></span></h2>
+  <div class="etapes">
+    <div class="etape monte" style="--d:.6s"><div class="carte"><img src="../assets/img/centrale-touch.jpg" alt=""></div>
+      <div class="num"><b>1</b><span>Branchez la centrale</span></div><p>Elle se connecte au Wi-Fi de la maison.</p></div>
+    <div class="etape monte" style="--d:2s"><div class="carte"><img src="../assets/img/wps305.webp" alt="" style="width:50%;float:left"><img src="../assets/img/wdv301.webp" alt="" style="width:50%"></div>
+      <div class="num"><b>2</b><span>Posez les détecteurs</span></div><p>Portes, fenêtres, pièces de vie : sans fil, sans travaux.</p></div>
+    <div class="etape monte" style="--d:3.4s"><div class="carte" style="padding:0;overflow:hidden"><div class="appli"><div class="ico-app"><img src="../assets/img/logo-daewoo-marine.png" alt=""></div><div class="nm">Daewoo<br>Home Connect<small>Application gratuite</small></div></div></div>
+      <div class="num"><b>3</b><span>Installez l'appli</span></div><p>Vous pilotez tout depuis votre téléphone.</p></div>
+  </div>
+</div></section>
+
+<section class="sc s3" data-t="13.6-20.6"><div class="cadre">
+  <div>
+    <div class="oeil-v up" style="--d:.2s">Évolutive</div>
+    <h2 class="titre"><span class="mask"><span style="--d:.3s">Elle grandit</span></span><span class="mask"><span style="--d:.45s"><em>avec votre maison.</em></span></span></h2>
+    <p class="lead up" style="--d:1s">Caméras, sirènes, détecteurs, canon à fumée : vous la complétez <b>quand vous voulez.</b></p>
+  </div>
+  <div class="orbite">
+    <div class="pos"><div class="compteur pop" style="--d:.5s"><b><span data-compte="60" data-at=".6" data-duree="2.2">0</span></b><span>accessoires<br>possibles*</span></div></div>
+    <div class="acc pop" style="--d:.8s;left:40px;top:20px"><img src="../assets/img/cam-w503.webp" alt=""></div>
+    <div class="acc pop" style="--d:1s;right:30px;top:10px"><img src="../assets/img/cam-w512mw.webp" alt=""></div>
+    <div class="acc pop" style="--d:1.2s;right:0;top:290px"><img src="../assets/img/sirene-wos305s.webp" alt=""></div>
+    <div class="acc pop" style="--d:1.4s;right:60px;bottom:10px"><img src="../assets/img/canon-f502w.webp" alt=""></div>
+    <div class="acc pop" style="--d:1.6s;left:60px;bottom:20px"><img src="../assets/img/wps305.webp" alt=""></div>
+    <div class="acc pop" style="--d:1.8s;left:0;top:290px"><img src="../assets/img/wrc305.webp" alt=""></div>
+  </div>
+  <p class="mentions-v fade" style="--d:1s">*Avec la centrale Vigilia. Capacité variable selon la centrale.</p>
+</div></section>
+
+<section class="sc s4" data-t="20.6-25.6"><div class="cadre">
+  <h2 class="titre"><span class="mask"><span style="--d:.2s">Une question ? <em>On vous répond.</em></span></span></h2>
+  <div class="grille">
+    <div class="tuile monte" style="--d:.5s"><span class="ic" data-ico="bulle"></span><div><b>Équipe en France</b><span>Avant comme après l'achat</span></div></div>
+    <div class="tuile monte" style="--d:.65s"><span class="ic" data-ico="bouclier"></span><div><b>Garantie 2 ans</b><span>Sur tout le matériel</span></div></div>
+    <div class="tuile monte" style="--d:.8s"><span class="ic" data-ico="retour"></span><div><b>Retour sous 14 jours</b><span>Si elle ne vous convient pas</span></div></div>
+  </div>
+</div></section>
+
+<section class="sc s5 reste" data-t="25.6-30"><div class="cadre fin">
+  <img class="logo-fin up" style="--d:.2s" src="../assets/img/logo-daewoo-blanc.png" alt="">
+  <div class="sig"><span class="mask"><span style="--d:.4s">Installée par vous, <em>sans abonnement.</em></span></span></div>
+  <span class="url pop" style="--d:.9s">daewoo-security.fr <span>→</span></span>
+  <div class="rangee up" style="--d:1.2s"><span class="chip"><i data-ico="horloge"></i>30 min, sans technicien</span><span class="chip"><i data-ico="euro"></i>0 €/mois à vie</span><span class="chip"><i data-ico="camion"></i>Expédié sous 24 h</span></div>
+</div></section>
+
+<div class="grain" style="opacity:.05"></div><div class="vignette"></div>
+<script src="../shared/deco.js"></script><script src="../shared/motion.js"></script>
+</body></html>

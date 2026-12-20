@@ -1,0 +1,111 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>V07 – Une seule application</title>
+<link rel="stylesheet" href="../shared/daewoo.css"><link rel="stylesheet" href="../shared/motion.css">
+<style>
+.centre{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.s1 h1{font-size:146px;margin-top:36px}
+.s1 .lead{margin-top:44px}
+.s2 .cadre{display:grid;grid-template-columns:1fr 520px;gap:110px;align-items:center;padding-top:110px}
+.s2 h2{font-size:88px;margin-top:24px}
+.s2 .liste{display:grid;gap:26px;margin-top:50px}
+.s2 .coche{font-size:36px}
+.tel{transform:scale(1.22);transform-origin:center}
+.ntf{animation:notif .9s var(--e-out) calc(var(--t0) + var(--d,0s)) both}
+@keyframes notif{from{opacity:0;transform:translateY(-36px) scale(.94)}to{opacity:1;transform:none}}
+.s3 .cadre{display:grid;grid-template-columns:1fr 760px;gap:90px;align-items:center}
+.s3 h2{font-size:92px;margin-top:24px}
+.s3 .lead{margin-top:34px}
+.modes{position:relative;background:linear-gradient(160deg,#10205a,#09112c);border:1.5px solid rgba(255,255,255,.14);border-radius:44px;padding:48px;box-shadow:0 50px 100px rgba(0,0,0,.45)}
+.modes .tt{font-size:26px;color:var(--gris);font-weight:500}
+.modes .boutons{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:26px;background:rgba(255,255,255,.06);border-radius:30px;padding:10px}
+.modes .sel{position:absolute;top:10px;bottom:10px;left:10px;width:calc((100% - 20px)/3);border-radius:24px;background:var(--jaune);box-shadow:0 12px 30px rgba(255,216,77,.3);
+  animation:selec 1s var(--e-io) calc(var(--t0) + 1.8s) both}
+@keyframes selec{from{transform:translateX(0)}to{transform:translateX(100%)}}
+.modes .bt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 0;font-family:var(--titre);font-weight:700;font-size:32px}
+.modes .bt svg{width:52px;height:52px}
+.modes .bt.a{animation:enoir 1s var(--e-io) calc(var(--t0) + 1.8s) both}
+.modes .bt.b{animation:enblanc 1s var(--e-io) calc(var(--t0) + 1.8s) both}
+@keyframes enoir{from{color:var(--marine)}to{color:#fff}}
+@keyframes enblanc{from{color:#fff}to{color:var(--marine)}}
+.modes .etat{display:flex;align-items:center;gap:16px;margin-top:34px;font-size:28px}
+.modes .etat i{width:16px;height:16px;border-radius:50%;background:var(--vert);box-shadow:0 0 0 7px rgba(34,197,94,.2);display:block;flex:none}
+.modes .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.modes .acc span{font-size:22px;padding:8px 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.18)}
+.modes .acc span.on{border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.12)}
+.modes .acc span.off{color:var(--gris-2)}
+.s4 .cadre{display:flex;flex-direction:column;align-items:center;padding-top:150px}
+.s4 h2{font-size:92px;text-align:center}
+.s4 .ronde{display:flex;justify-content:center;gap:30px;margin-top:70px}
+.s4 .p{width:250px;text-align:center}
+.s4 .p .carte{height:250px;border-radius:40px;padding:22px}
+.s4 .p span{display:block;font-family:var(--titre);font-weight:600;font-size:30px;margin-top:22px}
+</style></head>
+<body data-f="169" data-dur="30">
+<div class="fond-nuit"></div><div class="aurore"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<img class="logo-fixe" src="../assets/img/logo-daewoo-blanc.png" alt="" style="animation:fade 1s var(--e-out) .2s both,sortie .6s var(--e-in) 25.4s forwards">
+
+<section class="sc s1" data-t="0-5.2"><div class="cadre centre">
+  <div class="oeil-v up" style="--d:.2s">Application Daewoo Home Connect</div>
+  <h1 class="titre"><span class="mask"><span style="--d:.4s">Toute votre maison,</span></span><span class="mask"><span style="--d:.6s"><em>dans votre poche.</em></span></span></h1>
+  <p class="lead up" style="--d:1.3s">Alarme et caméras, <b>réunies dans une seule application gratuite.</b></p>
+</div></section>
+
+<section class="sc s2" data-t="5.2-13"><div class="cadre">
+  <div>
+    <div class="oeil-v up" style="--d:.2s">Où que vous soyez</div>
+    <h2 class="titre"><span class="mask"><span style="--d:.3s">Vous savez tout,</span></span><span class="mask"><span style="--d:.45s"><em>tout de suite.</em></span></span></h2>
+    <div class="liste">
+      <div class="coche gauche" style="--d:1s"><span class="ck" data-ico="cadenas"></span><span>Armez et désarmez à distance</span></div>
+      <div class="coche gauche" style="--d:1.25s"><span class="ck" data-ico="oeil"></span><span>Consultez vos caméras en direct</span></div>
+      <div class="coche gauche" style="--d:1.5s"><span class="ck" data-ico="cloche"></span><span>Recevez les alertes de votre système</span></div>
+    </div>
+  </div>
+  <div class="droite" style="--d:.2s"><div class="tel"><div class="ecran"><div class="ile"></div>
+    <div class="heure">14:32</div><div class="date">Dimanche 20 décembre</div>
+    <div class="notifs">
+      <div class="notif ntf" style="--d:1.4s"><div class="ico"><img src="../assets/img/logo-daewoo-marine.png" alt=""></div><div class="tx"><div class="l1"><span>DAEWOO HOME</span><span>08:12</span></div><div class="l2">Alarme activée</div><div class="l3">Tous les détecteurs sont actifs</div></div></div>
+      <div class="notif ntf" style="--d:2.6s"><div class="ico"><img src="../assets/img/logo-daewoo-marine.png" alt=""></div><div class="tx"><div class="l1"><span>DAEWOO HOME</span><span>à l'instant</span></div><div class="l2">Mouvement · Jardin</div><div class="l3">Touchez pour voir la caméra en direct</div></div></div>
+    </div>
+  </div></div></div>
+</div></section>
+
+<section class="sc s3" data-t="13-19.6"><div class="cadre">
+  <div>
+    <div class="oeil-v up" style="--d:.2s">Mode Maison</div>
+    <h2 class="titre"><span class="mask"><span style="--d:.3s">Protégé chez vous,</span></span><span class="mask"><span style="--d:.45s"><em>même la nuit.</em></span></span></h2>
+    <p class="lead up" style="--d:.9s">Vos accès restent surveillés pendant que vous dormez. <b>Vous choisissez les accessoires actifs.</b></p>
+  </div>
+  <div class="modes droite" style="--d:.3s">
+    <div class="tt">Mode de votre alarme</div>
+    <div class="boutons"><div class="sel"></div>
+      <div class="bt a"><span data-ico="cadenas"></span>Absent</div>
+      <div class="bt b"><span data-ico="maison"></span>Maison</div>
+      <div class="bt"><span data-ico="retour"></span>Désarmé</div>
+    </div>
+    <div class="etat fade" style="--d:2.4s"><i></i>Mode Maison activé</div>
+    <div class="acc fade" style="--d:2.7s"><span class="on">Porte d'entrée</span><span class="on">Fenêtres</span><span class="on">Garage</span><span class="off">Salon</span><span class="off">Couloir</span></div>
+  </div>
+</div>
+<p class="mentions-v fade" style="--d:1s">Interface simplifiée, à titre d'illustration.</p></section>
+
+<section class="sc s4" data-t="19.6-25.6"><div class="cadre">
+  <h2 class="titre"><span class="mask"><span style="--d:.2s">Caméras, détecteurs, sirènes :</span></span><span class="mask"><span style="--d:.35s"><em>tout se pilote d'un geste.</em></span></span></h2>
+  <div class="ronde">
+    <div class="p monte" style="--d:.6s"><div class="carte"><img src="../assets/img/cam-w503.webp" alt=""></div><span>Caméras</span></div>
+    <div class="p monte" style="--d:.75s"><div class="carte"><img src="../assets/img/centrale-touch-xl.jpg" alt=""></div><span>Centrale</span></div>
+    <div class="p monte" style="--d:.9s"><div class="carte"><img src="../assets/img/wps305.webp" alt=""></div><span>Détecteurs</span></div>
+    <div class="p monte" style="--d:1.05s"><div class="carte"><img src="../assets/img/sirene-wos305s.webp" alt=""></div><span>Sirènes</span></div>
+    <div class="p monte" style="--d:1.2s"><div class="carte"><img src="../assets/img/canon-f502w.webp" alt=""></div><span>Canon à fumée</span></div>
+  </div>
+</div></section>
+
+<section class="sc s5 reste" data-t="25.6-30"><div class="cadre fin">
+  <img class="logo-fin up" style="--d:.2s" src="../assets/img/logo-daewoo-blanc.png" alt="">
+  <div class="sig"><span class="mask"><span style="--d:.4s">Votre alarme, <em>dans votre poche.</em></span></span></div>
+  <span class="url pop" style="--d:.9s">daewoo-security.fr <span>→</span></span>
+  <div class="rangee up" style="--d:1.2s"><span class="chip"><i data-ico="tel"></i>Application gratuite</span><span class="chip"><i data-ico="euro"></i>0 €/mois à vie</span><span class="chip"><i data-ico="bouclier"></i>Garantie 2 ans</span></div>
+  <p class="mentions-v fade" style="--d:1.2s;text-align:center">L'application et les caméras nécessitent une connexion Internet.</p>
+</div></section>
+
+<div class="grain" style="opacity:.05"></div><div class="vignette"></div>
+<script src="../shared/deco.js"></script><script src="../shared/motion.js"></script>
+</body></html>

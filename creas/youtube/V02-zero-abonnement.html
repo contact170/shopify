@@ -1,0 +1,104 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>V02 – Zéro abonnement</title>
+<link rel="stylesheet" href="../shared/daewoo.css"><link rel="stylesheet" href="../shared/motion.css">
+<style>
+.centre{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.s1 h1{font-size:150px;margin-top:40px}
+.s1 h1 .rouge{color:#ff5a6e}
+.s1 .lead{margin-top:44px}
+.s2 .cadre{display:grid;grid-template-columns:1fr 760px;gap:90px;align-items:center}
+.s2 h2{font-size:84px;margin-top:24px}
+.s2 .total{font-family:var(--titre);font-weight:700;font-size:150px;letter-spacing:-.045em;line-height:1;margin-top:34px;color:#ff5a6e;white-space:nowrap}
+.s2 .total small{font-size:.5em;color:#fff;letter-spacing:-.02em}
+.s2 .lead{margin-top:26px}
+.mois{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.mois i{display:flex;align-items:center;justify-content:center;height:96px;border-radius:18px;background:rgba(255,90,110,.14);border:1.5px solid rgba(255,90,110,.45);
+  font-style:normal;font-family:var(--titre);font-weight:600;font-size:22px;color:#ffb3bd}
+.mois-l{font-size:24px;color:var(--gris-2);margin-top:20px;text-align:center}
+.s3 .zero{font-family:var(--titre);font-weight:700;font-size:400px;letter-spacing:-.06em;line-height:.85;color:var(--jaune)}
+.s3 .zero sup{font-size:.32em;vertical-align:top;position:relative;top:.18em;margin-left:.04em;letter-spacing:-.02em}
+.s3 .apres{font-family:var(--titre);font-weight:700;font-size:72px;letter-spacing:-.03em;margin-top:30px}
+.s3 .rangee{justify-content:center;margin-top:54px;gap:20px}
+.s4 .cadre{display:grid;grid-template-columns:1fr 520px;gap:100px;align-items:center;padding-top:110px}
+.s4 h2{font-size:92px;margin-top:24px}
+.s4 .lead{margin-top:34px}
+.s4 .tel{transform:scale(1.22);transform-origin:center}
+.s4 .notif{opacity:0}
+.s4 .ntf{animation:notif .9s var(--e-out) calc(var(--t0) + var(--d,0s)) both}
+@keyframes notif{from{opacity:0;transform:translateY(-36px) scale(.94)}to{opacity:1;transform:none}}
+.s5 h2{font-size:120px;margin-top:20px}
+.s5 .gros{font-family:var(--titre);font-weight:700;font-size:230px;color:var(--jaune);letter-spacing:-.05em;line-height:1;white-space:nowrap}
+</style></head>
+<body data-f="169" data-dur="33">
+<div class="fond-nuit"></div><div class="aurore"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<img class="logo-fixe" src="../assets/img/logo-daewoo-blanc.png" alt="" style="animation:fade 1s var(--e-out) .2s both,sortie .6s var(--e-in) 28.2s forwards">
+
+<section class="sc s1" data-t="0-5.4"><div class="cadre centre">
+  <div class="oeil-v up" style="--d:.2s">Alarme avec télésurveillance</div>
+  <h1 class="titre"><span class="mask"><span style="--d:.4s"><span class="rouge">35 à 40 €</span> par mois.</span></span><span class="mask"><span style="--d:.6s"><em>Chaque mois.</em></span></span></h1>
+  <p class="lead up" style="--d:1.4s">C'est le prix moyen d'un abonnement de télésurveillance en France*.</p>
+  <p class="mentions-v fade" style="--d:1.6s">*Abonnements de télésurveillance constatés en France : 35 à 40 € par mois.</p>
+</div></section>
+
+<section class="sc s2" data-t="5.4-12">
+  <div class="cadre">
+    <div>
+      <div class="oeil-v up" style="--d:.2s">Au bout de 3 ans</div>
+      <h2 class="titre"><span class="mask"><span style="--d:.3s">Vous avez déjà payé</span></span></h2>
+      <div class="total up" style="--d:.6s"><span data-compte="1260" data-at=".8" data-duree="2.4">0</span> <small>à</small> <span data-compte="1440" data-at=".8" data-duree="2.4">0</span> €</div>
+      <p class="lead up" style="--d:2.4s"><b>Et les prélèvements continuent.</b></p>
+    </div>
+    <div class="fade" style="--d:.3s">
+      <div class="mois" id="mois"></div>
+      <div class="mois-l">36 prélèvements</div>
+    </div>
+  </div>
+  <p class="mentions-v fade" style="--d:1s">Calcul sur la base de 35 à 40 € par mois pendant 36 mois.</p>
+</section>
+
+<section class="sc s3" data-t="12-17.6"><div class="cadre centre">
+  <div class="oeil-v up" style="--d:.2s">Avec une alarme Daewoo</div>
+  <div class="zero pop" style="--d:.45s">0<sup>€</sup></div>
+  <div class="apres"><span class="mask"><span style="--d:.8s">par mois. <em>À vie.</em></span></span></div>
+  <div class="rangee">
+    <span class="chip up" style="--d:1.3s"><i data-ico="check"></i>Sans contrat ni engagement</span>
+    <span class="chip up" style="--d:1.45s"><i data-ico="check"></i>Le matériel est à vous</span>
+    <span class="chip up" style="--d:1.6s"><i data-ico="check"></i>Il vous suit si vous déménagez</span>
+  </div>
+</div></section>
+
+<section class="sc s4" data-t="17.6-23.6">
+  <div class="cadre">
+    <div>
+      <div class="oeil-v up" style="--d:.2s">Tout est inclus</div>
+      <h2 class="titre"><span class="mask"><span style="--d:.3s">C'est vous</span></span><span class="mask"><span style="--d:.45s"><em>qui êtes prévenu.</em></span></span></h2>
+      <p class="lead up" style="--d:.9s">Notifications, sirène et application incluses.<br><b>Vous payez seulement le matériel, une seule fois.</b></p>
+    </div>
+    <div class="droite" style="--d:.2s"><div class="tel"><div class="ecran"><div class="ile"></div>
+      <div class="heure">14:32</div><div class="date">Dimanche 20 décembre</div>
+      <div class="notifs">
+        <div class="notif ntf" style="--d:1s"><div class="ico"><img src="../assets/img/logo-daewoo-marine.png" alt=""></div><div class="tx"><div class="l1"><span>DAEWOO HOME</span><span>à l'instant</span></div><div class="l2">Mouvement · Jardin</div><div class="l3">Touchez pour voir la caméra en direct</div></div></div>
+        <div class="notif ntf" style="--d:1.8s"><div class="ico"><img src="../assets/img/logo-daewoo-marine.png" alt=""></div><div class="tx"><div class="l1"><span>DAEWOO HOME</span><span>08:12</span></div><div class="l2">Alarme activée</div><div class="l3">Tous les détecteurs sont actifs</div></div></div>
+        <div class="notif ntf" style="--d:2.6s"><div class="ico" style="color:#09112c"><span data-ico="euro" style="display:flex;width:26px;height:26px"></span></div><div class="tx"><div class="l1"><span>VOTRE BANQUE</span><span>le 1er</span></div><div class="l2">Abonnement : 0,00 €</div><div class="l3">Ce mois-ci. Et les suivants.</div></div></div>
+      </div>
+    </div></div></div>
+  </div>
+</section>
+
+<section class="sc s5" data-t="23.6-28.6"><div class="cadre centre">
+  <h2 class="titre"><span class="mask"><span style="--d:.2s">Sur 3 ans, vous gardez</span></span></h2>
+  <div class="gros pop" style="--d:.6s">jusqu'à <span data-compte="1300" data-at=".7" data-duree="1.6">0</span> €</div>
+  <h2 class="titre" style="font-size:96px;margin-top:10px"><span class="mask"><span style="--d:1s"><em>dans votre poche.</em></span></span></h2>
+  <p class="mentions-v fade" style="--d:1.2s">Comparaison entre 36 mois de télésurveillance à 40 €/mois (1 440 €) et le Pack Vigilia à 139,90 €, payé une seule fois.</p>
+</div></section>
+
+<section class="sc s6 reste" data-t="28.6-33"><div class="cadre fin">
+  <img class="logo-fin up" style="--d:.2s" src="../assets/img/logo-daewoo-blanc.png" alt="">
+  <div class="sig"><span class="mask"><span style="--d:.4s">L'alarme maison <em>sans abonnement.</em></span></span></div>
+  <span class="url pop" style="--d:.9s">daewoo-security.fr <span>→</span></span>
+  <div class="rangee up" style="--d:1.2s"><span class="chip"><i data-ico="euro"></i>Packs avec caméra dès 139,90 €</span><span class="chip"><i data-ico="camion"></i>Expédié sous 24 h</span><span class="chip"><i data-ico="bouclier"></i>Garantie 2 ans</span></div>
+</div></section>
+
+<div class="grain" style="opacity:.05"></div><div class="vignette"></div>
+<script>document.addEventListener('DOMContentLoaded',()=>{let h='';for(let i=1;i<=36;i++)h+=`<i class="pop" style="--d:${(.5+i*.055).toFixed(2)}s">${i}</i>`;document.getElementById('mois').innerHTML=h;});</script>
+<script src="../shared/deco.js"></script><script src="../shared/motion.js"></script>
+</body></html>

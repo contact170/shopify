@@ -1,0 +1,93 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>V08 – Coupure de courant ou de box</title>
+<link rel="stylesheet" href="../shared/daewoo.css"><link rel="stylesheet" href="../shared/motion.css">
+<style>
+.centre{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.s1 h1{font-size:150px}
+.s1 .l2{margin-top:10px}
+.s1 .barre-off{color:rgba(255,255,255,.95)}
+.panne{position:absolute;inset:0;background:#02040c;pointer-events:none;animation:panne 1.6s steps(1) calc(var(--t0) + 1.5s) both;opacity:0}
+@keyframes panne{0%{opacity:0}8%{opacity:.85}14%{opacity:.1}22%{opacity:.9}30%{opacity:.3}40%{opacity:.78}100%{opacity:.78}}
+.s1 .cadre{z-index:2}
+.s1 .ico-l{display:inline-flex;width:120px;height:120px;color:#ff5a6e;margin-bottom:30px}
+.s2 .cadre{display:grid;grid-template-columns:720px 1fr;gap:90px;align-items:center}
+.s2 .zone{position:relative;height:620px}
+.s2 .carte{position:absolute;inset:0;padding:40px}
+.s2 h2{font-size:96px;margin-top:24px}
+.s2 .lead{margin-top:34px}
+.batt{display:flex;align-items:center;gap:30px;margin-top:50px}
+.batt .corps{position:relative;width:300px;height:140px;border:6px solid #fff;border-radius:28px;padding:10px}
+.batt .corps:after{content:"";position:absolute;right:-24px;top:40px;width:14px;height:48px;border-radius:0 8px 8px 0;background:#fff}
+.batt .niv{height:100%;border-radius:16px;background:linear-gradient(90deg,#22c55e,#4ade80);transform-origin:left;animation:niv 2.4s var(--e-io) calc(var(--t0) + 1.2s) both;box-shadow:0 0 30px rgba(74,222,128,.5)}
+@keyframes niv{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+.batt b{font-family:var(--titre);font-weight:700;font-size:44px;line-height:1.1}
+.batt b small{display:block;font-family:var(--texte);font-weight:400;font-size:26px;color:var(--gris);margin-top:6px}
+.s3 .cadre{display:grid;grid-template-columns:1fr 620px;gap:90px;align-items:center}
+.s3 h2{font-size:92px;margin-top:24px}
+.s3 .lead{margin-top:34px}
+.antenne{position:relative;height:620px;display:flex;align-items:center;justify-content:center}
+.antenne .onde{position:absolute;width:260px;height:260px;border-radius:50%;border:3px solid rgba(255,216,77,.7)}
+.antenne .coeur{position:relative;width:220px;height:220px;border-radius:60px;background:var(--jaune);color:var(--marine);display:flex;align-items:center;justify-content:center;box-shadow:0 30px 70px rgba(255,216,77,.35);z-index:2}
+.antenne .coeur svg{width:120px;height:120px}
+.antenne .bulle{position:absolute;z-index:3;display:flex;align-items:center;gap:14px;background:#fff;color:var(--marine);border-radius:24px;padding:18px 26px;font-family:var(--titre);font-weight:700;font-size:32px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.antenne .bulle svg{width:34px;height:34px;color:var(--rouge)}
+.s4 .cadre{display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+.s4 h2{font-size:96px}
+.s4 .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:60px}
+.s4 .tuile{flex-direction:column;align-items:flex-start}
+</style></head>
+<body data-f="169" data-dur="29">
+<div class="fond-nuit"></div><div class="aurore"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<img class="logo-fixe" src="../assets/img/logo-daewoo-blanc.png" alt="" style="animation:fade 1s var(--e-out) 5.6s both,sortie .6s var(--e-in) 24.4s forwards">
+
+<section class="sc s1" data-t="0-5.6">
+  <div class="panne"></div>
+  <div class="cadre centre">
+    <span class="ico-l pop" style="--d:.2s" data-ico="eclair"></span>
+    <h1 class="titre"><span class="mask"><span style="--d:.3s">Coupure de courant ?</span></span><span class="mask l2"><span style="--d:2.6s"><em>Box internet coupée ?</em></span></span></h1>
+  </div>
+</section>
+
+<section class="sc s2" data-t="5.6-12.4"><div class="cadre">
+  <div class="zone gauche" style="--d:.2s"><div class="carte"><img class="zoom" src="../assets/img/centrale-touch-xl.jpg" alt=""><div class="reflet" style="--d:1.4s"></div></div></div>
+  <div>
+    <div class="oeil-v up" style="--d:.2s">Batterie de secours intégrée</div>
+    <h2 class="titre"><span class="mask"><span style="--d:.3s">La centrale</span></span><span class="mask"><span style="--d:.45s"><em>prend le relais.</em></span></span></h2>
+    <div class="batt up" style="--d:.9s"><div class="corps"><div class="niv"></div></div><b>Elle reste en marche<small>pendant plusieurs heures, selon le modèle.</small></b></div>
+  </div>
+</div></section>
+
+<section class="sc s3" data-t="12.4-19.6"><div class="cadre">
+  <div>
+    <div class="oeil-v up" style="--d:.2s">Secours 4G</div>
+    <h2 class="titre"><span class="mask"><span style="--d:.3s">Box coupée ?</span></span><span class="mask"><span style="--d:.45s"><em>L'alerte passe encore.</em></span></span></h2>
+    <p class="lead up" style="--d:1s">Avec une carte SIM, la centrale vous prévient <b>par SMS et par appel</b>, même sans Internet.</p>
+  </div>
+  <div class="antenne">
+    <span class="onde pulse" style="--d:.8s"></span><span class="onde pulse" style="--d:1.33s"></span><span class="onde pulse" style="--d:1.86s"></span>
+    <div class="coeur pop" style="--d:.4s" data-ico="antenne"></div>
+    <div class="bulle pop" style="--d:1.6s;left:0;top:90px"><span data-ico="tel" style="display:flex;width:34px;height:34px"></span>SMS</div>
+    <div class="bulle pop" style="--d:2.2s;right:0;bottom:110px"><span data-ico="cloche" style="display:flex;width:34px;height:34px"></span>Appel</div>
+  </div>
+</div>
+<p class="mentions-v fade" style="--d:1s">Secours 4G sur les centrales Vigilia +, Touch et Touch XL. Carte SIM et forfait opérateur nécessaires, non inclus.</p></section>
+
+<section class="sc s4" data-t="19.6-24.6"><div class="cadre">
+  <h2 class="titre"><span class="mask"><span style="--d:.2s">Elle veille. <em>Quoi qu'il arrive.</em></span></span></h2>
+  <div class="grille">
+    <div class="tuile monte" style="--d:.5s"><span class="ic" data-ico="batterie"></span><div><b>Batterie de secours</b><span>Intégrée à la centrale</span></div></div>
+    <div class="tuile monte" style="--d:.65s"><span class="ic" data-ico="antenne"></span><div><b>Secours 4G</b><span>Alerte par SMS et par appel</span></div></div>
+    <div class="tuile monte" style="--d:.8s"><span class="ic" data-ico="cloche"></span><div><b>Alertes en temps réel</b><span>Sur votre téléphone</span></div></div>
+  </div>
+</div></section>
+
+<section class="sc s5 reste" data-t="24.6-29"><div class="cadre fin">
+  <img class="logo-fin up" style="--d:.2s" src="../assets/img/logo-daewoo-blanc.png" alt="">
+  <div class="sig"><span class="mask"><span style="--d:.4s">Coupure ? <em>Elle prend le relais.</em></span></span></div>
+  <span class="url pop" style="--d:.9s">daewoo-security.fr <span>→</span></span>
+  <div class="rangee up" style="--d:1.2s"><span class="chip"><i data-ico="euro"></i>0 €/mois à vie</span><span class="chip"><i data-ico="horloge"></i>Installée en 30 min</span><span class="chip"><i data-ico="bouclier"></i>Garantie 2 ans</span></div>
+  <p class="mentions-v fade" style="--d:1.2s;text-align:center">Secours 4G sur Vigilia +, Touch et Touch XL. Carte SIM non incluse.</p>
+</div></section>
+
+<div class="grain" style="opacity:.05"></div><div class="vignette"></div>
+<script src="../shared/deco.js"></script><script src="../shared/motion.js"></script>
+</body></html>

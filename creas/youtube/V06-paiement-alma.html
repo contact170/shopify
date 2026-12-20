@@ -1,0 +1,114 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>V06 – Paiement en plusieurs fois avec Alma</title>
+<link rel="stylesheet" href="../shared/daewoo.css"><link rel="stylesheet" href="../shared/motion.css">
+<style>
+.s1 .cadre{display:grid;grid-template-columns:1fr 720px;gap:70px;align-items:center}
+.s1 h1{font-size:120px;margin-top:34px}
+.s1 .paiement{font-size:27px;padding:10px 12px 10px 24px}
+.s1 .paiement .alma{font-size:28px;padding:6px 16px 8px}
+.s1 .lead{margin-top:36px}
+.zone{position:relative;height:700px}
+.zone .carte{position:absolute;inset:0;padding:30px;overflow:hidden}
+.zone .etiq{position:absolute;left:-40px;bottom:50px;z-index:3;background:linear-gradient(160deg,#10205a,#09112c);border:1.5px solid rgba(255,216,77,.38);border-radius:26px;padding:20px 28px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.zone .etiq .d{font-size:24px;color:var(--gris);font-weight:500}
+.zone .etiq .p{font-family:var(--titre);font-weight:700;font-size:64px;color:var(--jaune);letter-spacing:-.04em;line-height:1;margin-top:4px}
+.s2 .cadre{display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:190px}
+.s2 h2{font-size:88px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:58px}
+.opt{border-radius:36px;padding:44px 44px 40px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1.5px solid rgba(255,255,255,.14);position:relative}
+.opt.vedette{border-color:rgba(255,216,77,.55);background:linear-gradient(160deg,rgba(255,216,77,.14),rgba(255,216,77,.03))}
+.opt .x{font-family:var(--titre);font-weight:700;font-size:150px;letter-spacing:-.05em;line-height:.9}
+.opt .x small{font-size:.5em}
+.opt .f{display:inline-block;margin-top:22px;font-family:var(--titre);font-weight:700;font-size:34px;padding:8px 18px;border-radius:12px;background:var(--jaune);color:var(--marine)}
+.opt .f.frais{background:rgba(255,255,255,.14);color:#fff}
+.opt .c{font-size:28px;color:var(--gris);margin-top:20px}
+.aver{position:absolute;left:140px;right:140px;bottom:46px;font-size:25px;line-height:1.4;color:#fff;font-weight:500;border-left:4px solid var(--jaune);padding-left:20px}
+.aver small{display:block;font-size:19px;color:rgba(255,255,255,.6);font-weight:400;margin-top:4px}
+.s3 .cadre{display:grid;grid-template-columns:520px 1fr;gap:90px;align-items:center}
+.s3 .zone{height:560px}
+.s3 h2{font-size:80px}
+.s3 .sous{font-size:32px;color:var(--gris);margin-top:16px}
+.frise{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px}
+.frise .rail{position:absolute;left:12.5%;right:12.5%;top:27px;height:3px;background:rgba(255,255,255,.15)}
+.frise .rail i{position:absolute;inset:0;background:var(--jaune);transform-origin:left;animation:trait 2.4s var(--e-io) calc(var(--t0) + 1s) both;display:block}
+.ech{text-align:center;position:relative}
+.ech .pt{width:56px;height:56px;border-radius:50%;margin:0 auto;background:var(--marine);border:3px solid var(--jaune);display:flex;align-items:center;justify-content:center}
+.ech .pt:after{content:"";width:22px;height:22px;border-radius:50%;background:var(--jaune)}
+.ech .q{font-size:26px;color:var(--gris);margin-top:22px}
+.ech .m{font-family:var(--titre);font-weight:700;font-size:62px;letter-spacing:-.04em;margin-top:6px}
+.ech:first-child .m{color:var(--jaune)}
+.s3 .tot{margin-top:56px;font-size:32px;font-weight:500}
+.s3 .tot b{color:var(--jaune)}
+.s4 .cadre{display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+.s4 h2{font-size:96px}
+.s4 .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:60px}
+.s4 .tuile{flex-direction:column;align-items:flex-start}
+.s4 .tuile .n{font-family:var(--titre);font-weight:700;font-size:30px;color:var(--jaune)}
+.s5 .sig{font-size:70px}
+</style></head>
+<body data-f="169" data-dur="30.5">
+<div class="fond-nuit"></div><div class="aurore"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<img class="logo-fixe" src="../assets/img/logo-daewoo-blanc.png" alt="" style="animation:fade 1s var(--e-out) .2s both,sortie .6s var(--e-in) 25.4s forwards">
+
+<section class="sc s1" data-t="0-5.6"><div class="cadre">
+  <div>
+    <div class="paiement up" style="--d:.2s">Paiement en plusieurs fois avec <span class="alma">Alma</span></div>
+    <h1 class="titre"><span class="mask"><span style="--d:.35s">Votre alarme,</span></span><span class="mask"><span style="--d:.5s">en 3 ou 4 fois</span></span><span class="mask"><span style="--d:.65s"><em>sans frais.</em></span></span></h1>
+    <p class="lead up" style="--d:1.2s">Protégez votre maison dès maintenant.<br><b>Réglez à votre rythme.</b></p>
+  </div>
+  <div class="zone droite" style="--d:.3s"><div class="flotte" style="position:absolute;inset:0">
+    <div class="carte"><img class="zoom" src="../assets/img/psi.webp" alt=""><div class="reflet" style="--d:1.5s"></div></div>
+    <div class="etiq up" style="--d:1.3s"><div class="d">Pack alarme + caméras</div><div class="p">369,90 €</div></div></div></div>
+</div>
+<p class="mentions-v fade" style="--d:1.4s">Pack Sécurité Intégrale. Paiement en 3 ou 4 fois sans frais par carte bancaire, sous réserve d'acceptation par Alma.</p></section>
+
+<section class="sc s2" data-t="5.6-13">
+  <div class="cadre">
+    <h2 class="titre"><span class="mask"><span style="--d:.2s">3 façons de <em>payer en plusieurs fois.</em></span></span></h2>
+    <div class="opts">
+      <div class="opt monte" style="--d:.5s"><div class="x">3<small>×</small></div><span class="f">sans frais</span><div class="c">Dès le premier euro</div></div>
+      <div class="opt vedette monte" style="--d:.7s"><div class="x">4<small>×</small></div><span class="f">sans frais</span><div class="c">Dès 100 € d'achat</div></div>
+      <div class="opt monte" style="--d:.9s"><div class="x">10<small>×</small></div><span class="f frais">avec frais</span><div class="c">Dès 200 € d'achat</div></div>
+    </div>
+  </div>
+  <div class="aver fade" style="--d:1.1s">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.
+    <small>Paiement en 10 fois : crédit soumis à conditions, sous réserve d'acceptation par Alma. Frais et coût total indiqués avant validation.</small></div>
+</section>
+
+<section class="sc s3" data-t="13-20"><div class="cadre">
+  <div class="zone gauche" style="--d:.2s"><div class="carte"><img class="zoom" src="../assets/img/psi.webp" alt=""></div></div>
+  <div>
+    <div class="oeil-v up" style="--d:.2s">Exemple · Pack Sécurité Intégrale</div>
+    <h2 class="titre" style="margin-top:22px"><span class="mask"><span style="--d:.3s">369,90 € en <em>4× sans frais.</em></span></span></h2>
+    <div class="frise">
+      <div class="rail"><i></i></div>
+      <div class="ech pop" style="--d:.9s"><div class="pt"></div><div class="q">Aujourd'hui</div><div class="m">92,49 €</div></div>
+      <div class="ech pop" style="--d:1.6s"><div class="pt"></div><div class="q">Dans 1 mois</div><div class="m">92,47 €</div></div>
+      <div class="ech pop" style="--d:2.3s"><div class="pt"></div><div class="q">Dans 2 mois</div><div class="m">92,47 €</div></div>
+      <div class="ech pop" style="--d:3s"><div class="pt"></div><div class="q">Dans 3 mois</div><div class="m">92,47 €</div></div>
+    </div>
+    <div class="tot up" style="--d:3.6s">Total : <b>369,90 €</b>, pas un centime de plus.</div>
+  </div>
+</div>
+<p class="mentions-v fade" style="--d:1s">Paiement en 4 fois sans frais par carte bancaire, sous réserve d'acceptation par Alma.</p></section>
+
+<section class="sc s4" data-t="20-25.6"><div class="cadre">
+  <h2 class="titre"><span class="mask"><span style="--d:.2s">Simple, <em>au moment de payer.</em></span></span></h2>
+  <div class="grille">
+    <div class="tuile monte" style="--d:.5s"><span class="ic" data-ico="carte"></span><div><span class="n">1</span><b>Choisissez Alma</b><span>Au moment de régler votre commande.</span></div></div>
+    <div class="tuile monte" style="--d:.65s"><span class="ic" data-ico="cadenas"></span><div><span class="n">2</span><b>Votre carte bancaire</b><span>Saisie sur une page sécurisée.</span></div></div>
+    <div class="tuile monte" style="--d:.8s"><span class="ic" data-ico="horloge"></span><div><span class="n">3</span><b>C'est tout</b><span>Les échéances sont prélevées chaque mois.</span></div></div>
+  </div>
+</div></section>
+
+<section class="sc s5 reste" data-t="25.6-30.5"><div class="cadre fin" style="padding-bottom:170px">
+  <img class="logo-fin up" style="--d:.2s" src="../assets/img/logo-daewoo-blanc.png" alt="">
+  <div class="sig"><span class="mask"><span style="--d:.4s">Votre alarme, <em>en 3× ou 4× sans frais.</em></span></span></div>
+  <span class="url pop" style="--d:.9s">daewoo-security.fr <span>→</span></span>
+  <div class="rangee up" style="--d:1.2s"><span class="chip"><i data-ico="euro"></i>0 €/mois à vie</span><span class="chip"><i data-ico="horloge"></i>Installée en 30 min</span><span class="chip"><i data-ico="bouclier"></i>Garantie 2 ans</span></div>
+  <div class="aver fade" style="--d:1s;text-align:left">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.
+    <small>Paiement en 3×, 4× sans frais ou 10× avec frais par carte bancaire, sous réserve d'acceptation par Alma.</small></div>
+</div></section>
+
+<div class="grain" style="opacity:.05"></div><div class="vignette"></div>
+<script src="../shared/deco.js"></script><script src="../shared/motion.js"></script>
+</body></html>

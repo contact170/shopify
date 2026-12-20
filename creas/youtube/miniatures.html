@@ -1,0 +1,58 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Miniatures YouTube</title>
+<link rel="stylesheet" href="../shared/daewoo.css">
+<style>
+html,body{width:1280px;height:720px}
+body{--W:1280px;--H:720px}
+.page{position:absolute;inset:0;padding:56px 64px;display:grid;grid-template-columns:1fr 470px;gap:34px;align-items:center}
+.logo{position:absolute;left:64px;top:52px;height:34px}
+.txt{padding-top:64px;min-width:0}
+.badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--titre);font-weight:700;font-size:26px;padding:10px 22px;border-radius:999px;background:var(--rouge);color:#fff;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 10px 30px rgba(200,16,46,.35)}
+.badge.jaune{background:var(--jaune);color:var(--marine);box-shadow:0 10px 30px rgba(255,216,77,.3)}
+.badge.alma{background:var(--alma);text-transform:none;letter-spacing:0}
+h1{font-family:var(--titre);font-weight:700;letter-spacing:-.045em;line-height:.92;font-size:112px;margin-top:26px}
+h1 span,h1 em{display:block;white-space:nowrap}
+h1 em{font-style:normal;color:var(--jaune)}
+.sous{font-size:34px;font-weight:500;color:#fff;margin-top:24px;display:flex;align-items:center;gap:14px}
+.sous:before{content:"";width:40px;height:3px;background:var(--jaune)}
+.vis{position:relative;height:560px;display:flex;align-items:center;justify-content:center}
+.vis .carte{width:450px;height:450px;padding:24px;transform:rotate(3deg)}
+.vis .carte .noeud{top:-52px;width:150px}
+.halo{position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,77,.3),transparent 62%)}
+.tel{transform:scale(.72) rotate(4deg)}
+</style></head>
+<body data-f="yt">
+<div class="fond-nuit"></div><div class="neige" id="neige"></div>
+<div class="page">
+  <img class="logo" src="../assets/img/logo-daewoo-blanc.png" alt="">
+  <div class="txt"><span class="badge" id="badge"></span><h1 id="titre"></h1><div class="sous" id="sous"></div></div>
+  <div class="vis"><div class="halo"></div><div id="visuel"></div></div>
+</div>
+<div class="grain" style="opacity:.06"></div><div class="vignette"></div>
+<script src="../shared/deco.js"></script>
+<script>
+const M = {
+ 1:{b:'★ Offre de Noël',bc:'',t:'Pack alarme<em>dès 399,90 €</em>',s:'Sans abonnement',img:'noel-vigilia-net.jpg',noeud:1,neige:1},
+ 2:{b:'Sans abonnement',bc:'jaune',t:'0 €/mois<em>à vie.</em>',s:'Alarme maison Daewoo',img:'pack-vigilia.jpg'},
+ 3:{b:'Sans technicien',bc:'jaune',t:'Installée<em>en 30 min.</em>',s:'Alarme sans fil',img:'touch-kit.webp'},
+ 4:{b:'Pack Sécurité Intégrale',bc:'jaune',t:'La caméra<em>solaire.</em>',s:'Rotative 355°',img:'cam-w512mw.webp'},
+ 5:{b:'Configurateur',bc:'jaune',t:'Jusqu\'à<em>−25 %</em>',s:'Votre alarme sur mesure',img:'elite-pa574.webp'},
+ 6:{b:'Alma',bc:'alma',t:'Votre alarme<em>en 4× sans frais</em>',s:'Sans abonnement',img:'psi.webp'},
+ 7:{b:'Appli gratuite',bc:'jaune',t:'Tout sur<em>votre téléphone.</em>',s:'Alarme + caméras',tel:1},
+ 8:{b:'Secours 4G',bc:'jaune',t:'Coupure ?<em>Elle veille.</em>',s:'Batterie de secours',img:'centrale-touch-xl.jpg'},
+ 9:{b:'Canon à fumée',bc:'',t:'Pièce opaque<em>en 8 s.</em>',s:'Dissuasion active',img:'canon-f502w.webp'},
+ 10:{b:'4,6/5 · 1 131 avis',bc:'jaune',t:'60 000<em>alarmes vendues.</em>',s:'Marque connue depuis 1971',img:'vision-duo.webp'}
+};
+const n = +new URLSearchParams(location.search).get('n') || 1, m = M[n];
+const B = document.getElementById('badge'); B.textContent = m.b; if (m.bc) B.classList.add(m.bc);
+const [l1, l2] = m.t.split('<em>'); document.getElementById('titre').innerHTML = `<span>${l1}</span><em>${l2.replace('</em>','')}</em>`; document.getElementById('sous').textContent = m.s;
+const h = document.querySelector('h1'), zone = document.querySelector('.txt');
+document.fonts.ready.then(() => { let f = 118; h.style.fontSize = f + 'px'; while (h.scrollWidth > zone.clientWidth && f > 60) { f -= 2; h.style.fontSize = f + 'px'; } document.body.dataset.pret = 1; });
+document.getElementById('visuel').innerHTML = m.tel
+ ? `<div class="tel"><div class="ecran"><div class="ile"></div><div class="heure">14:32</div><div class="date">Dimanche 20 décembre</div><div class="notifs">
+    <div class="notif"><div class="ico"><img src="../assets/img/logo-daewoo-marine.png"></div><div class="tx"><div class="l1"><span>DAEWOO HOME</span><span>à l'instant</span></div><div class="l2">Mouvement · Jardin</div><div class="l3">Touchez pour voir la caméra en direct</div></div></div>
+    <div class="notif"><div class="ico"><img src="../assets/img/logo-daewoo-marine.png"></div><div class="tx"><div class="l1"><span>DAEWOO HOME</span><span>08:12</span></div><div class="l2">Alarme activée</div><div class="l3">Tous les détecteurs sont actifs</div></div></div></div></div></div>`
+ : `<div class="carte">${m.noeud ? '<div class="noeud" data-noeud></div>' : ''}<img src="../assets/img/${m.img}" alt=""></div>`;
+if (m.noeud) document.querySelector('[data-noeud]').innerHTML = NOEUD;
+if (m.neige) window.addEventListener('DOMContentLoaded', () => neige(document.getElementById('neige'), 70));
+</script>
+</body></html>
