@@ -47,6 +47,22 @@ node tools/render-miniatures.js export/youtube/miniatures
 
 Prérequis : Node 18+, Playwright avec Chromium, Python 3 avec Pillow, ffmpeg.
 
+## Musique (à faire)
+
+Les vidéos sortent avec une piste audio muette. Une musique instrumentale par vidéo
+est prévue dans `tools/musique-prompts.json` (consigne, durée), à générer avec
+ElevenLabs Music v2.5 sur Higgsfield (environ 50 crédits pour les 10 pistes).
+Une fois les fichiers posés dans `musique/` (ex. `musique/V01-offre-noel.mp3`) :
+
+```bash
+for v in export/youtube/V*.mp4; do n=$(basename "$v" .mp4); bash tools/ajout-musique.sh "$v" "musique/$n.mp3"; done
+```
+
+Le script coupe la musique à la durée de la vidéo, ajoute un fondu d'entrée et de
+sortie, normalise le volume à −14 LUFS (niveau de lecture YouTube) et ne réencode
+pas l'image. Avant diffusion, vérifier que l'offre Higgsfield utilisée autorise
+l'usage commercial des musiques générées.
+
 ## Règles suivies
 
 - Alma : 3× et 4× sans frais affichés avec les montants calculés comme le site
