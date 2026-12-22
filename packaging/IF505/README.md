@@ -166,6 +166,7 @@ python3 packaging/_moteur/declaration.py packaging/IF505
 
 ## Historique
 
+- **Fichiers d'impression du guide (22/12/2026)** : images sans recompression JPEG, après le retour du fournisseur de l'EF503 sur des captures floues. Les 6 captures de l'application sont à remplacer par des captures haute définition (voir le README de l'EF503).
 - **Guide v3 (11/12/2026)** : à la demande du fournisseur, le guide passe au format de son manuel TC690 (74 × 85 mm au lieu de A5), en livret de 32 pages condensé (16 FR + 16 EN), avec un QR code vers le guide A5 complet, mis en ligne (`guide_complet/`, daewoo-security.fr/guide-if505).
 - **Boîte v4 (11/12/2026)** : fiche technique au dos, cadence corrigée à 15 i/s au lieu de 25 i/s. Le guide ne cite pas de cadence : il ne change pas.
 - **Cybersécurité (08/12/2026)** : exigence EN 18031 (règlement délégué (UE) 2022/30) identifiée comme manquante ; rapport demandé au fournisseur. La déclaration DoC-IF505-01 sera remplacée à réception.

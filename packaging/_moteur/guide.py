@@ -456,6 +456,10 @@ def html_langue(pages, ctx, b):
 
 
 MAG = '#EC008C'
+# Fichiers d'impression : images ni réduites ni recompressées en JPEG (sinon chaque passage de Ghostscript
+# ajoute des défauts de compression, visibles à l'impression sur les captures d'écran)
+SANS_PERTE = ['-dDownsampleColorImages=false', '-dDownsampleGrayImages=false', '-dAutoFilterColorImages=false',
+              '-dColorImageFilter=/FlateEncode', '-dAutoFilterGrayImages=false', '-dGrayImageFilter=/FlateEncode']
 ANNO = "Poppins, 'Noto Sans SC', sans-serif"
 
 
@@ -620,7 +624,7 @@ def main():
             rendre(3, 'impression')
             src = gris_en_noir(os.path.join(tmp, 'impression.pdf'), os.path.join(tmp, 'impression_gris.pdf'))
             K.run(['gs', '-q', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite', '-sColorConversionStrategy=CMYK',
-                   '-sProcessColorModel=DeviceCMYK', '-dCompatibilityLevel=1.6', '-dNoOutputFonts',
+                   '-sProcessColorModel=DeviceCMYK', '-dCompatibilityLevel=1.6', '-dNoOutputFonts', *SANS_PERTE,
                    f'-sOutputFile={pdf_imp}', src])
             print('› Dossier fournisseur (fiche d’impression anglais / chinois + fichier d’impression)…')
             for f in os.listdir(tmp):
@@ -633,7 +637,7 @@ def main():
             open(os.path.join(tmp, 'bat.html'), 'w', encoding='utf-8').write(html)
             K.run(['node', os.path.join(K.MOTEUR, 'outils.js'), 'pdf', os.path.join(tmp, 'bat.html'), os.path.join(tmp, 'bat'), '297', '210', '1.5'])
             K.run(['gs', '-q', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite', '-sColorConversionStrategy=CMYK',
-                   '-sProcessColorModel=DeviceCMYK', '-dCompatibilityLevel=1.6', '-dNoOutputFonts',
+                   '-sProcessColorModel=DeviceCMYK', '-dCompatibilityLevel=1.6', '-dNoOutputFonts', *SANS_PERTE,
                    f'-sOutputFile={os.path.join(out, f"{modele}_{prefixe}_dossier_fournisseur.pdf")}', os.path.join(tmp, 'bat.pdf'), pdf_imp])
 
     print(f'\nAperçu : {out}/{modele}_{prefixe}_apercu.png')

@@ -137,7 +137,13 @@ python3 packaging/_moteur/guide.py packaging/EF503 --brouillon   # PDF numériqu
 python3 packaging/_moteur/guide.py packaging/EF503               # + PDF d'impression si tout est confirmé
 ```
 
+**Captures de l'application floues à l'impression (retour du fournisseur, 22/12/2026)** :
+- **Cause principale** : les captures de l'application (`packaging/_moteur/assets/guide/app_fr/` et `app_en/`) viennent du guide de la W512MW et ne font que 180 à 216 px de large. Le texte de l'application n'y fait que 3 à 5 px de haut : il ne peut pas être net une fois imprimé, quel que soit le réglage.
+- **Cause secondaire, corrigée le 22/12/2026** : le fichier d'impression recompressait ces images en JPEG à chaque passage dans Ghostscript (deux fois pour le dossier fournisseur), ce qui ajoutait des taches autour du texte. Les images sont désormais gardées sans perte : fichiers plus nets, mais plus lourds (dossier fournisseur de 12 Mo au lieu de 8 Mo).
+- **À faire** : remplacer les 13 captures, en français et en anglais, par des captures d'origine prises sur le téléphone (au moins 1080 px de large, sans compression), puis régénérer les guides EF503 et IF505 (qui utilise 6 de ces captures). La capture Bluetooth (`guide/images/app_*_ajout_bluetooth.jpg`, 924 × 2000 px) est assez fine.
+
 Historique du guide :
+- **Fichiers d'impression du 22/12/2026** : images sans recompression JPEG. Contenu inchangé (version 5).
 - **v4 (06/12/2026)** : page 9 refaite. La méthode Bluetooth est présentée en premier avec la capture de l'application, et vaut aussi pour une caméra raccordée en RJ45 ou PoE ; la méthode QR code passe en secours.
 - **v3 (04/12/2026)** : méthode d'ajout par Bluetooth (pages 8 et 9, caractéristiques), RoHS et Bluetooth dans la déclaration, kit de fixation et reset de 8 secondes confirmés.
 - **v2 (04/12/2026)** : déclaration UE complétée d'après le certificat CE (normes, puissance, date), page 7 refaite avec la photo du fournisseur (lecteur microSD intégré, bouton reset sur le câble).
