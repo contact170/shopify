@@ -490,6 +490,12 @@
                             {%- if acc.settings.photo_caption != blank -%}<figcaption>{{ acc.settings.photo_caption }}</figcaption>{%- endif -%}
                           </figure>
                         {%- endif -%}
+                        {%- if acc.settings.photo_2 != blank -%}
+                          <figure class="vg-acc__photo">
+                            {{ acc.settings.photo_2 | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 600px, 100vw', widths: '400, 700, 1000' }}
+                            {%- if acc.settings.photo_2_caption != blank -%}<figcaption>{{ acc.settings.photo_2_caption }}</figcaption>{%- endif -%}
+                          </figure>
+                        {%- endif -%}
                         {%- if acc.settings.extra != blank -%}<div class="vg-rte vg-acc__extra">{{ acc.settings.extra }}</div>{%- endif -%}
                         {%- if acc.settings.note != blank -%}
                           <div class="vg-note vg-note--warn"><span class="vg-note__icon">⚠️</span><div>{{ acc.settings.note }}</div></div>
@@ -892,6 +898,8 @@
         { "type": "text", "id": "video_label", "label": "Légende de la vidéo" },
         { "type": "image_picker", "id": "photo", "label": "Photo d'installation (dans la fiche)" },
         { "type": "text", "id": "photo_caption", "label": "Légende de la photo" },
+        { "type": "image_picker", "id": "photo_2", "label": "2e photo (dans la fiche)" },
+        { "type": "text", "id": "photo_2_caption", "label": "Légende de la 2e photo" },
         { "type": "richtext", "id": "extra", "label": "Texte complémentaire (installation physique…)" },
         { "type": "url", "id": "manual", "label": "Notice PDF", "info": "Apparaît dans la fiche et dans « Manuels à télécharger »." },
         { "type": "richtext", "id": "custom_steps", "label": "Procédure spécifique (remplace la procédure standard)", "info": "Pour les sirènes par exemple, qui ne s'ajoutent pas avec le bouton +." }
