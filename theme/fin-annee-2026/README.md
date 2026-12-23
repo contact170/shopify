@@ -1,0 +1,86 @@
+# Accueil de fin d'année (préparé le 23/12/2026 pour le 24/12)
+
+Copie de thème : **« Fin d'année sobre 24122026 (Claude) »**
+(`gid://shopify/OnlineStoreTheme/212357579092`), faite à partir du thème en ligne
+« Guide Vigilia complements 22122026 (Claude) » (212216447316). Non publiée : c'est le
+propriétaire qui la publie.
+
+Aperçu : https://daewoo-security.fr/?preview_theme_id=212357579092
+
+## Demande
+
+Dernière semaine de ventes : remettre en avant le Pack Sécurité Intégrale, garder le Pack
+Ultime dans une version plus sobre, remercier les clients, garder un peu de décoration de
+Noël sans plus, et dire que les produits sont en stock, que la boutique reste ouverte entre
+Noël et le Jour de l'An et que les livraisons continuent. L'offre de 5 % du configurateur
+sera sûrement prolongée jusqu'au 31/12 à minuit.
+
+## Accueil, dans l'ordre
+
+1. **Merci de fin d'année** (nouvelle section `sections/merci-accueil.liquid`) : fond blanc,
+   petite guirlande, « Merci de nous avoir fait confiance en 2026 », vœux de l'équipe et 3
+   points : En stock, Ouvert pendant les fêtes, Livraisons assurées (expédition sous 24 h
+   ouvrées, hors 25/12 et 01/01). Sur mobile, les 3 points passent en 3 colonnes (titres seuls).
+   Disparaît seule le 02/01/2027 à 0 h (vérifié aussi côté navigateur).
+2. **Pack Sécurité Intégrale** (`pv_psi`, inchangé sauf l'encart de comparaison, qui renvoie
+   maintenant au « Pack Ultime »).
+3. **Pack Ultime** (`noel_offre`, section `noel-accueil`) en version sobre : plus de neige, de
+   guirlande ni de nœud ; pastille, titre et bouton bleu et blanc ; étiquette « −33 % Prix
+   pack » ; haut de la photo rogné pour masquer le bandeau « Offre de Noël » imprimé sur les
+   photos du produit ; mention du prix barré (prix du même équipement au configurateur).
+4. **Encart configurateur** (`bf_w503`) : palette « Fin d'année » (sans rouge), libellé
+   « Fin d'année · Configurateur », textes et conditions **jusqu'au jeudi 31 décembre 2026
+   23h59**, fin automatique à cette date.
+5. Puis l'accueil habituel (`dwh_hero`, etc.).
+
+Titre principal (H1) : celui de `dwh_hero` (« L'alarme maison sans abonnement… »), seul H1 de
+la page (`titre_h2_jusqu` vidé ; `titre_h1_jusqu` du bloc Ultime vidé).
+
+Bandeau du haut (`psi_bandeau`) : message 1 « En stock · Ouvert pendant les fêtes : expédition
+sous 24 h ouvrées, même entre Noël et le Jour de l'An », lien vers /pages/pack-alarmes, sans
+date de fin (pas de compte à rebours) ; message 2 « Fin d'année : 5 % de remise en plus… »,
+fin le 31/12 23h59.
+
+Réglages exacts : `reglages-accueil.json`.
+
+## Fichiers existants modifiés dans la copie
+
+- `snippets/noel-offre.liquid` : nouveaux paramètres facultatifs, sans effet s'ils sont absents
+  (la page Offres du moment et l'accueil actuel restent identiques) :
+  `guirlande` / `noeud` (false : masqués), `sobre` (classe `noel--sobre` : bleu et blanc au lieu
+  de l'or et du rouge), `etiquette` (texte sous le pourcentage, défaut « Offre de Noël »),
+  `rogner` (classe `noel--rogne` : image en 100/86, calée en bas).
+- `sections/noel-accueil.liquid` : réglages « Guirlande en haut », « Nœud rouge sur la photo »,
+  « Couleurs sobres », « Texte de l'étiquette sur la photo », « Rogner le haut de la photo »,
+  passés au snippet.
+- `sections/bf-w503.liquid` : palette « Fin d'année (bleu nuit et or, sans rouge) »
+  (`bfc--sobre`, copie de `bfc--noel` avec la pastille dorée au lieu de rouge).
+- `snippets/dw-expedition.liquid` : jours fériés 2027 ajoutés à la liste par défaut
+  (01/01, 29/03, 01/05, 06/05, 08/05, 17/05, 14/07, 15/08, 01/11, 11/11, 25/12).
+
+Piège rencontré : le thème masque les `div` vides (`div:empty`), d'où
+`.mer .mer__guirlande{display:block;}` pour la guirlande (comme `.noel .noel__guirlande`).
+
+## Vérifications (23/12, aperçu, iPhone 13 et 1440 px)
+
+- Ordre des blocs conforme, un seul H1, guirlande visible en haut du remerciement.
+- Pack Ultime : sobre, sans neige ni nœud, photo sans « Offre de Noël », 399,90 € au lieu de
+  601,60 € (−33 %), « En stock · expédié demain ».
+- Encart configurateur visible, « Jusqu'au 31 décembre · Fin dans 8 j 3 h ».
+- Bandeau : les deux messages défilent, compte à rebours « Plus que 8 jours » sur le 2e.
+
+## À trancher avant de publier
+
+- **Prolongation des 5 % du configurateur** : la copie l'affiche jusqu'au 31/12, mais le
+  configurateur Lovable s'arrête toujours le 24/12 à 23h59 (`src/lib/christmasPromo.ts` :
+  `CHRISTMAS_END_ISO = "2026-12-25T00:00:00+01:00"`, `CHRISTMAS_END_HUMAN`, textes de
+  `ChristmasPromoBanner.tsx` et `LandingPage.tsx`, tests). Sans prolongation, remettre
+  `end_date` / `end_date_2` au 24/12 23:59:59 et les textes « jusqu'au 24 décembre ».
+- **Fiche Pack Ultime** (données boutique, non modifiées) : titre, titre SEO et photos disent
+  « Offre de Noël », et la description indique « Offre valable jusqu'au jeudi 24 décembre 2026
+  à minuit ». Les photos « Offre Ultime » d'avant Noël sont dans
+  `theme/offre-ultime-2026/images/`.
+- Stock : « Contacteur de porte WDS501 » et « Carte Micro SD Kingston 64 GB » sont à 0 dans
+  Shopify (affichés épuisés) alors que tout est en stock d'après le propriétaire.
+- En janvier : le remerciement disparaît seul le 02/01 ; le message 1 du bandeau n'a pas de
+  date de fin, à changer à la main.

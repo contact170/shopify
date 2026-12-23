@@ -1045,3 +1045,23 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   natif, panier) : plus aucune mention de rupture, aucune erreur JavaScript ni
   Liquid, pas de défilement horizontal. Prix au calcul de commande : Touch
   469,90 €, Vigilia 369,90 €, aucune remise automatique ajoutée.
+
+### Accueil de fin d'année, plus sobre (23/12, pour le 24/12)
+
+- Demande : dernière semaine de ventes, Pack Sécurité Intégrale en avant, Pack
+  Ultime gardé mais plus sobre, remerciement aux clients, un peu de Noël sans
+  plus ; insister sur le stock, l'ouverture entre Noël et le Jour de l'An et
+  les livraisons. Offre de 5 % du configurateur « sûrement » prolongée
+  jusqu'au 31/12 à minuit.
+- Copie « Fin d'année sobre 24122026 (Claude) » (212357579092), faite depuis
+  le thème en ligne du 22/12 : remerciement (nouvelle section, fin seule le
+  02/01) → Pack Sécurité Intégrale → Pack Ultime sobre (sans neige ni nœud,
+  bleu et blanc, photo rognée pour masquer « Offre de Noël ») → encart
+  configurateur « Fin d'année » jusqu'au 31/12 23h59 → accueil habituel.
+  Bandeau : « En stock · Ouvert pendant les fêtes… » et « Fin d'année : 5 %
+  en plus » jusqu'au 31/12. Détails : `theme/fin-annee-2026/README.md`.
+- Aperçu vérifié (iPhone 13 et 1440 px) : ordre conforme, un seul H1, aucune
+  erreur du thème.
+- En attente : prolongation des 5 % à faire aussi dans Lovable (le
+  configurateur s'arrête encore le 24/12 à 23h59) ; fiche Pack Ultime
+  (description « Offre valable jusqu'au jeudi 24 décembre 2026 à minuit »).
