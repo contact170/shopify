@@ -1065,3 +1065,7 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
 - En attente : prolongation des 5 % à faire aussi dans Lovable (le
   configurateur s'arrête encore le 24/12 à 23h59) ; fiche Pack Ultime
   (description « Offre valable jusqu'au jeudi 24 décembre 2026 à minuit »).
+- Prolongation des 5 % confirmée par le dirigeant (23/12) : Lovable modifié
+  (commit 35ceddb : fin au 01/01/2027 0 h, textes « 31 décembre », tests à
+  jour, 61 réussis), non publié. Les 4 codes de remise Noël du configurateur
+  expirent encore le 25/12 à 0 h : prolongation à faire avec son accord.

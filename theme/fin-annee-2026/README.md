@@ -71,11 +71,12 @@ Piège rencontré : le thème masque les `div` vides (`div:empty`), d'où
 
 ## À trancher avant de publier
 
-- **Prolongation des 5 % du configurateur** : la copie l'affiche jusqu'au 31/12, mais le
-  configurateur Lovable s'arrête toujours le 24/12 à 23h59 (`src/lib/christmasPromo.ts` :
-  `CHRISTMAS_END_ISO = "2026-12-25T00:00:00+01:00"`, `CHRISTMAS_END_HUMAN`, textes de
-  `ChristmasPromoBanner.tsx` et `LandingPage.tsx`, tests). Sans prolongation, remettre
-  `end_date` / `end_date_2` au 24/12 23:59:59 et les textes « jusqu'au 24 décembre ».
+- **Prolongation des 5 % du configurateur** (accord du propriétaire le 23/12) : Lovable
+  modifié le 23/12 (commit `35ceddb`, non publié, le propriétaire publie le 24/12) :
+  `CHRISTMAS_END_ISO = "2027-01-01T00:00:00+01:00"`, « 31 décembre à 23h59 » dans les textes,
+  tests mis à jour (61 tests réussis, lancés fichier par fichier). Reste à prolonger les 4 codes
+  de remise Noël utilisés par le configurateur (fin actuelle : 25/12 0 h, heure de Paris) jusqu'au
+  01/01/2027 0 h, avec l'accord du propriétaire.
 - **Fiche Pack Ultime** (données boutique, non modifiées) : titre, titre SEO et photos disent
   « Offre de Noël », et la description indique « Offre valable jusqu'au jeudi 24 décembre 2026
   à minuit ». Les photos « Offre Ultime » d'avant Noël sont dans
