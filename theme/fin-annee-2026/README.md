@@ -105,3 +105,20 @@ Piège rencontré : le thème masque les `div` vides (`div:empty`), d'où
   Shopify (affichés épuisés) alors que tout est en stock d'après le propriétaire.
 - En janvier : le remerciement disparaît seul le 02/01 ; le message 1 du bandeau n'a pas de
   date de fin, à changer à la main.
+
+## Fiche Pack Ultime (24/12, après publication de l'accueil)
+
+Le modèle `pack-gamme` n'affiche pas la description du produit : la mention du 31/12 n'était
+donc pas visible sur la fiche. Nouvelle copie **« Fiche Pack Ultime 31-12 24122026 (Claude) »**
+(`gid://shopify/OnlineStoreTheme/212392018260`), faite depuis le thème en ligne, à publier par
+le propriétaire :
+
+- `sections/pack-gamme.liquid` : réglages de section facultatifs « Message de fin d'offre »
+  (`offre_texte`) et « Fin du message » (`offre_fin`) ; pastille (style `.psi-compte`, classe
+  `.pk-offre`) en tête de la zone d'achat, masquée à la date de fin (côté serveur et
+  navigateur). Vides par défaut : aucun effet sur les autres packs.
+- `templates/product.pack-ultime.json` : « <strong>L'offre se termine le jeudi 31 décembre.</strong>
+  Profitez-en ! », fin le 2027-01-01T00:00:00+01:00.
+
+Vérifié en aperçu (1440 px et iPhone 13) : pastille sous le titre sur ordinateur, au-dessus du
+choix de la centrale sur mobile ; absente de la fiche Sécurité Intégrale ; aucune erreur.

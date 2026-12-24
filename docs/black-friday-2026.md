@@ -1099,3 +1099,7 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   depuis l'environnement de contrôle. Fiche Pack Ultime : le modèle
   pack-gamme n'affiche pas la description, donc pas de mention du 31/12 sur la
   fiche.
+- 24/12 : pastille « L'offre se termine le jeudi 31 décembre. Profitez-en ! »
+  ajoutée sur la fiche Pack Ultime (réglages de fin d'offre dans pack-gamme),
+  copie « Fiche Pack Ultime 31-12 24122026 (Claude) » (212392018260) à
+  publier par le dirigeant. Détails : theme/fin-annee-2026/README.md.
