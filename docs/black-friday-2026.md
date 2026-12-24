@@ -1069,3 +1069,7 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   (commit 35ceddb : fin au 01/01/2027 0 h, textes « 31 décembre », tests à
   jour, 61 réussis), non publié. Les 4 codes de remise Noël du configurateur
   expirent encore le 25/12 à 0 h : prolongation à faire avec son accord.
+- 24/12 : les 4 codes de remise Noël du configurateur sont prolongés jusqu'au
+  31/12 23h59 (heure de Paris) avec l'accord du dirigeant ; taux et montants
+  minimum inchangés, toujours actifs. À publier par le dirigeant : la copie
+  de thème et le configurateur Lovable.
