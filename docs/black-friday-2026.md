@@ -1103,3 +1103,9 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   ajoutée sur la fiche Pack Ultime (réglages de fin d'offre dans pack-gamme),
   copie « Fiche Pack Ultime 31-12 24122026 (Claude) » (212392018260) à
   publier par le dirigeant. Détails : theme/fin-annee-2026/README.md.
+- 24/12 (vers 10 h 30) : copie « Fiche Pack Ultime 31-12 24122026 (Claude) »
+  publiée par le dirigeant et vérifiée en ligne (1440 px et iPhone 13) : pastille
+  « L'offre se termine le jeudi 31 décembre. Profitez-en ! » visible sur la fiche
+  Pack Ultime (399,90 € au lieu de 601,60 €), absente de la fiche Sécurité
+  Intégrale ; accueil inchangé (remerciement bleu nuit avec flocons, Pack Ultime,
+  encart configurateur, un seul H1) ; aucune erreur, pas de défilement horizontal.
