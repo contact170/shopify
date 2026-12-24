@@ -1084,3 +1084,18 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   de retrait ou de hausse de prix, plus de compte à rebours), sur l'accueil,
   Offres du moment et la fiche produit (en ligne). Flocons qui tombent ajoutés
   au remerciement et neige réactivée sur le bloc Pack Ultime.
+- 24/12, après publication par le dirigeant : thème en ligne = « Fin d'année
+  sobre 24122026 (Claude) ». Contrôle en ligne (1440 px et iPhone 13) : ordre
+  remerciement → Sécurité Intégrale → Pack Ultime → configurateur → accueil
+  habituel, un seul H1, flocons, étoiles et guirlande présents, bouton « Voir
+  nos packs en stock », Pack Ultime 399,90 € au lieu de 601,60 € avec « L'offre
+  se termine le jeudi 31 décembre. Profitez-en ! », encart configurateur
+  « Jusqu'au 31 décembre · Fin dans 7 j 14 h », bandeau à deux messages, pas
+  de défilement horizontal, aucune erreur JavaScript du thème ; Offres du
+  moment : 9 cartes et même message. Les 4 codes du configurateur sont actifs
+  jusqu'au 31/12 ; calcul de commande test (3 articles configurateur, 329,70 €)
+  : 47,79 € de remise (14,5 %), conforme. Lovable : projet publié, version du
+  23/12 (31 décembre) ; le sous-domaine du configurateur n'est pas joignable
+  depuis l'environnement de contrôle. Fiche Pack Ultime : le modèle
+  pack-gamme n'affiche pas la description, donc pas de mention du 31/12 sur la
+  fiche.
