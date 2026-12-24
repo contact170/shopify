@@ -5,7 +5,8 @@
     Sur mobile, les points passent sur 3 colonnes et seuls leurs titres s'affichent.
   - Deux styles (24/12) : « Clair et sobre » (fond blanc, petite guirlande) ou « Bleu nuit et or »
     (plus festif : guirlande lumineuse, quelques étoiles qui scintillent). Bouton facultatif.
-  - Guirlande facultative en haut de la section.
+  - Guirlande facultative en haut de la section ; flocons qui tombent facultatifs (24/12, immobiles
+    si l'appareil demande moins d'animations).
   - Dates de début et de fin facultatives (heure de Paris) : la section ne s'affiche qu'entre ces dates.
     La date de fin est aussi vérifiée dans le navigateur, au cas où la page serait servie depuis le cache.
 {%- endcomment -%}
@@ -57,6 +58,11 @@
   .mer__etoiles svg{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);color:#ffd84d;opacity:.55;animation:merEtoile 3.2s ease-in-out var(--d) infinite;}
   @keyframes merLueur{to{opacity:.9;}}
   @keyframes merEtoile{0%,100%{opacity:.2;transform:scale(.75);}50%{opacity:.85;transform:scale(1);}}
+  .mer__neige{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+  .mer__neige i{position:absolute;top:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation:merTombe var(--t) linear var(--d) infinite;}
+  .mer:not(.mer--nuit) .mer__neige i{background:#b9c6e4;}
+  @keyframes merTombe{from{transform:translate3d(0,-10px,0);}to{transform:translate3d(var(--dx),640px,0);}}
+  @media (prefers-reduced-motion:reduce){.mer__neige i{animation:none;top:var(--y);}}
   .mer--nuit .mer__pastille{color:#ffd84d;}
   .mer--nuit .mer__titre{color:#fff;}
   .mer--nuit .mer__titre em{color:#ffd84d;}
@@ -102,6 +108,26 @@
       {%- for e in me_etoiles -%}
         {%- assign ev = e | split: ',' -%}
         <svg viewBox="0 0 24 24" style="--x:{{ ev[0] }};--y:{{ ev[1] }};--s:{{ ev[2] }};--d:{{ ev[3] }};" focusable="false"><path fill="currentColor" d="M12 0c.9 6.2 5.8 11.1 12 12-6.2.9-11.1 5.8-12 12-.9-6.2-5.8-11.1-12-12C6.2 11.1 11.1 6.2 12 0z"/></svg>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+  {%- if section.settings.snow -%}
+    <div class="mer__neige" aria-hidden="true">
+      {%- for i in (1..14) -%}
+        {%- liquid
+          assign nx = i | times: 41 | modulo: 100
+          assign ns = i | modulo: 3 | plus: 3
+          assign nt = i | times: 7 | modulo: 8 | plus: 10
+          assign nd = i | times: 13 | modulo: 12
+          assign ny = i | times: 29 | modulo: 90
+          assign mo = i | modulo: 4 | times: 12 | plus: 35
+          assign ndx = 16
+          assign pair = i | modulo: 2
+          if pair == 1
+            assign ndx = -12
+          endif
+        -%}
+        <i style="--x:{{ nx }}%;--s:{{ ns }}px;--t:{{ nt }}s;--d:-{{ nd }}s;--y:{{ ny }}%;--o:.{{ mo }};--dx:{{ ndx }}px;"></i>
       {%- endfor -%}
     </div>
   {%- endif -%}
@@ -169,6 +195,7 @@
     { "type": "text", "id": "cta_label", "label": "Bouton (libellé)", "info": "Vide : pas de bouton." },
     { "type": "url", "id": "cta_link", "label": "Bouton (lien)" },
     { "type": "checkbox", "id": "garland", "label": "Guirlande", "default": true },
+    { "type": "checkbox", "id": "snow", "label": "Flocons qui tombent", "default": false },
     { "type": "text", "id": "start_date", "label": "Début (facultatif)", "info": "Format 2026-12-24T00:00:00+01:00 (heure de Paris). Vide : affichée tout de suite." },
     { "type": "text", "id": "end_date", "label": "Fin (facultatif)", "info": "Format 2027-01-02T00:00:00+01:00 (heure de Paris). La section disparaît seule après cette date. Vide : toujours affichée." }
   ],

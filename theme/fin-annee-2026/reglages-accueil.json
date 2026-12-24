@@ -33,7 +33,8 @@
         "end_date": "2027-01-02T00:00:00+01:00",
         "style": "nuit",
         "cta_label": "Voir nos packs en stock",
-        "cta_link": "/pages/pack-alarmes"
+        "cta_link": "/pages/pack-alarmes",
+        "snow": true
       }
     },
     "noel_offre (réglages modifiés)": {
@@ -41,16 +42,17 @@
       "title": "3 caméras pour toute la maison, <em>sans abonnement.</em>",
       "mention": "Prix barré : prix du même équipement composé avec notre configurateur. Prix net, sans code à saisir.",
       "cta": "Découvrir le Pack Ultime",
-      "snow": false,
+      "snow": true,
       "garland": false,
       "bow": false,
       "sober": true,
       "badge": "Prix pack",
       "crop_top": true,
       "titre_h1_jusqu": "",
-      "urgency": "<strong>Offre valable jusqu'au jeudi 31 décembre à 23 h 59.</strong> Ensuite, ce pack sera retiré ou son prix augmentera.",
+      "urgency": "<strong>L'offre se termine le jeudi 31 décembre.</strong> Profitez-en !",
       "urgency_end": "2027-01-01T00:00:00+01:00",
-      "end_date": "2027-01-01T00:00:00+01:00"
+      "end_date": "2027-01-01T00:00:00+01:00",
+      "countdown": false
     },
     "pv_psi (réglages modifiés)": {
       "compare_text": "Vous voulez surveiller l'avant et l'arrière de la maison ? Le Pack Ultime a 2 caméras extérieures sur batterie et une sirène intérieure, pour 30 € de plus.",
@@ -81,6 +83,6 @@
     }
   },
   "sections/bf-collection.liquid (encart Pack Ultime, page Offres du moment)": {
-    "ajout au render 'noel-offre'": "urgence: \"<strong>Offre valable jusqu’au jeudi 31 décembre à 23 h 59.</strong> Ensuite, ce pack sera retiré ou son prix augmentera.\", fin: '2027-01-01T00:00:00+01:00'"
+    "ajout au render 'noel-offre'": "urgence: \"<strong>L’offre se termine le jeudi 31 décembre.</strong> Profitez-en !\", compte: false, fin: '2027-01-01T00:00:00+01:00'"
   }
 }

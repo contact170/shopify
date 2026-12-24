@@ -1079,3 +1079,8 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   à 23 h 59. Ensuite, ce pack sera retiré ou son prix augmentera. » avec
   compte à rebours (accueil et Offres du moment), bloc de l'accueil masqué
   le 01/01 ; description de la fiche mise à jour en ligne dans le même sens.
+- 24/12 (suite) : message du Pack Ultime simplifié à la demande du dirigeant,
+  « L'offre se termine le jeudi 31 décembre. Profitez-en ! » (plus de mention
+  de retrait ou de hausse de prix, plus de compte à rebours), sur l'accueil,
+  Offres du moment et la fiche produit (en ligne). Flocons qui tombent ajoutés
+  au remerciement et neige réactivée sur le bloc Pack Ultime.

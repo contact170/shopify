@@ -50,17 +50,18 @@ Réglages exacts : `reglages-accueil.json`.
   scintille, 7 petites étoiles dorées (2 masquées sur mobile), titre en blanc et or, bouton
   doré « Voir nos packs en stock » vers /pages/pack-alarmes. Le style « Clair et sobre » reste
   disponible dans l'éditeur (réglage « Style » de la section).
-- **Pack Ultime : offre jusqu'au 31/12**, puis retrait ou hausse de prix (décision du
-  propriétaire) :
-  - accueil et page Offres du moment : encadré « Offre valable jusqu'au jeudi 31 décembre à
-    23 h 59. Ensuite, ce pack sera retiré ou son prix augmentera. » avec compte à rebours
-    « Plus que N jours » (heure de Paris, même calcul que le bandeau), masqué après la fin ;
-    paramètres `urgence` / `fin` du snippet `noel-offre`, réglages « Message de fin d'offre » et
-    « Fin de l'offre (compte à rebours) » de la section `noel-accueil` ;
+- **Pack Ultime : offre jusqu'au 31/12** (message simplifié à la demande du propriétaire, sans
+  parler de retrait ni de hausse de prix, sans compte à rebours) :
+  - accueil et page Offres du moment : encadré doré « L'offre se termine le jeudi 31 décembre.
+    Profitez-en ! », masqué automatiquement après la fin (paramètres `urgence` / `fin` / `compte`
+    du snippet `noel-offre` ; réglages « Message de fin d'offre », « Fin de l'offre » et « Afficher
+    « Plus que N jours » » de la section `noel-accueil`, ce dernier désactivé) ;
   - le bloc Pack Ultime de l'accueil disparaît seul le 01/01/2027 à 0 h (`end_date`) ;
-  - fiche produit (en ligne tout de suite) : « Offre valable jusqu'au jeudi 31 décembre 2026 à
-    minuit, dans la limite des stocks. Profitez-en : après cette date, ce pack sera retiré de la
-    vente ou son prix augmentera. »
+  - fiche produit (en ligne tout de suite) : « L'offre se termine le jeudi 31 décembre 2026 à
+    minuit : profitez-en ! Dans la limite des stocks. »
+- **Flocons** (« quelques paillettes ou flocons ») : neige légère qui tombe sur le remerciement
+  (nouveau réglage « Flocons qui tombent », 14 flocons) et neige du bloc Pack Ultime réactivée ;
+  immobiles si l'appareil demande moins d'animations.
 
 ## Fichiers existants modifiés dans la copie
 
