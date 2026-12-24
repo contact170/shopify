@@ -3,7 +3,9 @@
   (stock, ouverture pendant les fêtes, livraisons). Tous les textes se règlent dans l'éditeur de thème.
   - Points : une ligne par point, au format « Titre|Texte ». Icônes dans l'ordre : stock, calendrier, camion.
     Sur mobile, les points passent sur 3 colonnes et seuls leurs titres s'affichent.
-  - Petite guirlande facultative en haut de la section.
+  - Deux styles (24/12) : « Clair et sobre » (fond blanc, petite guirlande) ou « Bleu nuit et or »
+    (plus festif : guirlande lumineuse, quelques étoiles qui scintillent). Bouton facultatif.
+  - Guirlande facultative en haut de la section.
   - Dates de début et de fin facultatives (heure de Paris) : la section ne s'affiche qu'entre ces dates.
     La date de fin est aussi vérifiée dans le navigateur, au cas où la page serait servie depuis le cache.
 {%- endcomment -%}
@@ -44,8 +46,37 @@
   .mer__ico svg{width:21px;height:21px;}
   .mer__points strong{display:block;font-size:15.5px;line-height:1.3;color:var(--nuit,#0a1330);}
   .mer__pt-texte{display:block;margin-top:2px;font-size:14px;line-height:1.45;color:var(--gris,#5a6582);}
+  .mer__actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px;}
+  .mer__btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--bleu,#1552d6);color:#fff;font-size:15.5px;font-weight:700;text-decoration:none;transition:transform .2s cubic-bezier(.23,1,.32,1),background-color .2s;}
+  .mer__btn:hover{transform:translateY(-1px);}
+  /* Style « Bleu nuit et or » : plus festif */
+  .mer--nuit{background:radial-gradient(110% 130% at 85% 0%,#1b3a82 0%,#0a1330 55%,#070d24 100%);border-bottom:0;color:#fff;padding-top:54px;}
+  .mer--nuit .mer__guirlande{height:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cpath d='M0 8 Q30 20 60 8 T120 8' fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='1.5'/%3E%3C/svg%3E"),radial-gradient(circle at 15px 17px,#ff5a6b 0 4.5px,transparent 5.5px),radial-gradient(circle at 45px 17px,#ffd84d 0 4.5px,transparent 5.5px),radial-gradient(circle at 75px 9px,#4fd79a 0 4.5px,transparent 5.5px),radial-gradient(circle at 105px 9px,#8cc2ff 0 4.5px,transparent 5.5px);background-size:120px 30px;filter:drop-shadow(0 0 4px rgba(255,216,77,.5));}
+  .mer--nuit .mer__guirlande::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 15px 17px,#fff 0 2px,transparent 3px),radial-gradient(circle at 75px 9px,#fff 0 2px,transparent 3px);background-size:120px 30px;background-repeat:repeat-x;opacity:0;animation:merLueur 2.6s ease-in-out infinite alternate;}
+  .mer__etoiles{position:absolute;inset:0;pointer-events:none;}
+  .mer__etoiles svg{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);color:#ffd84d;opacity:.55;animation:merEtoile 3.2s ease-in-out var(--d) infinite;}
+  @keyframes merLueur{to{opacity:.9;}}
+  @keyframes merEtoile{0%,100%{opacity:.2;transform:scale(.75);}50%{opacity:.85;transform:scale(1);}}
+  .mer--nuit .mer__pastille{color:#ffd84d;}
+  .mer--nuit .mer__titre{color:#fff;}
+  .mer--nuit .mer__titre em{color:#ffd84d;}
+  .mer--nuit .mer__texte{color:#c9d3ee;}
+  .mer--nuit .mer__signature{color:#fff;}
+  .mer--nuit .mer__points li{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);}
+  .mer--nuit .mer__ico{background:rgba(255,216,77,.14);color:#ffd84d;}
+  .mer--nuit .mer__points strong{color:#fff;}
+  .mer--nuit .mer__pt-texte{color:#c9d3ee;}
+  .mer--nuit .mer__btn{background:#ffd84d;color:#0a1330;box-shadow:0 14px 30px -12px rgba(255,216,77,.6);}
+  .mer--nuit .mer__btn:hover{background:#ffe27a;}
+  @media (prefers-reduced-motion:reduce){
+    .mer__etoiles svg,.mer--nuit .mer__guirlande::after{animation:none;}
+    .mer__btn{transition:none;}
+  }
   @media (max-width:749px){
     .mer{padding:34px 16px 24px;}
+    .mer--nuit{padding-top:46px;}
+    .mer__etoiles svg:nth-child(1),.mer__etoiles svg:nth-child(6){display:none;}
+    .mer__actions{margin-top:16px;}
     .mer__texte{font-size:15px;}
     .mer__points{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
     .mer__points li{flex-direction:column;align-items:center;gap:8px;padding:12px 6px;text-align:center;}
@@ -63,8 +94,17 @@
     .mer__grille{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;}
   }
 </style>
-<section class="dwh mer" id="Merci-{{ section.id }}" data-fin="{{ section.settings.end_date | escape }}" aria-labelledby="MerciTitre-{{ section.id }}">
+<section class="dwh mer{% if section.settings.style == 'nuit' %} mer--nuit{% endif %}" id="Merci-{{ section.id }}" data-fin="{{ section.settings.end_date | escape }}" aria-labelledby="MerciTitre-{{ section.id }}">
   {%- if section.settings.garland -%}<div class="mer__guirlande" aria-hidden="true"></div>{%- endif -%}
+  {%- if section.settings.style == 'nuit' -%}
+    <div class="mer__etoiles" aria-hidden="true">
+      {%- assign me_etoiles = '4%,34%,11px,0s|44%,16%,8px,-1s|93%,20%,13px,-2s|88%,80%,9px,-.5s|54%,88%,7px,-1.6s|2%,84%,8px,-2.4s|70%,9%,6px,-1.2s' | split: '|' -%}
+      {%- for e in me_etoiles -%}
+        {%- assign ev = e | split: ',' -%}
+        <svg viewBox="0 0 24 24" style="--x:{{ ev[0] }};--y:{{ ev[1] }};--s:{{ ev[2] }};--d:{{ ev[3] }};" focusable="false"><path fill="currentColor" d="M12 0c.9 6.2 5.8 11.1 12 12-6.2.9-11.1 5.8-12 12-.9-6.2-5.8-11.1-12-12C6.2 11.1 11.1 6.2 12 0z"/></svg>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
   <div class="dwh-large mer__grille">
     <div class="mer__tete">
       {%- if section.settings.eyebrow != blank -%}
@@ -73,6 +113,9 @@
       <h2 class="mer__titre" id="MerciTitre-{{ section.id }}">{{ section.settings.title }}</h2>
       {%- if section.settings.text != blank -%}<p class="mer__texte">{{ section.settings.text }}</p>{%- endif -%}
       {%- if section.settings.signature != blank -%}<p class="mer__signature">{{ section.settings.signature | escape }}</p>{%- endif -%}
+      {%- if section.settings.cta_label != blank and section.settings.cta_link != blank -%}
+        <div class="mer__actions"><a class="mer__btn" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label | escape }} <span aria-hidden="true">→</span></a></div>
+      {%- endif -%}
     </div>
     {%- if section.settings.points != blank -%}
       {%- assign me_lignes = section.settings.points | newline_to_br | split: '<br />' -%}
@@ -122,7 +165,10 @@
     { "type": "textarea", "id": "text", "label": "Texte" },
     { "type": "text", "id": "signature", "label": "Signature", "default": "L'équipe Daewoo Security" },
     { "type": "textarea", "id": "points", "label": "Points", "info": "Un point par ligne, au format Titre|Texte. Icônes dans l'ordre : stock, calendrier, camion. Sur mobile, seuls les titres s'affichent." },
-    { "type": "checkbox", "id": "garland", "label": "Petite guirlande", "default": true },
+    { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "clair", "label": "Clair et sobre" }, { "value": "nuit", "label": "Bleu nuit et or (plus festif)" }], "default": "clair" },
+    { "type": "text", "id": "cta_label", "label": "Bouton (libellé)", "info": "Vide : pas de bouton." },
+    { "type": "url", "id": "cta_link", "label": "Bouton (lien)" },
+    { "type": "checkbox", "id": "garland", "label": "Guirlande", "default": true },
     { "type": "text", "id": "start_date", "label": "Début (facultatif)", "info": "Format 2026-12-24T00:00:00+01:00 (heure de Paris). Vide : affichée tout de suite." },
     { "type": "text", "id": "end_date", "label": "Fin (facultatif)", "info": "Format 2027-01-02T00:00:00+01:00 (heure de Paris). La section disparaît seule après cette date. Vide : toujours affichée." }
   ],

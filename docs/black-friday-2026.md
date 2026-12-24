@@ -1073,3 +1073,9 @@ WDG501 sont de nouveau en stock : retrait de toutes les mentions de rupture.
   31/12 23h59 (heure de Paris) avec l'accord du dirigeant ; taux et montants
   minimum inchangés, toujours actifs. À publier par le dirigeant : la copie
   de thème et le configurateur Lovable.
+- 24/12 : haut de page refait en « Bleu nuit et or » (plus festif : guirlande
+  lumineuse, étoiles, bouton « Voir nos packs en stock ») ; style clair gardé
+  en option. Pack Ultime : encadré « Offre valable jusqu'au jeudi 31 décembre
+  à 23 h 59. Ensuite, ce pack sera retiré ou son prix augmentera. » avec
+  compte à rebours (accueil et Offres du moment), bloc de l'accueil masqué
+  le 01/01 ; description de la fiche mise à jour en ligne dans le même sens.

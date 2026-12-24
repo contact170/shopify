@@ -43,6 +43,25 @@ fin le 31/12 23h59.
 
 Réglages exacts : `reglages-accueil.json`.
 
+## Mises à jour du 24/12
+
+- **Haut de page plus festif** (« un peu tristounette ») : la section Merci a maintenant deux
+  styles. La copie utilise « Bleu nuit et or » : fond bleu nuit, guirlande lumineuse qui
+  scintille, 7 petites étoiles dorées (2 masquées sur mobile), titre en blanc et or, bouton
+  doré « Voir nos packs en stock » vers /pages/pack-alarmes. Le style « Clair et sobre » reste
+  disponible dans l'éditeur (réglage « Style » de la section).
+- **Pack Ultime : offre jusqu'au 31/12**, puis retrait ou hausse de prix (décision du
+  propriétaire) :
+  - accueil et page Offres du moment : encadré « Offre valable jusqu'au jeudi 31 décembre à
+    23 h 59. Ensuite, ce pack sera retiré ou son prix augmentera. » avec compte à rebours
+    « Plus que N jours » (heure de Paris, même calcul que le bandeau), masqué après la fin ;
+    paramètres `urgence` / `fin` du snippet `noel-offre`, réglages « Message de fin d'offre » et
+    « Fin de l'offre (compte à rebours) » de la section `noel-accueil` ;
+  - le bloc Pack Ultime de l'accueil disparaît seul le 01/01/2027 à 0 h (`end_date`) ;
+  - fiche produit (en ligne tout de suite) : « Offre valable jusqu'au jeudi 31 décembre 2026 à
+    minuit, dans la limite des stocks. Profitez-en : après cette date, ce pack sera retiré de la
+    vente ou son prix augmentera. »
+
 ## Fichiers existants modifiés dans la copie
 
 - `snippets/noel-offre.liquid` : nouveaux paramètres facultatifs, sans effet s'ils sont absents
@@ -78,9 +97,8 @@ Piège rencontré : le thème masque les `div` vides (`div:empty`), d'où
   utilisés par le configurateur (14,5 % dès 300 €, 19,25 % dès 450 €, 24 % dès 700 €, 28,75 %
   dès 900 €) sont prolongés avec l'accord du propriétaire (24/12) : fin au 31/12/2026 23:00 UTC,
   soit le 01/01/2027 0 h à Paris ; seule la date de fin a changé, ils restent actifs.
-- **Fiche Pack Ultime** (données boutique, non modifiées) : titre, titre SEO et photos disent
-  « Offre de Noël », et la description indique « Offre valable jusqu'au jeudi 24 décembre 2026
-  à minuit ». Les photos « Offre Ultime » d'avant Noël sont dans
+- **Fiche Pack Ultime** : description passée au 31/12 le 24/12 ; titre, titre SEO et photos
+  disent toujours « Offre de Noël » (non modifiés). Les photos « Offre Ultime » d'avant Noël sont dans
   `theme/offre-ultime-2026/images/`.
 - Stock : « Contacteur de porte WDS501 » et « Carte Micro SD Kingston 64 GB » sont à 0 dans
   Shopify (affichés épuisés) alors que tout est en stock d'après le propriétaire.

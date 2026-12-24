@@ -1,6 +1,25 @@
 {
   "templates/index.json": {
-    "order": ["merci_fetes", "pv_psi", "noel_offre", "bf_w503", "bf_home", "dwh_hero", "psi_offre", "gamme_offre", "avis_google", "dwh_packs", "dwh_best", "dwh_config", "dwh_calcul", "apps_Kaizci", "dwh_atouts", "dwh_dissuasion", "dwh_faq", "dwh_final"],
+    "order": [
+      "merci_fetes",
+      "pv_psi",
+      "noel_offre",
+      "bf_w503",
+      "bf_home",
+      "dwh_hero",
+      "psi_offre",
+      "gamme_offre",
+      "avis_google",
+      "dwh_packs",
+      "dwh_best",
+      "dwh_config",
+      "dwh_calcul",
+      "apps_Kaizci",
+      "dwh_atouts",
+      "dwh_dissuasion",
+      "dwh_faq",
+      "dwh_final"
+    ],
     "merci_fetes": {
       "type": "merci-accueil",
       "settings": {
@@ -11,7 +30,10 @@
         "points": "En stock|Alarmes, caméras et accessoires disponibles immédiatement.\nOuvert pendant les fêtes|Nous restons ouverts entre Noël et le Jour de l'An.\nLivraisons assurées|Expédition sous 24 h ouvrées, hors 25 décembre et 1er janvier.",
         "garland": true,
         "start_date": "",
-        "end_date": "2027-01-02T00:00:00+01:00"
+        "end_date": "2027-01-02T00:00:00+01:00",
+        "style": "nuit",
+        "cta_label": "Voir nos packs en stock",
+        "cta_link": "/pages/pack-alarmes"
       }
     },
     "noel_offre (réglages modifiés)": {
@@ -25,7 +47,10 @@
       "sober": true,
       "badge": "Prix pack",
       "crop_top": true,
-      "titre_h1_jusqu": ""
+      "titre_h1_jusqu": "",
+      "urgency": "<strong>Offre valable jusqu'au jeudi 31 décembre à 23 h 59.</strong> Ensuite, ce pack sera retiré ou son prix augmentera.",
+      "urgency_end": "2027-01-01T00:00:00+01:00",
+      "end_date": "2027-01-01T00:00:00+01:00"
     },
     "pv_psi (réglages modifiés)": {
       "compare_text": "Vous voulez surveiller l'avant et l'arrière de la maison ? Le Pack Ultime a 2 caméras extérieures sur batterie et une sirène intérieure, pour 30 € de plus.",
@@ -40,7 +65,9 @@
       "end_text": "Jusqu’au 31 décembre",
       "conditions": "Offre réservée aux commandes passées via le configurateur, jusqu’au jeudi 31 décembre 2026 23h59 (heure de Paris). 5 % de remise en plus de la remise du configurateur (10 % dès 300 €, 15 % dès 450 €, 20 % dès 700 €, 25 % dès 900 € d’articles éligibles avec un kit alarme), calculés sur le prix après remise du configurateur. Articles « Hors remise » exclus."
     },
-    "dwh_hero (réglage modifié)": { "titre_h2_jusqu": "" }
+    "dwh_hero (réglage modifié)": {
+      "titre_h2_jusqu": ""
+    }
   },
   "sections/header-group.json": {
     "psi_bandeau (réglages modifiés)": {
@@ -52,5 +79,8 @@
       "text_2": "<strong>Fin d'année</strong> : 5 % de remise en plus sur votre alarme sur mesure",
       "end_date_2": "2026-12-31T23:59:59+01:00"
     }
+  },
+  "sections/bf-collection.liquid (encart Pack Ultime, page Offres du moment)": {
+    "ajout au render 'noel-offre'": "urgence: \"<strong>Offre valable jusqu’au jeudi 31 décembre à 23 h 59.</strong> Ensuite, ce pack sera retiré ou son prix augmentera.\", fin: '2027-01-01T00:00:00+01:00'"
   }
 }
